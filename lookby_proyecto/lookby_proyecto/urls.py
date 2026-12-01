@@ -17,6 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+# Páginas de error con el diseño de la app. Nunca muestran trazas ni rutas.
+handler400 = 'lookby_proyecto.vistas_error.error_400'
+handler403 = 'lookby_proyecto.vistas_error.error_403'
+handler404 = 'lookby_proyecto.vistas_error.error_404'
+handler413 = 'lookby_proyecto.vistas_error.error_413'
+handler500 = 'lookby_proyecto.vistas_error.error_500'
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('usuarios/', include('usuarios.urls')),
@@ -24,4 +31,12 @@ urlpatterns = [
     path('productos/', include('productos.urls')),
     path('inventario/', include('inventario.urls')),
     path('pedidos/', include('pedidos.urls')),
+    path('catalogos/', include('catalogos.urls')),
+    path('profesionales/', include('profesionales.urls')),
+    path('servicios/', include('servicios.urls')),
+    path('citas/', include('citas.urls')),
+    path('proveedores/', include('proveedores.urls')),
+    path('calificaciones/', include('calificaciones.urls')),
+    path('mapas/', include('mapas.urls')),
+    path('', include('inicio.urls')),
 ]

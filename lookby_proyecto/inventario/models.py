@@ -1,16 +1,53 @@
+from django.core.validators import MaxValueValidator
 from django.db import models
+
 from productos.models import Producto
+from usuarios.validators import validadores_precio
+
 
 class InventarioLocal(models.Model):
-    # Nota: cuando el módulo de locales de Jhon esté integrado, esta clave foránea apuntará al modelo Local.
-    # Por ahora dejamos un campo genérico o referencia para que no te detengas.
-    local_id = models.IntegerField(help_text="ID temporal del local hasta integrar el módulo de Jhon")
-    producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name='inventarios')
-    precio_venta = models.DecimalField(max_digits=10, decimal_places=2)
-    stock_actual = models.PositiveIntegerField(default=0)
+    """Stock y precio de venta de un producto dentro de un local (MER: INVENTARIO)."""
+
+    local = models.ForeignKey(
+        'locales.Local',
+        on_delete=models.CASCADE,
+        related_name='inventarios',
+        db_column='idLocal',
+    )
+    producto = models.ForeignKey(
+        Producto,
+        on_delete=models.CASCADE,
+        related_name='inventarios',
+        db_column='idProducto',
+    )
+    precio_venta = models.DecimalField(
+        'precio de venta',
+        max_digits=10,
+        decimal_places=2,
+        validators=validadores_precio(),
+        help_text='Precio en pesos colombianos. Puede ser 0; máximo 2 decimales.',
+        error_messages={
+            'min_value': 'El precio de venta no puede ser negativo. Usa 0 si es gratuito.',
+            'max_value': 'El precio de venta supera el máximo permitido.',
+            'max_digits': 'El precio de venta tiene demasiados dígitos.',
+            'decimal_places': 'El precio de venta admite máximo 2 decimales.',
+        },
+    )
+    stock_actual = models.PositiveIntegerField(
+        'stock actual',
+        default=0,
+        validators=[MaxValueValidator(100000)],
+        help_text='Unidades disponibles (de 0 a 100000).',
+        error_messages={
+            'min_value': 'El stock no puede ser negativo. Usa 0 si no hay existencias.',
+            'max_value': 'El stock no puede superar las 100000 unidades.',
+        },
+    )
 
     class Meta:
-        unique_together = ('local_id', 'producto')
+        # Se conserva `unique_together` (legacy): convertirlo en UniqueConstraint
+        # nominal exigiría una migración adicional y no cambia la regla de negocio.
+        unique_together = ('local', 'producto')
 
     def __str__(self):
-        return f"Local {self.local_id} - {self.producto.nombre} (Stock: {self.stock_actual})"
+        return f'{self.local.nombre} - {self.producto.nombre} (Stock: {self.stock_actual})'
