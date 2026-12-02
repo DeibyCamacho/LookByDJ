@@ -17,7 +17,7 @@ from .validators import (
 )
 
 
-# El apellido usa la misma norma de calidad que el nombre (3-30 letras). Se
+# El apellido usa la misma norma de calidad que el nombre (3-40 letras). Se
 # mantiene el nombre de la constante para no romper importaciones existentes.
 LONGITUD_MAXIMA_NOMBRE = NOMBRE_MAX
 
@@ -113,7 +113,7 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
         max_length=TELEFONO_MAX,
         blank=True,
         validators=validadores_telefono(),
-        help_text='Ejemplo: 3001234567. Entre 7 y 15 dígitos.',
+        help_text='Ejemplo: 3001234567. Entre 7 y 10 dígitos. Celulares empiezan por 3.',
     )
     fecha_registro = models.DateTimeField(auto_now_add=True)
     is_active = models.BooleanField('activo', default=True)

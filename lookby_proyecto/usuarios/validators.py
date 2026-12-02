@@ -52,16 +52,19 @@ from django.utils.translation import gettext_lazy as _
 #: Longitud mínima de un nombre o apellido de persona.
 NOMBRE_MIN = 3
 #: Longitud máxima de un nombre o apellido de persona.
+#   Con campos nombre y apellido separados, 30 caracteres cada uno es suficiente
+#   para nombres colombianos típicos (ej. nombre: "Juan Carlos", apellido: "Martínez Ramírez").
 NOMBRE_MAX = 30
 #: Longitud mínima del correo.
 CORREO_MIN = 3
 #: Longitud máxima del correo.
 CORREO_MAX = 30
 #: Longitud máxima del teléfono guardado en la base.
-TELEFONO_MAX = 20
+TELEFONO_MAX = 15
 #: Dígitos mínimos y máximos del teléfono (sin contar el ``+`` ni los espacios).
+#   En Colombia: 7 dígitos para fijos, 10 dígitos para celulares (siempre empiezan por 3)
 TELEFONO_DIGITOS_MIN = 7
-TELEFONO_DIGITOS_MAX = 15
+TELEFONO_DIGITOS_MAX = 10
 #: Longitud de la dirección de entrega.
 DIRECCION_MIN = 10
 DIRECCION_MAX = 150
@@ -69,9 +72,13 @@ DIRECCION_MAX = 150
 PRECIO_MAX = Decimal('999999999.99')
 CANTIDAD_MAX = 1000
 #: Límites de los textos libres que antes no tenían tope.
-DESCRIPCION_MAX = 500
-BIOGRAFIA_MAX = 500
-COMENTARIO_MAX = 300
+#   Valores ajustados a la realidad de la app web colombiana:
+#   - Biografías: 300 chars (~3-4 renglones)
+#   - Descripciones: 300 chars (~3-4 renglones)
+#   - Comentarios: 200 chars (~25 palabras)
+DESCRIPCION_MAX = 300
+BIOGRAFIA_MAX = 300
+COMENTARIO_MAX = 200
 
 _SOLO_LETRAS_Y_ESPACIOS = re.compile(r'^[^\W\d_]+(?: +[^\W\d_]+)*$')
 _CORREO_PERMITIDO = re.compile(
@@ -169,8 +176,9 @@ class ValidarTelefono:
     """Teléfono con 7 a 15 dígitos; ``+`` inicial y espacios permitidos."""
 
     message = _(
-        'Escribe un teléfono válido: entre 7 y 15 dígitos. '
-        'Puedes empezar con + y separar con espacios. Ejemplo: 300 123 4567.'
+        'Escribe un teléfono válido: entre 7 y 10 dígitos. '
+        'Puedes empezar con + y separar con espacios. '
+        'Ejemplo de celular: 300 123 4567. Ejemplo de fijo: 222 3333.'
     )
     code = 'telefono_no_valido'
 

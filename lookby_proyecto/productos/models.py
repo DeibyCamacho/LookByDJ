@@ -8,7 +8,7 @@ from usuarios.validators import DESCRIPCION_MAX, validador_texto_largo
 
 
 class Producto(models.Model):
-    nombre = models.CharField(max_length=150)
+    nombre = models.CharField(max_length=80)
     descripcion = models.TextField(
         blank=True,
         validators=[validador_texto_largo(DESCRIPCION_MAX)],
@@ -17,7 +17,7 @@ class Producto(models.Model):
             'max_length': f'La descripción no puede superar los {DESCRIPCION_MAX} caracteres.',
         },
     )
-    categoria = models.CharField(max_length=100, blank=True)
+    categoria = models.CharField(max_length=40, blank=True)
     activo = models.BooleanField(default=True)
 
     def __str__(self):

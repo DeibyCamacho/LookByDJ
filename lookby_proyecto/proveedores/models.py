@@ -9,7 +9,7 @@ from usuarios.validators import (
 
 class Proveedor(models.Model):
     idProveedor = models.AutoField(primary_key=True)
-    nombre = models.CharField(max_length=150)
+    nombre = models.CharField(max_length=100)
     telefono = models.CharField(
         'teléfono',
         max_length=50,

@@ -6,7 +6,7 @@ from usuarios.validators import DESCRIPCION_MAX, validador_texto_largo
 class Catalogo(models.Model):
     """MER: CATALOGO (idLocal FK)."""
 
-    nombre = models.CharField(max_length=150)
+    nombre = models.CharField(max_length=80)
     descripcion = models.TextField(
         blank=True,
         validators=[validador_texto_largo(DESCRIPCION_MAX)],

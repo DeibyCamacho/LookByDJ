@@ -16,7 +16,7 @@ from usuarios.validators import (
 class Local(models.Model):
     nombre = models.CharField(
         max_length=80,
-        help_text='Nombre visible del establecimiento. Máximo 80 caracteres.',
+        help_text='Nombre visible del establecimiento. Máx. 80 caracteres.',
         error_messages={
             'max_length': 'El nombre del local no puede superar los 80 caracteres.',
         },
@@ -47,10 +47,10 @@ class Local(models.Model):
         },
     )
     ciudad = models.CharField(
-        max_length=100,
-        help_text='Ciudad donde queda el local. Ej. Medellín.',
+        max_length=40,
+        help_text='Ciudad donde queda el local. Máx. 40 caracteres.',
         error_messages={
-            'max_length': 'La ciudad no puede superar los 100 caracteres.',
+            'max_length': 'La ciudad no puede superar los 40 caracteres.',
         },
     )
     telefono = models.CharField(

@@ -8,8 +8,8 @@ from usuarios.validators import (
 
 
 class Servicio(models.Model):
-    nombre = models.CharField(max_length=150)
-    categoria = models.CharField(max_length=100)
+    nombre = models.CharField(max_length=40)
+    categoria = models.CharField(max_length=40)
     descripcion = models.TextField(
         blank=True,
         validators=[validador_texto_largo(DESCRIPCION_MAX)],
