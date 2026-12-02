@@ -9,6 +9,7 @@ Además, registra eventos importantes en el log de la aplicación.
 """
 
 import logging
+from django.conf import settings
 from django.core.exceptions import RequestDataTooBig, TooManyFieldsSent
 from django.shortcuts import render
 
@@ -26,7 +27,7 @@ class ManejoPeticionesGrandesMiddleware:
         try:
             response = self.get_response(request)
             # Log de peticiones exitosas (solo en modo debug)
-            if DEBUG:
+            if settings.DEBUG:
                 logger.info(f'Petición completada: {request.method} {request.path} - {response.status_code}')
             return response
         except (RequestDataTooBig, TooManyFieldsSent) as e:
