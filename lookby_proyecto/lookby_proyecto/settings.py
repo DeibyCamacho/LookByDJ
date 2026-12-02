@@ -236,26 +236,42 @@ else:
     }
 
 # --- Registro de errores -------------------------------------------------------
+import logging
+import os
+
+# Asegurar que el directorio de logs exista
+LOG_DIR = BASE_DIR / 'logs'
+LOG_DIR.mkdir(exist_ok=True)
+
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
     'formatters': {
         'simple': {'format': '%(asctime)s %(levelname)s %(name)s: %(message)s'},
+        'detail': {
+            'format': '%(asctime)s %(levelname)s %(name)s:%(filename)s:%(funcName)s:%(lineno)d: %(message)s',
+        },
     },
     'handlers': {
         'console': {
             'class': 'logging.StreamHandler',
             'formatter': 'simple',
         },
+        'file': {
+            'class': 'logging.FileHandler',
+            'filename': str(LOG_DIR / 'debug.log'),
+            'formatter': 'detail',
+            'encoding': 'utf-8',
+        },
     },
     'loggers': {
         'django.request': {
-            'handlers': ['console'],
+            'handlers': ['console', 'file'],
             'level': 'ERROR',
             'propagate': False,
         },
         'lookby': {
-            'handlers': ['console'],
+            'handlers': ['console', 'file'],
             'level': 'INFO',
             'propagate': False,
         },

@@ -1,0 +1,4 @@
+2026-12-02 09:37:56,959 INFO lookby:<string>:<module>:15: Test de log - sistema de registro activo
+2026-12-02 09:38:20,810 INFO lookby:logging.py:log_user_action:41: ACCION: test_action | usuario=test@test.com (id:<Mock name='mock.user.pk' id='2780949620320'>) | datos={'field': 'value'}
+2026-12-02 09:38:20,810 ERROR lookby:logging.py:log_error_exception:60: ERROR [test_context]: Error de prueba | usuario=test@test.com |path=/test/
+2026-12-02 09:38:20,810 INFO lookby:logging.py:log_operacion_sistema:76: SISTEMA: test_operacion | detalles: detalles de prueba
