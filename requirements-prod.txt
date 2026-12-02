@@ -1,0 +1,5 @@
+# Dependencias adicionales para desplegar (pip install -r requirements-prod.txt)
+-r requirements.txt
+gunicorn==23.0.0; sys_platform != "win32"   # servidor WSGI en Linux
+waitress==3.0.2; sys_platform == "win32"    # servidor WSGI en Windows
+whitenoise==6.9.0                           # sirve los archivos estáticos

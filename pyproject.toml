@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["**/migrations/**", ".venv"]
+
+[tool.ruff.lint]
+# F: errores reales, B: bugs probables, E7/E9: sintaxis, DJ: buenas prácticas Django
+select = ["F", "B", "E7", "E9", "DJ"]
+ignore = ["DJ001"]

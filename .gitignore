@@ -1,0 +1,15 @@
+venv/
+.venv/
+staticfiles/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.DS_Store
+
+# Editor / herramientas
+.vscode/
+.idea/
+.ruff_cache/
+.coverage
+htmlcov/

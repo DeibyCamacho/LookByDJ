@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Locales | LookBy{% endblock %}
+{% block content %}
+<div class="contenido">
+<h2>Establecimientos</h2>
+<form method="get">
+  <input type="search" name="nombre" value="{{ nombre }}" placeholder="Buscar por nombre">
+  <input type="search" name="ciudad" value="{{ ciudad }}" placeholder="Filtrar por ciudad">
+  <button type="submit">Buscar</button>
+</form>
+{% for local in locales %}
+  <section>
+    <h3><a href="{% url 'locales:detalle' local.pk %}">{{ local.nombre }}</a></h3>
+    <p>{{ local.direccion }}, {{ local.ciudad }}</p>
+  </section>
+{% empty %}
+  <p class="estado-vacio">Aún no hay locales registrados.</p>
+{% endfor %}
+{% include 'catalogos/_paginacion.html' %}
+{% if user.is_authenticated %}<p><a href="{% url 'locales:crear' %}">Registrar local</a></p>{% endif %}
+</div>
+{% endblock %}
