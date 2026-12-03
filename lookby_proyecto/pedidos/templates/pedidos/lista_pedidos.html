@@ -1,0 +1,99 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gestión de Pedidos | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-pedidos">
+
+    <header class="encabezado-lista-pedidos">
+        <div>
+            <span class="etiqueta-pedidos">GESTIÓN Y SEGUIMIENTO</span>
+            <h2>Historial de pedidos</h2>
+            <p>Consulta y administra las órdenes registradas en LookBy.</p>
+        </div>
+
+        <a class="boton-nuevo-pedido" href="{% url 'pedidos:crear' %}">
+            + Nuevo pedido
+        </a>
+    </header>
+
+    <section class="lista-pedidos">
+
+        {% for pedido in pedidos %}
+
+            <article class="tarjeta-pedido">
+
+                <div class="cabecera-tarjeta-pedido">
+
+                    <div>
+                        <span class="numero-pedido">PEDIDO #{{ pedido.id }}</span>
+                        <h3>{{ pedido.cliente }}</h3>
+                        <p class="local-pedido">{{ pedido.local }}</p>
+                    </div>
+
+                    <span class="estado-pedido {% if pedido.estado == 'ENTREGADO' or pedido.estado == 'COMPLETADO' %}estado-entregado{% elif pedido.estado == 'CANCELADO' %}estado-cancelado{% else %}estado-pendiente{% endif %}">
+                        {{ pedido.estado|default:"Registrado" }}
+                    </span>
+
+                </div>
+
+                <div class="informacion-tarjeta-pedido">
+
+                    <div>
+                        <span>Fecha de creación</span>
+                        <strong>{{ pedido.fecha_creacion|date:"d/m/Y H:i" }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Total del pedido</span>
+                        <strong class="precio-pedido">${{ pedido.total|default:"0.00" }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="acciones-tarjeta-pedido">
+
+                    <a class="boton-detalle-pedido" href="{% url 'pedidos:detalle' pk=pedido.pk %}">
+                        Ver detalles
+                    </a>
+
+                    {% if pedido.estado != 'CANCELADO' and pedido.estado != 'ENTREGADO' %}
+                        <a class="boton-editar-pedido" href="{% url 'pedidos:editar' pk=pedido.pk %}">
+                            Editar dirección
+                        </a>
+
+                        <a class="boton-cancelar-pedido" href="{% url 'pedidos:eliminar' pk=pedido.pk %}">
+                            Cancelar pedido
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-pedidos">
+                <div class="icono-sin-pedidos">♡</div>
+                <h3>No hay pedidos registrados</h3>
+                <p>
+                    Todavía no hay órdenes disponibles.
+                    Puedes crear un nuevo pedido desde esta sección.
+                </p>
+                <a class="boton-nuevo-pedido" href="{% url 'pedidos:crear' %}">
+                    Crear pedido
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+{% endblock %}

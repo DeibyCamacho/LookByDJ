@@ -1,0 +1,116 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ servicio.nombre }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/servicios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-servicios">
+
+    <section class="detalle-servicio">
+
+        <header class="encabezado-detalle-servicio">
+            <span class="etiqueta-servicios">EXPERIENCIAS LOOKBY</span>
+            <h2>{{ servicio.nombre }}</h2>
+
+            <span class="categoria-detalle-servicio">
+                {{ servicio.categoria }}
+            </span>
+
+            <p class="descripcion-detalle-servicio">
+                {{ servicio.descripcion|default:'Sin descripción.' }}
+            </p>
+        </header>
+
+        <section class="seccion-ofertas-servicio">
+
+            <div class="encabezado-ofertas-servicio">
+                <div>
+                    <h3>Ofertas disponibles</h3>
+                    <p>Conoce los precios y la duración de cada oferta.</p>
+                </div>
+            </div>
+
+            <div class="lista-ofertas-servicio">
+
+                {% for oferta in ofertas %}
+
+                    <article class="tarjeta-oferta-servicio">
+
+                        <div class="informacion-oferta-servicio">
+                            <h4>
+                                <a href="{% url 'servicios:oferta_detalle' oferta.pk %}">
+                                    {{ oferta }}
+                                </a>
+                            </h4>
+
+                            {% if oferta.activa %}
+                                <span class="estado-oferta activa">Activa</span>
+                            {% else %}
+                                <span class="estado-oferta inactiva">Inactiva</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="datos-oferta-servicio">
+                            <div>
+                                <span>Precio</span>
+                                <strong>${{ oferta.precio }}</strong>
+                            </div>
+
+                            <div>
+                                <span>Duración</span>
+                                <strong>{{ oferta.duracion }} min</strong>
+                            </div>
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="sin-ofertas-servicio">
+                        <span>♡</span>
+                        <p>Sin ofertas registradas.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <div class="acciones-detalle-servicio">
+
+            <a class="boton-volver-servicio"
+               href="{% url 'servicios:lista' %}">
+                Volver
+            </a>
+
+            {% if puede_editar %}
+
+                <a class="boton-editar-servicio"
+                   href="{% url 'servicios:editar' servicio.pk %}">
+                    Editar servicio
+                </a>
+
+                <form method="post"
+                      action="{% url 'servicios:eliminar' servicio.pk %}"
+                      onsubmit="return confirm('¿Eliminar el servicio?');">
+                    {% csrf_token %}
+
+                    <button type="submit" class="boton-eliminar-servicio">
+                        Eliminar servicio
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titulo }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/catalogos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-catalogos">
+
+    <section class="formulario-catalogo">
+
+        <div class="encabezado-formulario-catalogo">
+            <span class="etiqueta-catalogos">GESTIÓN DE CATÁLOGOS</span>
+            <h1>{{ titulo }}</h1>
+            <p>Organiza la información de tu catálogo y mantén tus productos actualizados.</p>
+        </div>
+
+        <form method="post" novalidate class="formulario-lookby-catalogos">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="acciones-formulario-catalogo">
+                <button type="submit" class="boton-guardar-catalogo">
+                    Guardar catálogo
+                </button>
+
+                {% if catalogo %}
+                    <a class="boton-cancelar-catalogo" href="{% url 'catalogos:detalle' catalogo.pk %}">
+                        Cancelar
+                    </a>
+                {% else %}
+                    <a class="boton-cancelar-catalogo" href="{% url 'catalogos:lista' %}">
+                        Cancelar
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

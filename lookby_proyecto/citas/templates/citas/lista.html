@@ -1,0 +1,90 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mis citas | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/citas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-citas">
+
+    <section class="encabezado-lista-citas">
+        <div>
+            <span class="etiqueta-citas">TUS RESERVAS</span>
+            <h1>Mis citas</h1>
+            <p>Consulta y administra tus próximas experiencias.</p>
+        </div>
+
+        <a href="{% url 'citas:crear' %}" class="boton-reservar">
+            + Reservar nueva cita
+        </a>
+    </section>
+
+    <section class="lista-citas">
+
+        {% for cita in citas %}
+        <article class="tarjeta-cita">
+
+            <div class="cabecera-tarjeta-cita">
+                <span class="numero-cita">Cita #{{ cita.id }}</span>
+                <span class="estado-cita">{{ cita.estado }}</span>
+            </div>
+
+            <div class="informacion-tarjeta-cita">
+                <h2>{{ cita.oferta.servicio.nombre }}</h2>
+
+                <p>
+                    <strong>Profesional:</strong>
+                    {{ cita.oferta.profesional.usuario.nombre_completo }}
+                </p>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    {{ cita.fecha_inicio }}
+                </p>
+
+                <p class="precio-cita">
+                    <strong>Precio:</strong> ${{ cita.precio }}
+                </p>
+            </div>
+
+            <div class="acciones-tarjeta-cita">
+
+                <a href="{% url 'citas:detalle' cita.pk %}" class="boton-detalle-cita">
+                    Ver detalles
+                </a>
+
+                {% if cita.estado == 'PENDIENTE' or cita.estado == 'CONFIRMADA' %}
+                    <a href="{% url 'citas:editar' cita.pk %}" class="boton-reprogramar">
+                        Reprogramar
+                    </a>
+
+                    <form method="post" action="{% url 'citas:cancelar' cita.pk %}" onsubmit="return confirm('¿Estás segura de que deseas cancelar esta cita?');">
+                        {% csrf_token %}
+                        <button type="submit" class="boton-cancelar-cita">
+                            Cancelar
+                        </button>
+                    </form>
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% empty %}
+        <div class="sin-citas">
+            <h2>Aún no tienes citas</h2>
+            <p>Cuando realices una reserva, aparecerá aquí.</p>
+            <a href="{% url 'citas:crear' %}" class="boton-reservar">
+                Reservar mi primera cita
+            </a>
+        </div>
+        {% endfor %}
+
+    </section>
+
+</div>
+{% endblock %}

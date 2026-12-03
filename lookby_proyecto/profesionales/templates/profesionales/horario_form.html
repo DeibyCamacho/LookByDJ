@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ accion }} horario | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/profesionales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-profesionales">
+
+    <section class="formulario-horario-profesional">
+
+        <header class="encabezado-formulario-horario">
+            <span class="etiqueta-profesionales">GESTIÓN DE DISPONIBILIDAD</span>
+            <h2>{{ accion }} horario</h2>
+            <p>Registra los días y las horas de atención del profesional.</p>
+        </header>
+
+        <form method="post" class="formulario-lookby-horarios">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="acciones-formulario-horario">
+                <button type="submit" class="boton-guardar-profesional">
+                    Guardar horario
+                </button>
+
+                <a class="boton-volver-profesional" href="{% url 'profesionales:horarios_lista' %}">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

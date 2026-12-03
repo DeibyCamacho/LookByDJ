@@ -1,0 +1,110 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ofertas de servicios | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/servicios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-servicios">
+
+    <header class="encabezado-lista-ofertas">
+        <div>
+            <span class="etiqueta-servicios">OPORTUNIDADES LOOKBY</span>
+            <h2>Ofertas de servicios</h2>
+            <p>Consulta los servicios, precios y profesionales disponibles.</p>
+        </div>
+
+        {% if user.is_authenticated %}
+            <a class="boton-nueva-oferta"
+               href="{% url 'servicios:oferta_crear' %}">
+                + Nueva oferta
+            </a>
+        {% endif %}
+    </header>
+
+    <section class="lista-ofertas-registradas">
+
+        {% for oferta in ofertas %}
+
+            <article class="tarjeta-oferta-registrada">
+
+                <div class="cabecera-oferta-registrada">
+
+                    <div class="informacion-oferta-registrada">
+                        <span class="etiqueta-servicios">OFERTA DE SERVICIO</span>
+
+                        <h3>
+                            <a href="{% url 'servicios:oferta_detalle' oferta.pk %}">
+                                {{ oferta }}
+                            </a>
+                        </h3>
+
+                        {% if oferta.local %}
+                            <p class="local-oferta-registrada">
+                                {{ oferta.local.nombre }}
+                            </p>
+                        {% else %}
+                            <p class="local-oferta-registrada">
+                                Sin establecimiento asociado
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    {% if oferta.activa %}
+                        <span class="estado-oferta-lista oferta-lista-activa">
+                            Activa
+                        </span>
+                    {% else %}
+                        <span class="estado-oferta-lista oferta-lista-inactiva">
+                            Inactiva
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <div class="datos-oferta-registrada">
+
+                    <div>
+                        <span>Precio</span>
+                        <strong>${{ oferta.precio }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Duración</span>
+                        <strong>{{ oferta.duracion }} minutos</strong>
+                    </div>
+
+                </div>
+
+                <div class="acciones-oferta-registrada">
+                    <a href="{% url 'servicios:oferta_detalle' oferta.pk %}">
+                        Ver detalles →
+                    </a>
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-ofertas-registradas">
+                <span>♡</span>
+                <h3>Aún no hay ofertas registradas</h3>
+                <p>Cuando se creen nuevas ofertas, aparecerán en esta sección.</p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+    <div class="volver-lista-ofertas">
+        <a href="{% url 'servicios:lista' %}">
+            ← Volver a servicios
+        </a>
+    </div>
+
+</div>
+{% endblock %}

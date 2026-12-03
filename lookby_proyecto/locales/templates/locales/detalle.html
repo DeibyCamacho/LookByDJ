@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ local.nombre }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/locales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-locales">
+    <section class="detalle-local">
+        <div class="encabezado-detalle-local">
+            <span class="etiqueta-locales">INFORMACIÓN DEL LOCAL</span>
+
+            <span class="estado-local {% if local.activo %}local-activo{% else %}local-inactivo{% endif %}">
+                {% if local.activo %}Activo{% else %}Desactivado{% endif %}
+            </span>
+        </div>
+
+        <h2>{{ local.nombre }}</h2>
+
+        <p class="descripcion-detalle-local">
+            {{ local.descripcion|default:"Este local no tiene una descripción registrada." }}
+        </p>
+
+        <div class="informacion-local">
+            <div class="dato-local">
+                <span class="icono-dato-local">📍</span>
+                <div>
+                    <strong>Dirección</strong>
+                    <p>{{ local.direccion }}, {{ local.ciudad }}</p>
+                </div>
+            </div>
+
+            {% if local.telefono %}
+            <div class="dato-local">
+                <span class="icono-dato-local">☎</span>
+                <div>
+                    <strong>Teléfono</strong>
+                    <p>{{ local.telefono }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if local.latitud is not None %}
+            <div class="dato-local">
+                <span class="icono-dato-local">🌐</span>
+                <div>
+                    <strong>Coordenadas</strong>
+                    <p>{{ local.latitud }}, {{ local.longitud }}</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="acciones-detalle-local">
+            {% if puede_admin %}
+                <a class="boton-editar-local" href="{% url 'locales:editar' local.pk %}">
+                    Editar local
+                </a>
+                {% if local.activo %}
+                <a class="boton-desactivar-local" href="{% url 'locales:desactivar' local.pk %}">
+                    Desactivar local
+                </a>
+                {% endif %}
+            {% endif %}
+
+            <a class="boton-volver-local" href="{% url 'locales:lista' %}">
+                Volver al listado
+            </a>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Desactivar local | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/locales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-locales">
+    <section class="confirmacion-desactivar-local">
+        <div class="icono-desactivar-local">!</div>
+
+        <span class="etiqueta-locales">GESTIÓN DE LOCALES</span>
+
+        <h2>Desactivar local</h2>
+
+        <p class="mensaje-desactivar-local">
+            ¿Seguro que quieres desactivar
+            <strong>{{ local.nombre }}</strong>?
+        </p>
+
+        <p class="aviso-desactivar-local">
+            El local dejará de mostrarse al público, pero su historial se conservará.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="acciones-desactivar-local">
+                <button type="submit" class="boton-confirmar-desactivar-local">
+                    Sí, desactivar local
+                </button>
+
+                <a class="boton-cancelar-desactivar-local"
+                   href="{% url 'locales:detalle' local.pk %}">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

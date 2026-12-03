@@ -1,0 +1,52 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Desactivar producto | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/productos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-productos">
+
+    <section class="confirmacion-producto">
+
+        <div class="icono-desactivar-producto">!</div>
+
+        <span class="etiqueta-productos">GESTIÓN DE PRODUCTOS</span>
+
+        <h2>Desactivar producto</h2>
+
+        <p class="mensaje-desactivar-producto">
+            ¿Estás segura de que deseas desactivar
+            <strong>{{ producto.nombre }}</strong>?
+        </p>
+
+        <div class="aviso-desactivar-producto">
+            <strong>Importante:</strong>
+            <p>
+                El producto no se eliminará. Se ocultará del catálogo
+                y su historial se conservará.
+            </p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="acciones-desactivar-producto">
+                <button type="submit" class="boton-confirmar-desactivar">
+                    Sí, desactivar
+                </button>
+
+                <a class="boton-volver-producto" href="{% url 'productos:detalle' producto.pk %}">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Desactivar cuenta | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-usuarios">
+
+    <section class="confirmacion-desactivar-usuario">
+
+        <div class="icono-desactivar-usuario">
+            !
+        </div>
+
+        <span class="etiqueta-usuarios">GESTIÓN DE CUENTAS</span>
+
+        <h2>Desactivar cuenta</h2>
+
+        <p class="mensaje-desactivar-usuario">
+            ¿Seguro que quieres desactivar la cuenta de
+            <strong>{{ usuario.nombre_completo }}</strong>
+            ({{ usuario.correo }})?
+        </p>
+
+        <div class="aviso-desactivar-usuario">
+            <strong>Ten en cuenta:</strong>
+            <p>Se conservará el historial de la cuenta aunque esta sea desactivada.</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="acciones-desactivar-usuario">
+
+                <button type="submit" class="boton-confirmar-desactivar-usuario">
+                    Sí, desactivar
+                </button>
+
+                <a class="boton-cancelar-desactivar-usuario"
+                   href="{% url 'usuarios:detalle' usuario.pk %}">
+                    Cancelar
+                </a>
+
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

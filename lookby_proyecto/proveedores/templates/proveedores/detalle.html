@@ -1,30 +1,129 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalle del proveedor | LookBy</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% load static %}
 
-    <h1>Información del proveedor</h1>
+{% block title %}{{ proveedor.nombre }} | LookBy{% endblock %}
 
-    <p><strong>ID:</strong> {{ proveedor.idProveedor }}</p>
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/proveedores.css' %}">
+{% endblock %}
 
-    <p><strong>Nombre:</strong> {{ proveedor.nombre }}</p>
+{% block content %}
+<div class="contenido-proveedores">
 
-    <p><strong>Teléfono:</strong> {{ proveedor.telefono }}</p>
+    <section class="detalle-proveedor">
 
-    <p><strong>Correo:</strong> {{ proveedor.correo }}</p>
+        <header class="encabezado-detalle-proveedor">
+            <div class="avatar-proveedor">
+                {{ proveedor.nombre|slice:":1"|upper }}
+            </div>
 
-    <br>
+            <div>
+                <span class="etiqueta-proveedores">INFORMACIÓN DEL PROVEEDOR</span>
+                <h2>{{ proveedor.nombre }}</h2>
+                <p>Datos de contacto y productos suministrados.</p>
+            </div>
+        </header>
 
-    <a href="{% url 'editar_proveedor' proveedor.idProveedor %}">Editar proveedor</a>
+        <div class="datos-detalle-proveedor">
 
-    <br><br>
+            <div class="dato-proveedor">
+                <span>Teléfono</span>
+                <strong>{{ proveedor.telefono|default:"No registrado" }}</strong>
+            </div>
 
-    <a href="{% url 'listar_proveedores' %}">Volver al listado</a>
+            <div class="dato-proveedor">
+                <span>Correo electrónico</span>
+                <strong>{{ proveedor.correo|default:"No registrado" }}</strong>
+            </div>
 
-</body>
-</html>
+        </div>
+
+        <section class="seccion-suministros">
+
+            <div class="encabezado-suministros">
+                <div>
+                    <h3>Productos suministrados</h3>
+                    <p>Consulta los productos y sus precios de mayoreo.</p>
+                </div>
+
+                <a class="boton-agregar-suministro"
+                   href="{% url 'proveedores:suministro_crear' proveedor.pk %}">
+                    + Agregar producto
+                </a>
+            </div>
+
+            <div class="tabla-responsive-proveedores">
+                <table class="tabla-proveedores">
+
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio de mayoreo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in proveedor.productos_suministrados.all %}
+                            <tr>
+                                <td class="nombre-producto-suministro">
+                                    {{ item.producto.nombre }}
+                                </td>
+
+                                <td class="precio-suministro">
+                                    ${{ item.precioMayoreo }}
+                                </td>
+
+                                <td>
+                                    <div class="acciones-suministro">
+                                        <a class="accion-editar-suministro"
+                                           href="{% url 'proveedores:suministro_editar' proveedor.pk item.pk %}">
+                                            Editar
+                                        </a>
+
+                                        <a class="accion-quitar-suministro"
+                                           href="{% url 'proveedores:suministro_eliminar' proveedor.pk item.pk %}">
+                                            Quitar
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" class="tabla-vacia-proveedores">
+                                    Este proveedor aún no tiene productos asociados.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <div class="acciones-detalle-proveedor">
+
+            <a class="boton-editar-proveedor"
+               href="{% url 'proveedores:editar' proveedor.pk %}">
+                Editar proveedor
+            </a>
+
+            <a class="boton-eliminar-proveedor"
+               href="{% url 'proveedores:eliminar' proveedor.pk %}">
+                Eliminar proveedor
+            </a>
+
+            <a class="boton-volver-proveedor"
+               href="{% url 'proveedores:lista' %}">
+                Volver al listado
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

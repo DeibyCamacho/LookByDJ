@@ -1,50 +1,92 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proveedores | LookBy</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% load static %}
 
-    <h1>Gestión de proveedores</h1>
+{% block title %}Proveedores | LookBy{% endblock %}
 
-    <a href="{% url 'crear_proveedor' %}">Registrar proveedor</a>
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/proveedores.css' %}">
+{% endblock %}
 
-    <hr>
+{% block content %}
+<div class="contenido-proveedores">
 
-    {% if proveedores %}
-        <table border="1" cellpadding="10">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Teléfono</th>
-                    <th>Correo</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
+    <header class="encabezado-lista-proveedores">
 
-            <tbody>
-                {% for proveedor in proveedores %}
-                    <tr>
-                        <td>{{ proveedor.idProveedor }}</td>
-                        <td>{{ proveedor.nombre }}</td>
-                        <td>{{ proveedor.telefono }}</td>
-                        <td>{{ proveedor.correo }}</td>
-                        <td>
-                            <a href="{% url 'detalle_proveedor' proveedor.idProveedor %}">Ver</a>
-                            <a href="{% url 'editar_proveedor' proveedor.idProveedor %}">Editar</a>
-                            <a href="{% url 'eliminar_proveedor' proveedor.idProveedor %}">Eliminar</a>
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% else %}
-        <p>No hay proveedores registrados.</p>
-    {% endif %}
+        <div>
+            <span class="etiqueta-proveedores">ALIADOS DE LOOKBY</span>
+            <h2>Nuestros proveedores</h2>
+            <p>Administra tus proveedores y consulta los productos que suministran.</p>
+        </div>
 
-</body>
-</html>
+        <a class="boton-nuevo-proveedor" href="{% url 'proveedores:crear' %}">
+            + Nuevo proveedor
+        </a>
+
+    </header>
+
+    <section class="lista-proveedores">
+
+        {% for proveedor in proveedores %}
+
+            <article class="tarjeta-proveedor">
+
+                <div class="cabecera-tarjeta-proveedor">
+
+                    <div class="avatar-lista-proveedor">
+                        {{ proveedor.nombre|slice:":1"|upper }}
+                    </div>
+
+                    <div class="nombre-tarjeta-proveedor">
+                        <h3>
+                            <a href="{% url 'proveedores:detalle' proveedor.pk %}">
+                                {{ proveedor.nombre }}
+                            </a>
+                        </h3>
+
+                        <span>Proveedor registrado</span>
+                    </div>
+
+                </div>
+
+                <div class="datos-tarjeta-proveedor">
+
+                    <div class="dato-lista-proveedor">
+                        <span>Teléfono</span>
+                        <strong>{{ proveedor.telefono|default:"No registrado" }}</strong>
+                    </div>
+
+                    <div class="dato-lista-proveedor">
+                        <span>Correo electrónico</span>
+                        <strong>{{ proveedor.correo|default:"No registrado" }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="acciones-tarjeta-proveedor">
+                    <a href="{% url 'proveedores:detalle' proveedor.pk %}">
+                        Ver proveedor →
+                    </a>
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-proveedores">
+                <div class="icono-sin-proveedores">♡</div>
+                <h3>Aún no hay proveedores registrados</h3>
+                <p>Cuando registres proveedores, aparecerán aquí.</p>
+
+                <a class="boton-nuevo-proveedor"
+                   href="{% url 'proveedores:crear' %}">
+                    Registrar primer proveedor
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+{% endblock %}

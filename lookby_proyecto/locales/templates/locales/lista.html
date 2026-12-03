@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Locales | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/locales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-locales">
+
+    <header class="encabezado-lista-locales">
+        <div>
+            <span class="etiqueta-locales">DESCUBRE Y ADMINISTRA</span>
+            <h2>Establecimientos</h2>
+            <p>Encuentra los locales y conoce dónde están ubicados.</p>
+        </div>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'locales:crear' %}" class="boton-registrar-local">
+            + Registrar local
+        </a>
+        {% endif %}
+    </header>
+
+    <form method="get" class="buscador-locales">
+        <div class="campo-busqueda-local">
+            <label for="buscar-nombre-local">Nombre del establecimiento</label>
+            <input
+                type="search"
+                id="buscar-nombre-local"
+                name="nombre"
+                value="{{ nombre }}"
+                placeholder="Ej. LookBy Studio">
+        </div>
+
+        <div class="campo-busqueda-local">
+            <label for="buscar-ciudad-local">Ciudad</label>
+            <input
+                type="search"
+                id="buscar-ciudad-local"
+                name="ciudad"
+                value="{{ ciudad }}"
+                placeholder="Ej. Soacha">
+        </div>
+
+        <button type="submit" class="boton-buscar-local">
+            Buscar
+        </button>
+    </form>
+
+    <div class="lista-locales">
+        {% for local in locales %}
+        <article class="tarjeta-local">
+            <div class="icono-tarjeta-local">⌂</div>
+
+            <div class="informacion-tarjeta-local">
+                <h3>
+                    <a href="{% url 'locales:detalle' local.pk %}">
+                        {{ local.nombre }}
+                    </a>
+                </h3>
+
+                <p class="direccion-tarjeta-local">
+                    <span>📍</span>
+                    {{ local.direccion }}, {{ local.ciudad }}
+                </p>
+
+                {% if not local.activo %}
+                <span class="estado-local local-inactivo">
+                    Desactivado
+                </span>
+                {% else %}
+                <span class="estado-local local-activo">
+                    Activo
+                </span>
+                {% endif %}
+            </div>
+
+            <a href="{% url 'locales:detalle' local.pk %}" class="enlace-detalle-local">
+                Ver detalles →
+            </a>
+        </article>
+        {% empty %}
+        <div class="sin-locales-registrados">
+            <span>⌂</span>
+            <h3>No encontramos establecimientos</h3>
+            <p>Aún no hay locales registrados o no coinciden con tu búsqueda.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

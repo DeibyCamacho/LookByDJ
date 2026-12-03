@@ -1,0 +1,51 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ accion }} servicio | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/servicios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-servicios">
+
+    <section class="formulario-servicio">
+
+        <header class="encabezado-formulario-servicio">
+            <span class="etiqueta-servicios">GESTIÓN DE SERVICIOS</span>
+
+            <h2>{{ accion }} servicio</h2>
+
+            <p>
+                Completa la información para registrar o actualizar
+                un servicio en LookBy.
+            </p>
+        </header>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="formulario-lookby-servicios">
+                {{ form.as_p }}
+            </div>
+
+            <div class="acciones-formulario-servicio">
+
+                <button type="submit" class="boton-guardar-servicio">
+                    Guardar servicio
+                </button>
+
+                <a class="boton-cancelar-formulario-servicio"
+                   href="{% url 'servicios:lista' %}">
+                    Cancelar
+                </a>
+
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

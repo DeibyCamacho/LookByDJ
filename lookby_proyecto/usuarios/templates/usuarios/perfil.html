@@ -1,0 +1,117 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mi perfil | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-usuarios">
+
+    <header class="encabezado-perfil-usuario">
+        <span class="etiqueta-usuarios">TU ESPACIO EN LOOKBY</span>
+        <h2>Mi perfil</h2>
+        <p>Administra tu información personal y tus establecimientos.</p>
+    </header>
+
+    <section class="resumen-perfil-usuario">
+
+        <div class="avatar-perfil-usuario">
+            {{ user.nombre_completo|slice:":1"|upper }}
+        </div>
+
+        <div class="informacion-perfil-usuario">
+            <h3>{{ user.nombre_completo }}</h3>
+            <p>{{ user.correo }}</p>
+
+            <div class="roles-perfil-usuario">
+                {% for rol in roles %}
+                    <span>{{ rol }}</span>
+                {% empty %}
+                    <span>Sin roles asignados</span>
+                {% endfor %}
+            </div>
+        </div>
+
+    </section>
+
+    <section class="formulario-perfil-usuario">
+
+        <header class="titulo-seccion-perfil">
+            <h3>Información personal</h3>
+            <p>Mantén tus datos actualizados.</p>
+        </header>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="formulario-lookby-usuarios">
+                {{ form.as_p }}
+            </div>
+
+            <div class="acciones-formulario-usuario">
+                <button type="submit" class="boton-guardar-usuario">
+                    Guardar cambios
+                </button>
+            </div>
+        </form>
+
+    </section>
+
+    <section class="seccion-locales-perfil">
+
+        <header class="titulo-seccion-perfil titulo-locales-perfil">
+            <div>
+                <h3>Mis locales</h3>
+                <p>Consulta y administra tus establecimientos.</p>
+            </div>
+
+            <a href="{% url 'locales:crear' %}"
+               class="boton-registrar-local-perfil">
+                + Registrar local
+            </a>
+        </header>
+
+        <div class="lista-locales-perfil">
+
+            {% for local in locales %}
+
+                <article class="tarjeta-local-perfil">
+
+                    <div class="icono-local-perfil">⌂</div>
+
+                    <div class="informacion-local-perfil">
+                        <h4>
+                            <a href="{% url 'locales:detalle' local.pk %}">
+                                {{ local.nombre }}
+                            </a>
+                        </h4>
+                        <span>Establecimiento registrado</span>
+                    </div>
+
+                    <a class="boton-editar-local-perfil"
+                       href="{% url 'locales:editar' local.pk %}">
+                        Editar
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <div class="sin-locales-perfil">
+                    <span>♡</span>
+                    <h4>No administras ningún local</h4>
+                    <p>Cuando registres un establecimiento, aparecerá aquí.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

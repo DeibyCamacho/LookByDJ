@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}No disponible | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/locales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-locales">
+    <section class="local-no-disponible">
+        <div class="icono-local-no-disponible">⌂</div>
+
+        <span class="etiqueta-locales">LOOKBY</span>
+
+        <h2>Este local ya no está disponible</h2>
+
+        <p>
+            Lo sentimos, este establecimiento no se encuentra disponible
+            actualmente. Pero puedes explorar otros locales.
+        </p>
+
+        <a href="{% url 'locales:lista' %}" class="boton-ver-locales">
+            Ver otros locales
+        </a>
+    </section>
+</div>
+{% endblock %}

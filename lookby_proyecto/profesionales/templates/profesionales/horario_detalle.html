@@ -1,0 +1,87 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Horario | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/profesionales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-profesionales">
+
+    <section class="detalle-horario-profesional">
+
+        <header class="encabezado-horario-detalle">
+            <span class="etiqueta-profesionales">DISPONIBILIDAD PROFESIONAL</span>
+            <h2>{{ horario }}</h2>
+            <p>Consulta la información de este horario registrado.</p>
+        </header>
+
+        <div class="informacion-horario-detalle">
+
+            <div class="dato-horario-detalle">
+                <span>Profesional</span>
+                <strong>
+                    <a href="{% url 'profesionales:detalle' horario.profesional.pk %}">
+                        {{ horario.profesional }}
+                    </a>
+                </strong>
+            </div>
+
+            <div class="dato-horario-detalle">
+                <span>Día de atención</span>
+                <strong>{{ horario.get_dia_semana_display }}</strong>
+            </div>
+
+            <div class="dato-horario-detalle">
+                <span>Hora de inicio</span>
+                <strong>{{ horario.hora_inicio }}</strong>
+            </div>
+
+            <div class="dato-horario-detalle">
+                <span>Hora de finalización</span>
+                <strong>{{ horario.hora_fin }}</strong>
+            </div>
+
+            <div class="dato-horario-detalle dato-local-horario">
+                <span>Establecimiento</span>
+                <strong>
+                    {% if horario.local %}
+                        {{ horario.local }}
+                    {% else %}
+                        A domicilio / sin local
+                    {% endif %}
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="acciones-horario-detalle">
+
+            <a class="boton-volver-profesional" href="{% url 'profesionales:horarios_lista' %}">
+                Volver a horarios
+            </a>
+
+            {% if puede_editar %}
+
+                <a class="boton-editar-profesional" href="{% url 'profesionales:horario_editar' horario.pk %}">
+                    Editar horario
+                </a>
+
+                <form method="post" action="{% url 'profesionales:horario_eliminar' horario.pk %}" onsubmit="return confirm('¿Eliminar el horario?');">
+                    {% csrf_token %}
+                    <button type="submit" class="boton-eliminar-profesional">
+                        Eliminar horario
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

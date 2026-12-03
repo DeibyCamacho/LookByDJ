@@ -1,0 +1,89 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ usuario.nombre_completo }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-usuarios">
+
+    <section class="detalle-usuario">
+
+        <header class="encabezado-detalle-usuario">
+
+            <div class="avatar-detalle-usuario">
+                {{ usuario.nombre_completo|slice:":1"|upper }}
+            </div>
+
+            <div>
+                <span class="etiqueta-usuarios">PERFIL DE USUARIO</span>
+                <h2>{{ usuario.nombre_completo }}</h2>
+
+                {% if usuario.is_active %}
+                    <span class="estado-usuario estado-usuario-activo">
+                        Cuenta activa
+                    </span>
+                {% else %}
+                    <span class="estado-usuario estado-usuario-inactivo">
+                        Cuenta inactiva
+                    </span>
+                {% endif %}
+            </div>
+
+        </header>
+
+        <div class="informacion-detalle-usuario">
+
+            <div class="dato-detalle-usuario">
+                <span>Correo electrónico</span>
+                <strong>{{ usuario.correo }}</strong>
+            </div>
+
+            <div class="dato-detalle-usuario">
+                <span>Teléfono</span>
+                <strong>{{ usuario.telefono|default:'No registrado' }}</strong>
+            </div>
+
+            <div class="dato-detalle-usuario dato-roles-usuario">
+                <span>Roles asignados</span>
+
+                <div class="lista-roles-usuario">
+                    {% for rol in usuario.roles.all %}
+                        <span class="etiqueta-rol-usuario">{{ rol }}</span>
+                    {% empty %}
+                        <span class="sin-roles-usuario">Sin roles asignados</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="acciones-detalle-usuario">
+
+            <a class="boton-volver-usuario"
+               href="{% if es_propio %}{% url 'usuarios:perfil' %}{% else %}{% url 'usuarios:lista' %}{% endif %}">
+                Volver
+            </a>
+
+            <a class="boton-editar-usuario"
+               href="{% url 'usuarios:editar' usuario.pk %}">
+                Editar cuenta
+            </a>
+
+            {% if usuario.is_active %}
+                <a class="boton-desactivar-usuario"
+                   href="{% url 'usuarios:desactivar' usuario.pk %}">
+                    Desactivar cuenta
+                </a>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

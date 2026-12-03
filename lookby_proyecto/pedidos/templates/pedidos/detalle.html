@@ -1,0 +1,116 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pedido #{{ pedido.pk }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-pedidos">
+
+    <section class="detalle-pedido">
+
+        <header class="encabezado-detalle-pedido">
+            <div>
+                <span class="etiqueta-pedidos">DETALLE DE COMPRA</span>
+                <h2>Pedido #{{ pedido.pk }}</h2>
+                <p>Consulta la información y los productos de tu pedido.</p>
+            </div>
+
+            <span class="estado-pedido">
+                {{ pedido.get_estado_display }}
+            </span>
+        </header>
+
+        <div class="informacion-pedido">
+
+            <article class="dato-pedido">
+                <span>Cliente</span>
+                <strong>{{ pedido.cliente }}</strong>
+            </article>
+
+            <article class="dato-pedido">
+                <span>Establecimiento</span>
+                <strong>{{ pedido.local }}</strong>
+            </article>
+
+            <article class="dato-pedido">
+                <span>Fecha de creación</span>
+                <strong>{{ pedido.fecha_creacion|date:"d/m/Y H:i" }}</strong>
+            </article>
+
+            <article class="dato-pedido dato-direccion-pedido">
+                <span>Dirección de entrega</span>
+                <strong>{{ pedido.direccion_entrega|default:"No indicada" }}</strong>
+            </article>
+
+        </div>
+
+        <section class="seccion-productos-pedido">
+
+            <h3>Productos del pedido</h3>
+
+            <div class="tabla-responsive-pedido">
+                <table class="tabla-pedido">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for detalle in pedido.detalles.all %}
+                            <tr>
+                                <td>{{ detalle.producto.nombre }}</td>
+                                <td>{{ detalle.cantidad }}</td>
+                                <td>${{ detalle.precio_unitario }}</td>
+                                <td>${{ detalle.subtotal }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="tabla-vacia-pedido">
+                                    Este pedido no tiene productos.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <th colspan="3">Total del pedido</th>
+                            <th class="total-pedido">${{ pedido.total }}</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+        </section>
+
+        <div class="acciones-detalle-pedido">
+
+            <a class="boton-volver-pedido" href="{% url 'pedidos:lista' %}">
+                Volver a pedidos
+            </a>
+
+            {% if pedido.estado != 'CANCELADO' and pedido.estado != 'ENTREGADO' %}
+                <a class="boton-editar-pedido" href="{% url 'pedidos:editar' pk=pedido.pk %}">
+                    Editar dirección
+                </a>
+
+                <a class="boton-cancelar-pedido" href="{% url 'pedidos:eliminar' pk=pedido.pk %}">
+                    Cancelar pedido
+                </a>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

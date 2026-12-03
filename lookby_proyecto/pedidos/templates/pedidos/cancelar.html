@@ -1,0 +1,52 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cancelar pedido #{{ pedido.pk }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-pedidos">
+
+    <section class="confirmacion-pedido">
+
+        <div class="icono-cancelar-pedido">!</div>
+
+        <span class="etiqueta-pedidos">GESTIÓN DE PEDIDOS</span>
+
+        <h2>Cancelar pedido #{{ pedido.pk }}</h2>
+
+        <p class="mensaje-cancelacion-pedido">
+            ¿Estás segura de que deseas cancelar este pedido?
+        </p>
+
+        <div class="aviso-cancelacion-pedido">
+            <strong>Ten en cuenta:</strong>
+            <p>
+                El pedido quedará en estado <strong>CANCELADO</strong>
+                y el stock reservado volverá al inventario.
+                No se borrará el historial.
+            </p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="acciones-cancelacion-pedido">
+                <button type="submit" class="boton-confirmar-cancelacion">
+                    Confirmar cancelación
+                </button>
+
+                <a class="boton-volver-pedido" href="{% url 'pedidos:detalle' pk=pedido.pk %}">
+                    Volver al pedido
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

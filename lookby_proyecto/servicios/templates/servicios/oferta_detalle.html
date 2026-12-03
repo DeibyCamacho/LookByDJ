@@ -1,0 +1,101 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Oferta | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/servicios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-servicios">
+
+    <section class="detalle-oferta-servicio">
+
+        <header class="encabezado-detalle-oferta">
+            <span class="etiqueta-servicios">DETALLE DE LA OFERTA</span>
+
+            <h2>{{ oferta.servicio.nombre }}</h2>
+
+            <p class="profesional-oferta">
+                Con <strong>{{ oferta.profesional.usuario.nombre_completo }}</strong>
+            </p>
+        </header>
+
+        <div class="precio-principal-oferta">
+            <span>Precio del servicio</span>
+            <strong>${{ oferta.precio }}</strong>
+        </div>
+
+        <div class="informacion-detalle-oferta">
+
+            <div class="dato-detalle-oferta">
+                <span>Duración</span>
+                <strong>{{ oferta.duracion }} minutos</strong>
+            </div>
+
+            <div class="dato-detalle-oferta">
+                <span>Establecimiento</span>
+                <strong>
+                    {% if oferta.local %}
+                        {{ oferta.local }}
+                    {% else %}
+                        Sin local asociado
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="dato-detalle-oferta">
+                <span>Estado</span>
+                {% if oferta.activa %}
+                    <strong class="estado-detalle-oferta oferta-activa">Activa</strong>
+                {% else %}
+                    <strong class="estado-detalle-oferta oferta-inactiva">Inactiva</strong>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="acciones-reserva-oferta">
+            <a href="{% url 'citas:crear' %}" class="boton-reservar-oferta">
+                Reservar esta oferta
+            </a>
+        </div>
+
+        <div class="acciones-detalle-oferta">
+
+            <a class="boton-volver-oferta"
+               href="{% url 'servicios:ofertas_lista' %}">
+                Volver a ofertas
+            </a>
+
+            {% if puede_editar %}
+
+                <a class="boton-editar-oferta"
+                   href="{% url 'servicios:oferta_editar' oferta.pk %}">
+                    Editar oferta
+                </a>
+
+                {% if oferta.activa %}
+                    <form method="post"
+                          action="{% url 'servicios:oferta_eliminar' oferta.pk %}"
+                          onsubmit="return confirm('¿Desactivar la oferta?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="boton-desactivar-oferta">
+                            Desactivar oferta
+                        </button>
+
+                    </form>
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

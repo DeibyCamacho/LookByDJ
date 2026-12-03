@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Entrar | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-usuarios contenido-acceso-usuarios">
+
+    <section class="tarjeta-acceso-usuario">
+
+        <div class="icono-acceso-usuario">
+            ✦
+        </div>
+
+        <span class="etiqueta-usuarios">BIENVENIDO A LOOKBY</span>
+
+        <h2>Iniciar sesión</h2>
+
+        <p class="descripcion-acceso-usuario">
+            Ingresa a tu cuenta y continúa descubriendo nuevas experiencias.
+        </p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="formulario-lookby-usuarios">
+                {{ form.as_p }}
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <div class="acciones-acceso-usuario">
+
+                <button type="submit" class="boton-entrar-usuario">
+                    Entrar
+                </button>
+
+                <a class="boton-crear-cuenta-usuario"
+                   href="{% url 'usuarios:registro' %}">
+                    Crear cuenta
+                </a>
+
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Usuarios | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-usuarios">
+
+    <header class="encabezado-lista-usuarios">
+        <div>
+            <span class="etiqueta-usuarios">ADMINISTRACIÓN</span>
+            <h2>Cuentas registradas</h2>
+            <p>Consulta y administra las cuentas de LookBy.</p>
+        </div>
+    </header>
+
+    <form method="get" class="buscador-usuarios">
+        <input
+            type="search"
+            name="q"
+            value="{{ q }}"
+            placeholder="Buscar por correo o nombre"
+        >
+        <button type="submit">Buscar</button>
+    </form>
+
+    <section class="lista-usuarios">
+
+        {% for usuario in usuarios %}
+
+            <article class="tarjeta-lista-usuario">
+
+                <div class="avatar-lista-usuario">
+                    {{ usuario.nombre_completo|slice:":1"|upper }}
+                </div>
+
+                <div class="informacion-lista-usuario">
+
+                    <div class="nombre-estado-usuario">
+                        <h3>
+                            <a href="{% url 'usuarios:detalle' usuario.pk %}">
+                                {{ usuario.nombre_completo }}
+                            </a>
+                        </h3>
+
+                        {% if usuario.is_active %}
+                            <span class="estado-usuario estado-usuario-activo">
+                                Activa
+                            </span>
+                        {% else %}
+                            <span class="estado-usuario estado-usuario-inactivo">
+                                Inactiva
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <p>{{ usuario.correo }}</p>
+
+                    <div class="acciones-lista-usuario">
+
+                        <a class="accion-editar-usuario"
+                           href="{% url 'usuarios:editar' usuario.pk %}">
+                            Editar cuenta
+                        </a>
+
+                        {% if usuario.is_active %}
+                            <a class="accion-desactivar-usuario"
+                               href="{% url 'usuarios:desactivar' usuario.pk %}">
+                                Desactivar
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-usuarios-registrados">
+                <span>♡</span>
+                <h3>No se encontraron cuentas</h3>
+                <p>No hay cuentas que coincidan con la búsqueda.</p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+{% endblock %}

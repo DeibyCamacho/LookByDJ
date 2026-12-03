@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ accion }} profesional | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/profesionales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-profesionales">
+
+    <section class="formulario-profesional">
+
+        <header class="encabezado-formulario-profesional">
+            <span class="etiqueta-profesionales">GESTIÓN DE PROFESIONALES</span>
+            <h2>{{ accion }} profesional</h2>
+            <p>Completa la información para mantener actualizado el perfil profesional.</p>
+        </header>
+
+        <form method="post" class="formulario-lookby-profesionales">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="acciones-formulario-profesional">
+                <button type="submit" class="boton-guardar-profesional">
+                    Guardar profesional
+                </button>
+
+                <a class="boton-volver-profesional" href="{% url 'profesionales:lista' %}">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

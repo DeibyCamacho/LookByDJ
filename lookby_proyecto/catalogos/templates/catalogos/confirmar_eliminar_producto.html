@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Quitar producto del catálogo | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/catalogos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-catalogos">
+
+    <section class="confirmacion-catalogo">
+
+        <div class="icono-confirmacion-catalogo">
+            <span>!</span>
+        </div>
+
+        <span class="etiqueta-catalogos">GESTIÓN DEL CATÁLOGO</span>
+
+        <h1>Quitar producto</h1>
+
+        <p class="mensaje-confirmacion-catalogo">
+            ¿Estás segura de que deseas quitar
+            <strong>{{ item.inventario.producto.nombre }}</strong>
+            del catálogo <strong>{{ catalogo.nombre }}</strong>?
+        </p>
+
+        <p class="aviso-catalogo">
+            El producto dejará de aparecer en este catálogo.
+        </p>
+
+        <form method="post" class="acciones-confirmacion-catalogo">
+            {% csrf_token %}
+
+            <button type="submit" class="boton-quitar-catalogo">
+                Sí, quitar producto
+            </button>
+
+            <a class="boton-cancelar-catalogo" href="{% url 'catalogos:detalle' catalogo.pk %}">
+                Cancelar
+            </a>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

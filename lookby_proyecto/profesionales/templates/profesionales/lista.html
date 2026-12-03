@@ -1,0 +1,153 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load permisos %}
+
+{% block title %}Profesionales | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/profesionales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-profesionales">
+
+    <header class="encabezado-lista-profesionales">
+        <div>
+            <span class="etiqueta-profesionales">TALENTO Y BELLEZA</span>
+            <h2>Nuestros profesionales</h2>
+            <p>Encuentra especialistas, conoce sus servicios y consulta su disponibilidad.</p>
+        </div>
+
+        <div class="acciones-lista-profesionales">
+
+            <a class="boton-horarios-profesionales" href="{% url 'profesionales:horarios_lista' %}">
+                Ver horarios
+            </a>
+
+            {% if user.is_authenticated %}
+                <a class="boton-nuevo-horario-profesional" href="{% url 'profesionales:horario_crear' %}">
+                    + Añadir horario
+                </a>
+            {% endif %}
+
+            {% if user|es_admin %}
+                <a class="boton-nuevo-profesional" href="{% url 'profesionales:crear' %}">
+                    + Nuevo profesional
+                </a>
+            {% endif %}
+
+        </div>
+    </header>
+
+    <section class="lista-profesionales">
+
+        {% for profesional in profesionales %}
+
+            <article class="tarjeta-profesional">
+
+                <div class="cabecera-tarjeta-profesional">
+
+                    <div class="avatar-lista-profesional">
+                        {{ profesional.usuario.nombre_completo|slice:":1"|upper }}
+                    </div>
+
+                    <div class="nombre-lista-profesional">
+                        <h3>
+                            <a href="{% url 'profesionales:detalle' profesional.pk %}">
+                                {{ profesional.usuario.nombre_completo }}
+                            </a>
+                        </h3>
+
+                        {% if profesional.domicilio %}
+                            <span class="etiqueta-domicilio-profesional">
+                                Servicio a domicilio
+                            </span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="biografia-tarjeta-profesional">
+                    <p>{{ profesional.biografia|default:'Sin biografía.' }}</p>
+                </div>
+
+                <div class="datos-tarjeta-profesional">
+
+                    <div class="dato-lista-profesional">
+                        <span>Servicio a domicilio</span>
+                        <strong>
+                            {% if profesional.domicilio %}Sí{% else %}No{% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="dato-lista-profesional">
+                        <span>Coordenadas</span>
+                        <strong>
+                            {% if profesional.latitud and profesional.longitud %}
+                                {{ profesional.latitud }}, {{ profesional.longitud }}
+                            {% else %}
+                                Sin definir
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="horarios-tarjeta-profesional">
+
+                    <h4>Disponibilidad</h4>
+
+                    {% for horario in profesional.horarios.all %}
+
+                        <div class="horario-resumen-profesional">
+                            <div>
+                                <strong>{{ horario.get_dia_semana_display }}</strong>
+                                {% if horario.local %}
+                                    <span>{{ horario.local.nombre }}</span>
+                                {% endif %}
+                            </div>
+
+                            <span class="hora-resumen-profesional">
+                                {{ horario.hora_inicio }} – {{ horario.hora_fin }}
+                            </span>
+                        </div>
+
+                    {% empty %}
+
+                        <p class="sin-horarios-tarjeta">
+                            Sin horarios publicados.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="acciones-tarjeta-profesional">
+                    <a href="{% url 'profesionales:detalle' profesional.pk %}">
+                        Ver perfil completo →
+                    </a>
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-profesionales">
+                <div class="icono-sin-profesionales">♡</div>
+                <h3>Aún no hay profesionales registrados</h3>
+                <p>Cuando se registren profesionales, aparecerán sus perfiles aquí.</p>
+
+                {% if user|es_admin %}
+                    <a class="boton-nuevo-profesional" href="{% url 'profesionales:crear' %}">
+                        Registrar profesional
+                    </a>
+                {% endif %}
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+{% endblock %}

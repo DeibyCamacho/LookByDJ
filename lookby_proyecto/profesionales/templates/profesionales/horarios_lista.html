@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Horarios | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/profesionales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-profesionales">
+
+    <header class="encabezado-lista-horarios">
+        <div>
+            <span class="etiqueta-profesionales">DISPONIBILIDAD</span>
+            <h2>Horarios de profesionales</h2>
+            <p>Consulta los días y horarios de atención registrados.</p>
+        </div>
+
+        {% if user.is_authenticated %}
+            <a class="boton-nuevo-horario" href="{% url 'profesionales:horario_crear' %}">
+                + Nuevo horario
+            </a>
+        {% endif %}
+    </header>
+
+    <section class="lista-horarios-registrados">
+
+        {% for horario in horarios %}
+
+            <article class="tarjeta-horario-registrado">
+
+                <div class="icono-horario-registrado">
+                    ◷
+                </div>
+
+                <div class="informacion-horario-registrado">
+                    <span class="etiqueta-profesionales">HORARIO REGISTRADO</span>
+                    <h3>{{ horario }}</h3>
+                </div>
+
+                <a class="boton-ver-horario" href="{% url 'profesionales:horario_detalle' horario.pk %}">
+                    Ver detalle →
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-horarios-registrados">
+                <div class="icono-sin-horarios">◷</div>
+                <h3>Aún no hay horarios registrados</h3>
+                <p>Cuando se registren horarios de profesionales, aparecerán aquí.</p>
+
+                {% if user.is_authenticated %}
+                    <a class="boton-nuevo-horario" href="{% url 'profesionales:horario_crear' %}">
+                        Registrar horario
+                    </a>
+                {% endif %}
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+    <div class="volver-lista-horarios">
+        <a href="{% url 'profesionales:lista' %}">
+            ← Volver a profesionales
+        </a>
+    </div>
+
+</div>
+{% endblock %}

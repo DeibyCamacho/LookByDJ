@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titulo }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/locales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-locales">
+    <section class="formulario-local">
+        <div class="encabezado-formulario-local">
+            <span class="etiqueta-locales">GESTIÓN DE LOCALES</span>
+            <h2>{{ titulo }}</h2>
+            <p>Completa la información para registrar o actualizar tu local.</p>
+        </div>
+
+        <form method="post" novalidate class="formulario-lookby-local">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="acciones-formulario-local">
+                <button type="submit" class="boton-guardar-local">
+                    Guardar local
+                </button>
+
+                <a class="boton-cancelar-local" href="{% url 'locales:lista' %}">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

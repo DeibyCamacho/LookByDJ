@@ -1,0 +1,180 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load permisos %}
+
+{% block title %}Servicios y precios | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/servicios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-servicios">
+
+    <header class="encabezado-lista-servicios">
+        <div>
+            <span class="etiqueta-servicios">DESCUBRE LOOKBY</span>
+            <h2>Servicios y precios</h2>
+            <p>Explora los servicios, conoce sus ofertas y encuentra tu próxima experiencia.</p>
+        </div>
+
+        <div class="acciones-lista-servicios">
+
+            <a class="boton-todas-ofertas"
+               href="{% url 'servicios:ofertas_lista' %}">
+                Ver todas las ofertas
+            </a>
+
+            {% if user.is_authenticated %}
+                <a class="boton-nueva-oferta"
+                   href="{% url 'servicios:oferta_crear' %}">
+                    + Nueva oferta
+                </a>
+            {% endif %}
+
+            {% if user|es_admin %}
+                <a class="boton-nuevo-servicio"
+                   href="{% url 'servicios:crear' %}">
+                    + Nuevo servicio
+                </a>
+            {% endif %}
+
+        </div>
+    </header>
+
+    <section class="seccion-precios-servicios" id="precios">
+
+        <div class="titulo-seccion-servicios">
+            <div>
+                <span class="etiqueta-servicios">OPCIONES DISPONIBLES</span>
+                <h3>Precios de servicios activos</h3>
+                <p>Compara ofertas, profesionales y establecimientos.</p>
+            </div>
+        </div>
+
+        <div class="lista-precios-servicios">
+
+            {% for oferta in ofertas %}
+
+                <article class="tarjeta-precio-servicio">
+
+                    <div class="cabecera-precio-servicio">
+                        <div>
+                            <h4>
+                                <a href="{% url 'servicios:oferta_detalle' oferta.pk %}">
+                                    {{ oferta.servicio.nombre }}
+                                </a>
+                            </h4>
+
+                            <span class="categoria-precio-servicio">
+                                {{ oferta.servicio.categoria }}
+                            </span>
+                        </div>
+
+                        <span class="precio-destacado-servicio">
+                            ${{ oferta.precio }}
+                        </span>
+                    </div>
+
+                    <div class="datos-precio-servicio">
+
+                        <div>
+                            <span>Profesional</span>
+                            <strong>
+                                <a href="{% url 'profesionales:detalle' oferta.profesional.pk %}">
+                                    {{ oferta.profesional.usuario.nombre_completo }}
+                                </a>
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Establecimiento</span>
+                            <strong>
+                                {% if oferta.local %}
+                                    {{ oferta.local.nombre }}
+                                {% else %}
+                                    No especificado
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Duración</span>
+                            <strong>{{ oferta.duracion }} minutos</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="acciones-precio-servicio">
+                        <a href="{% url 'citas:crear' %}">
+                            Reservar cita →
+                        </a>
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="sin-ofertas-servicios">
+                    <span>♡</span>
+                    <h4>Aún no hay ofertas activas</h4>
+                    <p>Pronto encontrarás nuevas opciones disponibles.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="seccion-catalogo-servicios" id="catalogo">
+
+        <div class="titulo-seccion-servicios">
+            <div>
+                <span class="etiqueta-servicios">NUESTRO CATÁLOGO</span>
+                <h3>Catálogo de servicios</h3>
+                <p>Conoce las diferentes categorías y servicios disponibles.</p>
+            </div>
+        </div>
+
+        <div class="lista-catalogo-servicios">
+
+            {% for servicio in servicios %}
+
+                <article class="tarjeta-catalogo-servicio">
+
+                    <div class="icono-catalogo-servicio">✦</div>
+
+                    <div class="informacion-catalogo-servicio">
+                        <h4>
+                            <a href="{% url 'servicios:detalle' servicio.pk %}">
+                                {{ servicio.nombre }}
+                            </a>
+                        </h4>
+
+                        <span>{{ servicio.categoria }}</span>
+                    </div>
+
+                    <a class="enlace-catalogo-servicio"
+                       href="{% url 'servicios:detalle' servicio.pk %}">
+                        Ver detalle →
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <div class="sin-servicios-catalogo">
+                    <h4>Aún no hay servicios registrados</h4>
+                    <p>El catálogo aparecerá aquí cuando se registren servicios.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

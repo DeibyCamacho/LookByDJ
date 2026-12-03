@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titulo }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/productos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-productos">
+
+    <section class="formulario-producto">
+
+        <header class="encabezado-formulario-producto">
+            <span class="etiqueta-productos">GESTIÓN DE PRODUCTOS</span>
+            <h2>{{ titulo }}</h2>
+            <p>
+                Completa los datos del producto para mantener actualizado
+                el catálogo de LookBy.
+            </p>
+        </header>
+
+        <form method="post" novalidate class="formulario-lookby-productos">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="acciones-formulario-producto">
+                <button type="submit" class="boton-guardar-producto">
+                    Guardar producto
+                </button>
+
+                {% if producto %}
+                    <a class="boton-volver-producto" href="{% url 'productos:detalle' producto.pk %}">
+                        Cancelar
+                    </a>
+                {% else %}
+                    <a class="boton-volver-producto" href="{% url 'productos:lista' %}">
+                        Cancelar
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

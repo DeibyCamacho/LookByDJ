@@ -1,0 +1,63 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eliminar proveedor | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/proveedores.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-proveedores">
+
+    <section class="confirmacion-eliminar-proveedor">
+
+        <div class="icono-eliminar-proveedor">!</div>
+
+        <span class="etiqueta-proveedores">GESTIÓN DE PROVEEDORES</span>
+
+        <h2>Eliminar proveedor</h2>
+
+        <p class="mensaje-eliminar-proveedor">
+            ¿Estás segura de que deseas eliminar a
+            <strong>{{ proveedor.nombre }}</strong>?
+        </p>
+
+        {% if con_vinculos %}
+            <div class="alerta-proveedor-vinculado">
+                <strong>No se puede eliminar este proveedor.</strong>
+                <p>
+                    Tiene productos suministrados registrados.
+                    Quita esas relaciones primero.
+                </p>
+            </div>
+        {% else %}
+            <p class="aviso-eliminar-proveedor">
+                Esta acción eliminará el registro del proveedor.
+            </p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="acciones-eliminar-proveedor">
+
+                <button type="submit"
+                        class="boton-confirmar-eliminar-proveedor"
+                        {% if con_vinculos %}disabled{% endif %}>
+                    Sí, eliminar
+                </button>
+
+                <a class="boton-cancelar-eliminar-proveedor"
+                   href="{% url 'proveedores:detalle' proveedor.pk %}">
+                    Cancelar
+                </a>
+
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

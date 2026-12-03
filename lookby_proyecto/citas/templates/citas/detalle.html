@@ -1,0 +1,89 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cita #{{ cita.id }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/citas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-citas">
+
+    <section class="detalle-cita">
+
+        <div class="encabezado-detalle-cita">
+            <span class="etiqueta-citas">TU EXPERIENCIA LOOKBY</span>
+            <h1>Detalle de tu cita</h1>
+            <p>Información completa de tu reserva.</p>
+        </div>
+
+        <div class="numero-cita">
+            Cita #{{ cita.id }}
+        </div>
+
+        <div class="informacion-cita">
+
+            <div class="dato-cita">
+                <span>Servicio</span>
+                <strong>{{ cita.oferta.servicio.nombre }}</strong>
+            </div>
+
+            <div class="dato-cita">
+                <span>Profesional</span>
+                <strong>{{ cita.oferta.profesional.usuario.nombre_completo }}</strong>
+            </div>
+
+            <div class="dato-cita">
+                <span>Cliente</span>
+                <strong>{{ cita.cliente.nombre_completo }}</strong>
+            </div>
+
+            <div class="dato-cita">
+                <span>Fecha y hora de inicio</span>
+                <strong>{{ cita.fecha_inicio }}</strong>
+            </div>
+
+            <div class="dato-cita">
+                <span>Fecha y hora de finalización</span>
+                <strong>{{ cita.fecha_fin }}</strong>
+            </div>
+
+            <div class="dato-cita">
+                <span>Precio</span>
+                <strong class="precio-cita">${{ cita.precio }}</strong>
+            </div>
+
+        </div>
+
+        <div class="estado-cita">
+            <span>Estado de la reserva</span>
+            <strong class="badge">{{ cita.estado }}</strong>
+        </div>
+
+        <div class="acciones-detalle-cita">
+
+            <a class="boton-volver-citas" href="{% url 'citas:lista' %}">
+                Volver a mis citas
+            </a>
+
+            {% if puede_cambiar %}
+                <a class="boton-reprogramar" href="{% url 'citas:editar' cita.pk %}">
+                    Reprogramar cita
+                </a>
+
+                <form method="post" action="{% url 'citas:cancelar' cita.pk %}" onsubmit="return confirm('¿Cancelar la cita?');">
+                    {% csrf_token %}
+                    <button type="submit" class="boton-cancelar-cita">
+                        Cancelar cita
+                    </button>
+                </form>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

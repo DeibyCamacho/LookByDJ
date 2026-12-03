@@ -1,0 +1,125 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load permisos %}
+
+{% block title %}{{ catalogo.nombre }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/catalogos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-catalogos">
+
+    <section class="encabezado-detalle-catalogo">
+        <div>
+            <span class="etiqueta-catalogos">CATÁLOGO LOOKBY</span>
+            <h1>{{ catalogo.nombre }}</h1>
+            <p class="local-catalogo">
+                <strong>Establecimiento:</strong> {{ catalogo.local.nombre }}
+            </p>
+            <p class="descripcion-catalogo">
+                {{ catalogo.descripcion|default:"Este catálogo aún no tiene una descripción." }}
+            </p>
+        </div>
+
+        {% if user|es_admin %}
+        <a href="{% url 'catalogos:producto_crear' catalogo.pk %}" class="boton-agregar-producto">
+            + Agregar producto
+        </a>
+        {% endif %}
+    </section>
+
+    <section class="seccion-productos-catalogo">
+
+        <div class="titulo-productos-catalogo">
+            <div>
+                <span class="etiqueta-catalogos">INVENTARIO</span>
+                <h2>Productos del catálogo</h2>
+            </div>
+            <span class="contador-productos">{{ items|length }} productos</span>
+        </div>
+
+        <div class="tabla-responsive-catalogo">
+            <table class="tabla-catalogo">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Stock disponible</th>
+                        <th>Precio de venta</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td class="nombre-producto-catalogo">
+                            {{ item.inventario.producto.nombre }}
+                        </td>
+
+                        <td>
+                            <span class="stock-catalogo">
+                                {{ item.inventario.stock_actual }}
+                            </span>
+                        </td>
+
+                        <td class="precio-producto-catalogo">
+                            ${{ item.inventario.precio_venta }}
+                        </td>
+
+                        <td>
+                            {% if user|es_admin %}
+                            <div class="acciones-producto-catalogo">
+                                <a href="{% url 'catalogos:producto_editar' catalogo.pk item.pk %}" class="accion-editar-catalogo">
+                                    Editar
+                                </a>
+
+                                <a href="{% url 'catalogos:producto_eliminar' catalogo.pk item.pk %}" class="accion-quitar-catalogo">
+                                    Quitar
+                                </a>
+                            </div>
+                            {% else %}
+                                <span class="sin-acciones-catalogo">Sin acciones</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="tabla-vacia-catalogo">
+                            <strong>Este catálogo aún no tiene productos.</strong>
+                            <p>Cuando se agreguen productos, aparecerán aquí.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    {% if user|es_admin %}
+    <section class="acciones-administracion-catalogo">
+        <h3>Administrar catálogo</h3>
+
+        <div class="botones-administracion-catalogo">
+            <a href="{% url 'catalogos:editar' catalogo.pk %}" class="boton-editar-catalogo">
+                Editar catálogo
+            </a>
+
+            <a href="{% url 'catalogos:eliminar' catalogo.pk %}" class="boton-eliminar-catalogo">
+                Eliminar catálogo
+            </a>
+        </div>
+    </section>
+    {% endif %}
+
+    <div class="volver-catalogos">
+        <a href="{% url 'catalogos:lista' %}">← Volver al listado de catálogos</a>
+    </div>
+
+</div>
+{% endblock %}
+  

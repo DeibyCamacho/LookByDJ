@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Quitar producto del proveedor | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/proveedores.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-proveedores">
+
+    <section class="confirmacion-suministro">
+
+        <div class="icono-quitar-suministro">−</div>
+
+        <span class="etiqueta-proveedores">GESTIÓN DE PROVEEDORES</span>
+
+        <h2>Quitar producto del proveedor</h2>
+
+        <p class="mensaje-quitar-suministro">
+            ¿Estás segura de que deseas quitar
+            <strong>{{ suministro.producto.nombre }}</strong>
+            de <strong>{{ proveedor.nombre }}</strong>?
+        </p>
+
+        <p class="aviso-quitar-suministro">
+            Esta acción eliminará la asociación entre el producto y este proveedor.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="acciones-confirmacion-suministro">
+                <button type="submit" class="boton-quitar-suministro">
+                    Sí, quitar producto
+                </button>
+
+                <a class="boton-cancelar-suministro"
+                   href="{% url 'proveedores:detalle' proveedor.pk %}">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

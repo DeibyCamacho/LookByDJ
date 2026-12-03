@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titulo }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/proveedores.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-proveedores">
+
+    <section class="formulario-proveedor">
+
+        <header class="encabezado-formulario-proveedor">
+            <span class="etiqueta-proveedores">GESTIÓN DE PROVEEDORES</span>
+
+            <h2>{{ titulo }}</h2>
+
+            <p>
+                Registra la información de contacto del proveedor
+                para gestionar sus productos suministrados.
+            </p>
+        </header>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="formulario-lookby-proveedores">
+                {{ form.as_p }}
+            </div>
+
+            <div class="acciones-formulario-proveedor">
+
+                <button type="submit" class="boton-guardar-proveedor">
+                    Guardar proveedor
+                </button>
+
+                {% if proveedor %}
+                    <a class="boton-cancelar-proveedor"
+                       href="{% url 'proveedores:detalle' proveedor.pk %}">
+                        Cancelar
+                    </a>
+                {% else %}
+                    <a class="boton-cancelar-proveedor"
+                       href="{% url 'proveedores:lista' %}">
+                        Cancelar
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

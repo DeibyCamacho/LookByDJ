@@ -1,0 +1,142 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ profesional.usuario.nombre_completo }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/profesionales.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-profesionales">
+
+    <section class="detalle-profesional">
+
+        <header class="encabezado-detalle-profesional">
+            <div class="avatar-profesional">
+                {{ profesional.usuario.nombre_completo|slice:":1"|upper }}
+            </div>
+
+            <div class="titulo-detalle-profesional">
+                <span class="etiqueta-profesionales">PERFIL PROFESIONAL</span>
+                <h2>{{ profesional.usuario.nombre_completo }}</h2>
+                <p>Conoce su experiencia y disponibilidad en LookBy.</p>
+            </div>
+        </header>
+
+        <div class="biografia-profesional">
+            <h3>Sobre el profesional</h3>
+            <p>{{ profesional.biografia|default:'Sin biografía.' }}</p>
+        </div>
+
+        <section class="informacion-profesional">
+            <h3>Información de contacto y servicio</h3>
+
+            <div class="datos-profesional">
+
+                <div class="dato-profesional">
+                    <span>Servicio a domicilio</span>
+                    <strong>
+                        {% if profesional.domicilio %}
+                            Disponible
+                        {% else %}
+                            No disponible
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="dato-profesional">
+                    <span>Coordenadas</span>
+                    <strong>
+                        {% if profesional.latitud and profesional.longitud %}
+                            {{ profesional.latitud }}, {{ profesional.longitud }}
+                        {% else %}
+                            Sin definir
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="dato-profesional dato-correo-profesional">
+                    <span>Correo electrónico</span>
+                    <strong>{{ profesional.usuario.correo }}</strong>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="horarios-profesional">
+
+            <div class="encabezado-horarios-profesional">
+                <div>
+                    <span class="etiqueta-profesionales">DISPONIBILIDAD</span>
+                    <h3>Horarios publicados</h3>
+                </div>
+                <span class="contador-horarios">
+                    {{ profesional.horarios.count }} horarios
+                </span>
+            </div>
+
+            <div class="lista-horarios-profesional">
+
+                {% for horario in profesional.horarios.all %}
+
+                    <a class="tarjeta-horario-profesional" href="{% url 'profesionales:horario_detalle' horario.pk %}">
+
+                        <div class="dia-horario-profesional">
+                            <strong>{{ horario.get_dia_semana_display }}</strong>
+                            {% if horario.local %}
+                                <span>{{ horario.local.nombre }}</span>
+                            {% else %}
+                                <span>Sin establecimiento asignado</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="hora-horario-profesional">
+                            {{ horario.hora_inicio }} – {{ horario.hora_fin }}
+                        </div>
+
+                        <span class="flecha-horario">→</span>
+
+                    </a>
+
+                {% empty %}
+
+                    <div class="sin-horarios-profesional">
+                        <h4>No hay horarios publicados</h4>
+                        <p>Este profesional todavía no ha registrado su disponibilidad.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <div class="acciones-detalle-profesional">
+
+            <a class="boton-volver-profesional" href="{% url 'profesionales:lista' %}">
+                Volver
+            </a>
+
+            {% if puede_editar %}
+
+                <a class="boton-editar-profesional" href="{% url 'profesionales:editar' profesional.pk %}">
+                    Editar perfil
+                </a>
+
+                <form method="post" action="{% url 'profesionales:eliminar' profesional.pk %}" onsubmit="return confirm('¿Eliminar el perfil?');">
+                    {% csrf_token %}
+                    <button type="submit" class="boton-eliminar-profesional">
+                        Eliminar perfil
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

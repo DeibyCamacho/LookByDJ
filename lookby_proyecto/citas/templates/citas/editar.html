@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Reprogramar cita | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/citas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-citas">
+
+    <section class="formulario-cita">
+
+        <div class="encabezado-cita">
+            <span class="etiqueta-citas">GESTIONA TU RESERVA</span>
+            <h1>Reprogramar cita</h1>
+            <p>Actualiza la fecha y los detalles de tu próxima experiencia.</p>
+        </div>
+
+        <div class="nota-cita">
+            <strong>Cita #{{ cita.id }}</strong>
+            <p>Fecha y hora actuales: {{ cita.fecha_inicio }}</p>
+        </div>
+
+        <form method="post" class="formulario-lookby-citas">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="acciones-cita">
+                <button type="submit" class="boton-reservar">
+                    Guardar cambios
+                </button>
+
+                <a class="boton-volver-citas" href="{% url 'citas:detalle' cita.pk %}">
+                    Volver al detalle
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

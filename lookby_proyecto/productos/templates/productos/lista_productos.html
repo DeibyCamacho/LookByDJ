@@ -1,0 +1,120 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load permisos %}
+
+{% block title %}Catálogo de productos | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/productos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-productos">
+
+    <header class="encabezado-lista-productos">
+        <div>
+            <span class="etiqueta-productos">CATÁLOGO LOOKBY</span>
+            <h2>Productos</h2>
+            <p>Descubre los productos disponibles y consulta sus precios por establecimiento.</p>
+        </div>
+
+        {% if user|es_admin %}
+            <a class="boton-nuevo-producto" href="{% url 'productos:crear' %}">
+                + Nuevo producto
+            </a>
+        {% endif %}
+    </header>
+
+    <section class="lista-productos">
+
+        {% for p in productos %}
+
+            <article class="tarjeta-producto">
+
+                <div class="cabecera-tarjeta-producto">
+                    <div>
+                        <span class="etiqueta-tarjeta-producto">PRODUCTO</span>
+                        <h3>{{ p.nombre }}</h3>
+                        <p class="categoria-tarjeta-producto">
+                            {{ p.categoria|default:"Sin categoría" }}
+                        </p>
+                    </div>
+
+                    {% if not p.activo %}
+                        <span class="estado-producto producto-inactivo">
+                            Desactivado
+                        </span>
+                    {% else %}
+                        <span class="estado-producto producto-activo">
+                            Disponible
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div class="descripcion-tarjeta-producto">
+                    <span>Descripción</span>
+                    <p>{{ p.descripcion|default:"Sin descripción disponible." }}</p>
+                </div>
+
+                <div class="precios-producto">
+                    <h4>Precios por establecimiento</h4>
+
+                    {% for inv in p.inventarios.all %}
+                        <div class="precio-establecimiento">
+                            <span>{{ inv.local.nombre }}</span>
+                            <strong>${{ inv.precio_venta }}</strong>
+                        </div>
+                    {% empty %}
+                        <p class="sin-precio-producto">
+                            Sin precio registrado
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <div class="acciones-tarjeta-producto">
+
+                    <a class="boton-solicitar-producto" href="{% url 'pedidos:crear' %}?producto={{ p.pk }}">
+                        Solicitar
+                    </a>
+
+                    <a class="boton-detalle-producto" href="{% url 'productos:detalle' p.pk %}">
+                        Ver detalle
+                    </a>
+
+                    {% if user|es_admin %}
+                        <a class="boton-editar-producto" href="{% url 'productos:editar' p.pk %}">
+                            Editar
+                        </a>
+
+                        <a class="boton-desactivar-producto" href="{% url 'productos:eliminar' p.pk %}">
+                            Desactivar
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-productos">
+                <div class="icono-sin-productos">♡</div>
+                <h3>No hay productos registrados</h3>
+                <p>
+                    Todavía no hay productos disponibles en el catálogo.
+                </p>
+
+                {% if user|es_admin %}
+                    <a class="boton-nuevo-producto" href="{% url 'productos:crear' %}">
+                        Registrar producto
+                    </a>
+                {% endif %}
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+{% endblock %}

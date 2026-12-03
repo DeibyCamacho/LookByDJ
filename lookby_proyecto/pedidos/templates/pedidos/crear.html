@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nuevo pedido | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-pedidos">
+
+    <section class="formulario-pedido">
+
+        <header class="encabezado-formulario-pedido">
+            <span class="etiqueta-pedidos">GESTIÓN DE PEDIDOS</span>
+            <h2>Crear nuevo pedido</h2>
+            <p>
+                Completa la información para registrar tu pedido.
+                El total se calcula automáticamente con el precio del local
+                y se descuenta el stock.
+            </p>
+        </header>
+
+        <form method="post" class="formulario-lookby-pedidos">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="acciones-formulario-pedido">
+                <button type="submit" class="boton-confirmar-pedido">
+                    Confirmar pedido
+                </button>
+
+                <a class="boton-volver-pedido" href="{% url 'pedidos:lista' %}">
+                    Volver a pedidos
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

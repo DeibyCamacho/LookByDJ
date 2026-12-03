@@ -1,0 +1,119 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load permisos %}
+
+{% block title %}{{ producto.nombre }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/productos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-productos">
+
+    <section class="detalle-producto">
+
+        <header class="encabezado-detalle-producto">
+            <div>
+                <span class="etiqueta-productos">INFORMACIÓN DEL PRODUCTO</span>
+
+                <h2>
+                    {{ producto.nombre }}
+                    {% if not producto.activo %}
+                        <span class="producto-desactivado">(Desactivado)</span>
+                    {% endif %}
+                </h2>
+
+                <p class="categoria-producto">
+                    {{ producto.categoria|default:"Sin categoría" }}
+                </p>
+            </div>
+
+            <span class="estado-producto {% if producto.activo %}producto-activo{% else %}producto-inactivo{% endif %}">
+                {% if producto.activo %}Activo{% else %}Desactivado{% endif %}
+            </span>
+        </header>
+
+        <div class="descripcion-producto">
+            <h3>Descripción</h3>
+            <p>{{ producto.descripcion|default:"Sin descripción." }}</p>
+        </div>
+
+        <section class="seccion-inventarios-producto">
+
+            <div class="titulo-inventarios-producto">
+                <div>
+                    <span class="etiqueta-productos">DISPONIBILIDAD</span>
+                    <h3>Precios y existencias por local</h3>
+                </div>
+            </div>
+
+            <div class="tabla-responsive-producto">
+                <table class="tabla-producto">
+                    <thead>
+                        <tr>
+                            <th>Establecimiento</th>
+                            <th>Precio de venta</th>
+                            <th>Stock disponible</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for inv in producto.inventarios.all %}
+                            <tr>
+                                <td class="nombre-local-producto">
+                                    {{ inv.local.nombre }}
+                                </td>
+                                <td class="precio-local-producto">
+                                    ${{ inv.precio_venta }}
+                                </td>
+                                <td>
+                                    <span class="stock-producto">
+                                        {{ inv.stock_actual }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" class="tabla-vacia-producto">
+                                    Este producto aún no tiene existencias registradas.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        {% if user|es_admin %}
+            <section class="acciones-administracion-producto">
+                <h3>Administrar producto</h3>
+
+                <div class="botones-administracion-producto">
+                    <a class="boton-editar-producto" href="{% url 'productos:editar' producto.pk %}">
+                        Editar producto
+                    </a>
+
+                    <a class="boton-desactivar-producto" href="{% url 'productos:eliminar' producto.pk %}">
+                        Desactivar producto
+                    </a>
+
+                    <a class="boton-inventario-producto" href="{% url 'inventario:crear' %}">
+                        Agregar inventario
+                    </a>
+                </div>
+            </section>
+        {% endif %}
+
+        <div class="volver-productos">
+            <a href="{% url 'productos:lista' %}">
+                ← Volver al catálogo
+            </a>
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

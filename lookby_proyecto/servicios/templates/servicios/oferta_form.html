@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ accion }} oferta | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/servicios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-servicios">
+
+    <section class="formulario-oferta-servicio">
+
+        <header class="encabezado-formulario-oferta">
+            <span class="etiqueta-servicios">GESTIÓN DE OFERTAS</span>
+
+            <h2>{{ accion }} oferta de servicio</h2>
+
+            <p>
+                Registra los detalles, el precio y la duración de la oferta.
+            </p>
+        </header>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="formulario-lookby-ofertas">
+                {{ form.as_p }}
+            </div>
+
+            <div class="acciones-formulario-oferta">
+
+                <button type="submit" class="boton-guardar-oferta">
+                    Guardar oferta
+                </button>
+
+                <a class="boton-cancelar-oferta"
+                   href="{% url 'servicios:ofertas_lista' %}">
+                    Cancelar
+                </a>
+
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LookBy | Encuentra tu estilo{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_head %}{% endblock %}            
+</head>
+<body>
+
+    <header class="encabezado">
+        <a href="{% url 'inicio:home' %}" class="logo">LOOK<span>BY.</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="navegacion">
+    <span class="linea-hamburguesa"></span>
+    <span class="linea-hamburguesa"></span>
+    <span class="linea-hamburguesa"></span>
+</button>
+
+        <nav class="navegacion" id="navegacion">
+            <a href="{% url 'inicio:home' %}">Inicio</a>
+            <a href="{% url 'servicios:lista' %}">Servicios</a>
+            <a href="{% url 'profesionales:lista' %}">Profesionales</a>
+            <a href="{% url 'locales:lista' %}">Establecimientos</a>
+
+            {% if user.is_authenticated %}
+    <a href="{% url 'usuarios:perfil' %}">Mi perfil</a>
+
+    <form method="post" action="{% url 'usuarios:salir' %}">
+        {% csrf_token %}
+        <button type="submit" class="boton-salir">Salir</button>
+    </form>
+{% else %}
+    <a href="{% url 'usuarios:entrar' %}">Iniciar sesión</a>
+    <a href="{% url 'usuarios:registro' %}">Registrarse</a>
+{% endif %}
+        </nav>
+    </header>
+
+    <main class="contenedor-principal">
+        {% if messages %}
+            <div class="mensajes">
+                {% for message in messages %}
+                    <div class="mensaje {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="pie-pagina">
+        <p>© {% now "Y" %} LookBy. Belleza, confianza y experiencias.</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navegacion = document.getElementById('navegacion');
+
+        menuToggle.addEventListener('click', function () {
+            navegacion.classList.toggle('activo');
+        });
+    </script>
+
+</body>
+</html>

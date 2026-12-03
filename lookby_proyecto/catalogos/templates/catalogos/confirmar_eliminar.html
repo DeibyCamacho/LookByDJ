@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eliminar catálogo | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/catalogos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-catalogos">
+
+    <section class="confirmacion-catalogo">
+
+        <div class="icono-confirmacion-catalogo">
+            <span>!</span>
+        </div>
+
+        <span class="etiqueta-catalogos">GESTIÓN DE CATÁLOGOS</span>
+
+        <h1>Eliminar catálogo</h1>
+
+        <p class="mensaje-confirmacion-catalogo">
+            ¿Estás segura de que deseas eliminar el catálogo
+            <strong>{{ catalogo.nombre }}</strong>?
+        </p>
+
+        {% if con_productos %}
+            <div class="alerta-catalogo">
+                <strong>No se puede eliminar este catálogo.</strong>
+                <p>Todavía tiene productos asociados. Primero debes quitarlos del catálogo.</p>
+            </div>
+        {% else %}
+            <p class="aviso-catalogo">
+                Esta acción eliminará el catálogo. Verifica que realmente deseas continuar.
+            </p>
+        {% endif %}
+
+        <form method="post" class="acciones-confirmacion-catalogo">
+            {% csrf_token %}
+
+            <button type="submit" class="boton-quitar-catalogo" {% if con_productos %}disabled{% endif %}>
+                Sí, eliminar catálogo
+            </button>
+
+            <a class="boton-cancelar-catalogo" href="{% url 'catalogos:detalle' catalogo.pk %}">
+                Cancelar
+            </a>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}
+  
