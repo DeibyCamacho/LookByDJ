@@ -1,0 +1,79 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mapa de locales | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="{% static 'css/mapa.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido">
+    <h2>Mapa de locales</h2>
+    <p>Locales publicados desde LookBy <code>ִֶָ𓂃 ࣪˖ ִִֶֶָ🥀་༘࿐</code> OpenStreetMap.</p>
+
+    <div id="mapa-lookby"></div>
+
+    <ul>
+        {% for local in locales %}
+        <li>
+            <strong>{{ local.nombre }}</strong> - {{ local.direccion }} -
+            {% if local.sin_calificar %}
+                Sin calificar
+            {% else %}
+                ⭐ {{ local.calificacion }}
+            {% endif %}
+        </li>
+        {% empty %}
+        <li>No hay datos del mapa todavía.</li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        <a href="{% url 'mapas:api_locales' %}">Ver datos en JSON</a>
+    </p>
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    L.TileLayer.prototype.options.referrerPolicy = 'strict-origin-when-cross-origin';
+    const mapa = L.map('mapa-lookby').setView([4.5794, -74.2027], 13);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+}).addTo(mapa);
+
+    fetch('{% url "mapas:api_locales" %}')
+        .then(response => response.json())
+        .then(data => {
+            const puntos = [];
+
+            data.locales.forEach(local => {
+                if (local.latitud === null || local.longitud === null) return;
+
+                const lat = Number(local.latitud);
+                const lng = Number(local.longitud);
+
+                if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+                L.marker([lat, lng])
+                    .addTo(mapa)
+                    .bindPopup(`<strong>${local.nombre}</strong><br>${local.direccion}`);
+
+                puntos.push([lat, lng]);
+            });
+
+            if (puntos.length) {
+                mapa.fitBounds(puntos, { padding: [40, 40] });
+            }
+        })
+        .catch(error => console.error('Error cargando locales:', error));
+</script>
+{% endblock %}

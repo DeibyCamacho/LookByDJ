@@ -1,0 +1,64 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load permisos %}
+
+{% block title %}Calificación #{{ calificacion.pk }} | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/calificaciones.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-calificaciones">
+
+    <section class="detalle-calificacion">
+
+        <span class="etiqueta-calificaciones">EXPERIENCIA LOOKBY</span>
+
+        <h1>Detalle de la calificación</h1>
+
+        <div class="detalle-puntuacion">
+            <span>★</span>
+            {{ calificacion.puntuacion }}/5
+        </div>
+
+        <div class="detalle-informacion">
+
+            <div class="dato-calificacion">
+                <span>Cliente</span>
+                <strong>{{ calificacion.cliente }}</strong>
+            </div>
+
+            <div class="dato-calificacion">
+                <span>Calificación dirigida a</span>
+                <strong>{{ calificacion.local|default:calificacion.profesional|default:"-" }}</strong>
+            </div>
+
+            <div class="dato-calificacion comentario-detalle">
+                <span>Comentario</span>
+                <p>{{ calificacion.comentario }}</p>
+            </div>
+
+        </div>
+
+        <div class="acciones-detalle">
+            <a class="boton-volver-calificacion" href="{% url 'calificaciones:lista' %}">
+                Volver a calificaciones
+            </a>
+
+            {% if user.is_authenticated and calificacion.cliente_id == user.id or user|es_admin %}
+                <a class="boton-editar-detalle" href="{% url 'calificaciones:editar' pk=calificacion.pk %}">
+                    Editar
+                </a>
+
+                <a class="boton-eliminar-detalle" href="{% url 'calificaciones:eliminar' pk=calificacion.pk %}">
+                    Eliminar
+                </a>
+            {% endif %}
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

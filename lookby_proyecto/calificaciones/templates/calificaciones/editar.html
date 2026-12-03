@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Editar calificación | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/calificaciones.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-calificaciones">
+
+    <section class="formulario-calificacion">
+
+        <div class="encabezado-formulario">
+            <span class="etiqueta-calificaciones">ACTUALIZA TU EXPERIENCIA</span>
+            <h1>Editar calificación</h1>
+            <p>Modifica los detalles de tu opinión para mantenerla actualizada.</p>
+        </div>
+
+        <form method="post" class="formulario-lookby">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="acciones-formulario">
+                <button type="submit" class="boton-guardar-calificacion">
+                    Guardar cambios
+                </button>
+
+                <a class="boton-volver-calificacion" href="{% url 'calificaciones:detalle' pk=calificacion.pk %}">
+                    Volver a la calificación
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

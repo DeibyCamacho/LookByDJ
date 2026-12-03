@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Calificar | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/calificaciones.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-calificaciones">
+
+    <section class="formulario-calificacion">
+
+        <div class="encabezado-formulario">
+            <span class="etiqueta-calificaciones">COMPARTE TU EXPERIENCIA</span>
+            <h1>Deja tu calificación</h1>
+            <p>Tu opinión ayuda a nuestra comunidad a descubrir mejores experiencias de belleza.</p>
+        </div>
+
+        <form method="post" novalidate class="formulario-lookby">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="acciones-formulario">
+                <button type="submit" class="boton-guardar-calificacion">
+                    Enviar calificación
+                </button>
+
+                <a class="boton-volver-calificacion" href="{% url 'calificaciones:lista' %}">
+                    Volver a calificaciones
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

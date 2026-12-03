@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eliminar calificación | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/calificaciones.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-calificaciones">
+
+    <section class="confirmacion-eliminar">
+
+        <div class="icono-eliminar">!</div>
+
+        <span class="etiqueta-calificaciones">CONFIRMACIÓN</span>
+
+        <h1>¿Eliminar calificación?</h1>
+
+        <p class="mensaje-eliminar">
+            Estás a punto de eliminar la calificación de
+            <strong>{{ calificacion.cliente }}</strong>.
+        </p>
+
+        <div class="resumen-eliminar">
+            <span class="puntuacion-calificacion">
+                ★ {{ calificacion.puntuacion }}/5
+            </span>
+            <p>Esta acción no se puede deshacer.</p>
+        </div>
+
+        <form method="post" class="acciones-eliminar">
+            {% csrf_token %}
+            <button type="submit" class="boton-confirmar-eliminar">
+                Sí, eliminar calificación
+            </button>
+
+            <a class="boton-cancelar-eliminar" href="{% url 'calificaciones:detalle' pk=calificacion.pk %}">
+                No, regresar
+            </a>
+        </form>
+
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load permisos %}
+
+{% block title %}Calificaciones | LookBy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/calificaciones.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido-calificaciones">
+
+    <section class="encabezado-calificaciones">
+        <span class="etiqueta-calificaciones">OPINIONES Y EXPERIENCIAS</span>
+        <h1>Calificaciones</h1>
+        <p>Descubre las experiencias y opiniones de nuestra comunidad LookBy.</p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'calificaciones:crear' %}" class="boton-calificar">
+                + Dejar una calificación
+            </a>
+        {% endif %}
+    </section>
+
+    <section class="lista-calificaciones">
+        {% for calificacion in calificaciones %}
+
+            <article class="tarjeta-calificacion">
+
+                <div class="cabecera-tarjeta">
+                    <div>
+                        <h2>{{ calificacion.cliente }}</h2>
+                        <p class="destinatario-calificacion">
+                            {{ calificacion.local|default:calificacion.profesional|default:"Sin destinatario" }}
+                        </p>
+                    </div>
+
+                    <span class="puntuacion-calificacion">
+                        ★ {{ calificacion.puntuacion }}/5
+                    </span>
+                </div>
+
+                <p class="comentario-calificacion">
+                    {{ calificacion.comentario }}
+                </p>
+
+                <div class="acciones-calificacion">
+                    <a href="{% url 'calificaciones:detalle' pk=calificacion.pk %}">
+                        Ver detalle
+                    </a>
+
+                    {% if user.is_authenticated and calificacion.cliente_id == user.id or user|es_admin %}
+                        <a href="{% url 'calificaciones:editar' pk=calificacion.pk %}">
+                            Editar
+                        </a>
+                        <a href="{% url 'calificaciones:eliminar' pk=calificacion.pk %}" class="eliminar-calificacion">
+                            Eliminar
+                        </a>
+                    {% endif %}
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-calificaciones">
+                <h2>Aún no hay calificaciones</h2>
+                <p>Cuando nuestra comunidad comparta sus experiencias, aparecerán aquí.</p>
+            </div>
+
+        {% endfor %}
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,146 @@
+[
+    {
+        "nombre": "Barber Shop \"Basilia\"",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/5125677258).",
+        "telefono": "",
+        "latitud": "4.592125",
+        "longitud": "-74.199332"
+    },
+    {
+        "nombre": "Barberia & Peluqueria Richard",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/8565474552).",
+        "telefono": "",
+        "latitud": "4.576591",
+        "longitud": "-74.185435"
+    },
+    {
+        "nombre": "Centro de estetica y belleza Esmeralda",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: beauty. Fuente: OpenStreetMap (node/5110226308).",
+        "telefono": "",
+        "latitud": "4.590454",
+        "longitud": "-74.200107"
+    },
+    {
+        "nombre": "Distribuidora de Cosmeticos",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: cosmetics. Fuente: OpenStreetMap (node/8565484229).",
+        "telefono": "",
+        "latitud": "4.566225",
+        "longitud": "-74.186464"
+    },
+    {
+        "nombre": "Gloss",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: beauty. Fuente: OpenStreetMap (node/8567992685).",
+        "telefono": "+57 322 7399866",
+        "latitud": "4.569095",
+        "longitud": "-74.181942"
+    },
+    {
+        "nombre": "Hector Casado",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: beauty. Fuente: OpenStreetMap (node/8603481620).",
+        "telefono": "",
+        "latitud": "4.574739",
+        "longitud": "-74.213877"
+    },
+    {
+        "nombre": "Innovacion Peluqeria Unisex",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/8578756969).",
+        "telefono": "",
+        "latitud": "4.577845",
+        "longitud": "-74.217143"
+    },
+    {
+        "nombre": "James Pineda",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: beauty. Fuente: OpenStreetMap (node/8565469259).",
+        "telefono": "",
+        "latitud": "4.578488",
+        "longitud": "-74.218944"
+    },
+    {
+        "nombre": "Klaus",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/8580808775).",
+        "telefono": "",
+        "latitud": "4.564988",
+        "longitud": "-74.188467"
+    },
+    {
+        "nombre": "Leidy Yuliana salon de belleza",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/5125680157).",
+        "telefono": "",
+        "latitud": "4.591791",
+        "longitud": "-74.199478"
+    },
+    {
+        "nombre": "Ley Fashion",
+        "direccion": "Carrera 6 Este #58, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: beauty. Fuente: OpenStreetMap (node/3418725794).",
+        "telefono": "",
+        "latitud": "4.579419",
+        "longitud": "-74.202710"
+    },
+    {
+        "nombre": "Paga todo",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/7313708852).",
+        "telefono": "",
+        "latitud": "4.587547",
+        "longitud": "-74.194705"
+    },
+    {
+        "nombre": "Peluqueria",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/7313708855).",
+        "telefono": "",
+        "latitud": "4.587670",
+        "longitud": "-74.194426"
+    },
+    {
+        "nombre": "Peluqueria Unisex",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: beauty. Fuente: OpenStreetMap (node/5123490922).",
+        "telefono": "",
+        "latitud": "4.591468",
+        "longitud": "-74.198445"
+    },
+    {
+        "nombre": "Peluquería Zaimo's",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/5123438160).",
+        "telefono": "",
+        "latitud": "4.591621",
+        "longitud": "-74.199672"
+    },
+    {
+        "nombre": "Salon de belleza",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: beauty. Fuente: OpenStreetMap (node/5123469365).",
+        "telefono": "",
+        "latitud": "4.592000",
+        "longitud": "-74.199479"
+    },
+    {
+        "nombre": "Stilos Andrea",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/8565517363).",
+        "telefono": "",
+        "latitud": "4.555883",
+        "longitud": "-74.212741"
+    },
+    {
+        "nombre": "Stilos y diseños Ailen",
+        "direccion": "Soacha, Cundinamarca, Soacha",
+        "descripcion": "Establecimiento de belleza. Categoría: hairdresser. Fuente: OpenStreetMap (node/5123407845).",
+        "telefono": "",
+        "latitud": "4.590042",
+        "longitud": "-74.199954"
+    }
+]
