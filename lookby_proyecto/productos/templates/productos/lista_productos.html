@@ -1,63 +1,52 @@
 {% extends 'base.html' %}
-{% load static %}
 {% load permisos %}
-
 {% block title %}Catálogo de productos | LookBy{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/productos.css' %}">
-{% endblock %}
-
 {% block content %}
 <div class="contenido">
   <h2>Catálogo de productos</h2>
   <p>Productos disponibles con sus precios por local.</p>
 
   <div class="tabla-scroll" tabindex="0" role="region" aria-label="Listado de productos">
-    <table>
-      <thead>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Producto</th>
+        <th scope="col">Categoría</th>
+        <th scope="col">Descripción</th>
+        <th scope="col">Precios por local</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in productos %}
         <tr>
-          <th scope="col">Producto</th>
-          <th scope="col">Categoría</th>
-          <th scope="col">Descripción</th>
-          <th scope="col">Precios por local</th>
-          <th scope="col">Acciones</th>
+          <td>
+            <strong>{{ p.nombre }}</strong>
+            {% if not p.activo %}<span class="badge warn">Desactivado</span>{% endif %}
+          </td>
+          <td>{{ p.categoria|default:"Sin categoría" }}</td>
+          <td class="linea-limitada">{{ p.descripcion|default:"—" }}</td>
+          <td>
+            {% for inv in p.inventarios.all %}
+              ${{ inv.precio_venta }} <small>({{ inv.local.nombre }})</small>{% if not forloop.last %}<br>{% endif %}
+            {% empty %}
+              <small>Sin precio registrado</small>
+            {% endfor %}
+          </td>
+          <td>
+            <a class="btn-accion" href="{% url 'pedidos:crear' %}?producto={{ p.pk }}">Solicitar</a>
+            <a href="{% url 'productos:detalle' p.pk %}">Detalle</a>
+            {% if user|es_admin %}
+              <a href="{% url 'productos:editar' p.pk %}">Editar</a> |
+              <a href="{% url 'productos:eliminar' p.pk %}">Desactivar</a>
+            {% endif %}
+          </td>
         </tr>
-      </thead>
-      <tbody>
-        {% for p in productos %}
-          <tr>
-            <td>
-              <strong>{{ p.nombre }}</strong>
-              {% if not p.activo %}
-                <span class="badge warn">Desactivado</span>
-              {% endif %}
-            </td>
-            <td>{{ p.categoria|default:"Sin categoría" }}</td>
-            <td class="linea-limitada">{{ p.descripcion|default:"—" }}</td>
-            <td>
-              {% for inv in p.inventarios.all %}
-                ${{ inv.precio_venta }} <small>({{ inv.local.nombre }})</small>{% if not forloop.last %}<br>{% endif %}
-              {% empty %}
-                <small>Sin precio registrado</small>
-              {% endfor %}
-            </td>
-            <td>
-              <a class="btn-accion" href="{% url 'pedidos:crear' %}?producto={{ p.pk }}">Solicitar</a>
-              <a href="{% url 'productos:detalle' p.pk %}">Detalle</a>
-              {% if user|es_admin %}
-                <a href="{% url 'productos:editar' p.pk %}">Editar</a> |
-                <a href="{% url 'productos:eliminar' p.pk %}">Desactivar</a>
-              {% endif %}
-            </td>
-          </tr>
-        {% empty %}
-          <tr>
-            <td class="estado-vacio" colspan="5">No hay productos registrados todavía.</td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+      {% empty %}
+        <tr><td class="estado-vacio" colspan="5">No hay productos registrados todavía.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
   </div>
 
   {% include 'catalogos/_paginacion.html' %}

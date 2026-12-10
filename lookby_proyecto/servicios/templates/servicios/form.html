@@ -1,24 +1,15 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}{{ accion }} servicio | LookBy{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/servicios.css' %}">
-{% endblock %}
-
 {% block content %}
 <div class="contenido">
-  <h2>{{ accion }} servicio</h2>
-
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-
-    <div class="acciones">
-      <button type="submit">Guardar</button>
-      <a class="btn-secundario" href="{% url 'servicios:lista' %}">Cancelar</a>
-    </div>
-  </form>
+<h2>{{ accion }} servicio</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <a class="btn-secundario" href="{% url 'servicios:lista' %}">Cancelar</a>
+  </div>
+</form>
 </div>
 {% endblock %}

@@ -1,359 +1,1222 @@
-/* ==========================================
-   LOOKBY - MÓDULO SERVICIOS Y OFERTAS
-   Archivo: static/css/servicios.css
-========================================== */
 
-/* Secciones #precios y #catalogo en la vista principal */
-#precios,
-#catalogo {
-    margin-top: 22px;
-    padding: 20px 22px;
-    border-radius: 20px;
-    background: var(--lavanda-suave);
-    border: 1px solid var(--borde);
-    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.05);
+/* =====================================================
+   LOOKBY | MÓDULO DE SERVICIOS
+   Diseño adaptable para escritorio, tablet y celular
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root {
+    --morado: #65466D;
+    --morado-oscuro: #49334F;
+    --lavanda: #EDE3EF;
+    --rosa: #F6E3E2;
+    --rosa-fuerte: #E9C9CC;
+    --crema: #FFFAF6;
+    --blanco: #FFFFFF;
+    --texto: #39313B;
+    --texto-suave: #817783;
+    --borde: #E9E1E9;
+    --sombra: 0 8px 25px rgba(73, 51, 79, 0.08);
 }
 
-#precios h3,
-#catalogo h3 {
-    margin-top: 0;
-    margin-bottom: 14px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--lavanda);
+/* =====================================================
+   CONTENEDOR GENERAL
+===================================================== */
+
+.contenido-servicios,
+.contenido-servicios * {
+    box-sizing: border-box;
 }
 
-/* ==========================================
-   LISTAS DE SERVICIOS, OFERTAS Y DETALLES
-========================================== */
+.contenido-servicios {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 30px 24px 45px;
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+}
 
-.contenido > ul,
-#precios > ul,
-#catalogo > ul {
-    list-style: none;
+.contenido-servicios a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.etiqueta-servicios {
+    display: inline-block;
+    color: var(--morado);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   ENCABEZADOS DE LISTAS
+===================================================== */
+
+.encabezado-lista-servicios,
+.encabezado-lista-ofertas {
     display: flex;
-    flex-direction: column;
-    gap: 13px;
-    margin: 16px 0;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 35px;
 }
 
-.contenido > ul > li:not(.estado-vacio),
-#precios > ul > li:not(.estado-vacio),
-#catalogo > ul > li:not(.estado-vacio) {
+.encabezado-lista-servicios h2,
+.encabezado-lista-ofertas h2 {
+    margin: 9px 0 8px;
+    color: var(--morado-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 36px);
+    line-height: 1.2;
+}
+
+.encabezado-lista-servicios p,
+.encabezado-lista-ofertas p {
+    max-width: 600px;
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Botones de encabezados */
+
+.acciones-lista-servicios {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-
-    padding: 16px 20px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, var(--blanco), var(--lavanda-suave));
-    border: 1px solid var(--borde);
-    border-left: 5px solid var(--morado-claro);
-    color: var(--texto-suave);
-    font-size: 14px;
-    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.06);
-    transition: var(--transicion);
 }
 
-.contenido > ul > li:not(.estado-vacio):hover,
-#precios > ul > li:not(.estado-vacio):hover,
-#catalogo > ul > li:not(.estado-vacio):hover {
+.acciones-lista-servicios a,
+.encabezado-lista-ofertas > a {
+    min-height: 43px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.boton-todas-ofertas {
+    color: var(--morado);
+    background: var(--lavanda);
+}
+
+.boton-nueva-oferta {
+    color: var(--morado-oscuro);
+    background: var(--rosa);
+}
+
+.boton-nuevo-servicio {
+    color: var(--blanco);
+    background: var(--morado);
+}
+
+.acciones-lista-servicios a:hover,
+.encabezado-lista-ofertas > a:hover {
     transform: translateY(-3px);
-    border-color: var(--rosa-fuerte);
-    border-left-color: var(--morado-oscuro);
-    background: var(--blanco);
-    box-shadow: var(--sombra-hover);
+    box-shadow: var(--sombra);
 }
 
-/* Enlaces principales de servicio, oferta o profesional */
-.contenido > ul > li a[href*="oferta_detalle"],
-.contenido > ul > li a[href*="servicios:detalle"],
-#precios > ul > li a[href*="oferta_detalle"],
-#catalogo > ul > li a[href*="servicios:detalle"] {
+/* =====================================================
+   TÍTULOS DE SECCIONES
+===================================================== */
+
+.seccion-precios-servicios,
+.seccion-catalogo-servicios {
+    margin-bottom: 42px;
+}
+
+.titulo-seccion-servicios {
+    margin-bottom: 21px;
+}
+
+.titulo-seccion-servicios h3 {
+    margin: 7px 0 6px;
+    color: var(--morado-oscuro);
     font-family: 'Playfair Display', serif;
-    font-size: 16.5px;
-    font-weight: 700;
+    font-size: clamp(21px, 3vw, 27px);
+}
+
+.titulo-seccion-servicios p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   LISTA DE PRECIOS DE SERVICIOS
+===================================================== */
+
+.lista-precios-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 22px;
+}
+
+.tarjeta-precio-servicio {
+    min-width: 0;
+    padding: 23px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-precio-servicio:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(73, 51, 79, 0.13);
+}
+
+.cabecera-precio-servicio {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.cabecera-precio-servicio > div {
+    min-width: 0;
+}
+
+.cabecera-precio-servicio h4 {
+    margin: 0 0 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.cabecera-precio-servicio h4 a {
     color: var(--morado-oscuro);
-    transition: var(--transicion);
+    text-decoration: none;
 }
 
-.contenido > ul > li a[href*="oferta_detalle"]:hover,
-.contenido > ul > li a[href*="servicios:detalle"]:hover,
-#precios > ul > li a[href*="oferta_detalle"]:hover,
-#catalogo > ul > li a[href*="servicios:detalle"]:hover {
-    color: var(--morado);
-    transform: translateX(2px);
-}
-
-#precios > ul > li a[href*="profesionales:detalle"] {
-    font-weight: 700;
+.cabecera-precio-servicio h4 a:hover {
     color: var(--morado);
 }
 
-#precios > ul > li a[href*="profesionales:detalle"]:hover {
-    color: var(--morado-oscuro);
+.categoria-precio-servicio {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.precio-destacado-servicio {
+    flex-shrink: 0;
+    color: var(--morado);
+    font-size: 19px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.datos-precio-servicio {
+    display: grid;
+    gap: 14px;
+    margin-top: 21px;
+    padding-top: 17px;
+    border-top: 1px solid var(--borde);
+}
+
+.datos-precio-servicio div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.datos-precio-servicio span {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.datos-precio-servicio strong {
+    color: var(--texto);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.datos-precio-servicio strong a {
+    color: var(--morado);
+    text-decoration: none;
+}
+
+.datos-precio-servicio strong a:hover {
     text-decoration: underline;
 }
 
-/* ==========================================
-   BOTÓN DINÁMICO "RESERVAR" Y "RESERVAR ESTA OFERTA"
-========================================== */
+.acciones-precio-servicio {
+    margin-top: 20px;
+}
 
-#precios > ul > li a[href*="citas:crear"],
-.contenido > p a[href*="citas:crear"] {
-    position: relative;
-    overflow: hidden;
-
-    display: inline-flex;
-    align-items: center;
+.acciones-precio-servicio a {
+    min-height: 43px;
+    display: flex;
     justify-content: center;
-    gap: 6px;
-
-    padding: 8px 16px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    align-items: center;
+    padding: 11px 15px;
     color: var(--blanco);
+    background: var(--morado);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.acciones-precio-servicio a:hover {
+    background: var(--morado-oscuro);
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   CATÁLOGO DE SERVICIOS
+===================================================== */
+
+.lista-catalogo-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 15px;
+}
+
+.tarjeta-catalogo-servicio {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    transition: 0.25s ease;
+}
+
+.tarjeta-catalogo-servicio:hover {
+    border-color: var(--rosa-fuerte);
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
+}
+
+.icono-catalogo-servicio {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--morado);
+    background: var(--lavanda);
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+.informacion-catalogo-servicio {
+    flex: 1;
+    min-width: 0;
+}
+
+.informacion-catalogo-servicio h4 {
+    margin: 0 0 5px;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.informacion-catalogo-servicio h4 a {
+    color: var(--morado-oscuro);
+    text-decoration: none;
+}
+
+.informacion-catalogo-servicio h4 a:hover {
+    color: var(--morado);
+}
+
+.informacion-catalogo-servicio span {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.enlace-catalogo-servicio {
+    flex-shrink: 0;
+    color: var(--morado);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.enlace-catalogo-servicio:hover {
+    text-decoration: underline;
+}
+
+/* =====================================================
+   MENSAJES SIN RESULTADOS
+===================================================== */
+
+.sin-ofertas-servicios,
+.sin-servicios-catalogo,
+.sin-ofertas-registradas,
+.sin-ofertas-servicio {
+    grid-column: 1 / -1;
+    padding: 38px 22px;
+    background: var(--blanco);
+    border: 1px dashed #D8C9DB;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.sin-ofertas-servicios > span,
+.sin-ofertas-registradas > span,
+.sin-ofertas-servicio > span {
+    color: var(--morado);
+    font-size: 30px;
+}
+
+.sin-ofertas-servicios h4,
+.sin-servicios-catalogo h4,
+.sin-ofertas-registradas h3 {
+    margin: 10px 0 7px;
+    color: var(--morado-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+.sin-ofertas-servicios p,
+.sin-servicios-catalogo p,
+.sin-ofertas-registradas p,
+.sin-ofertas-servicio p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   DETALLE DEL SERVICIO
+===================================================== */
+
+.detalle-servicio {
+    padding: 32px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.encabezado-detalle-servicio {
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.encabezado-detalle-servicio h2 {
+    margin: 12px 0;
+    color: var(--morado-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 36px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.categoria-detalle-servicio {
+    display: inline-block;
+    padding: 7px 13px;
+    color: var(--morado);
+    background: var(--lavanda);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.descripcion-detalle-servicio {
+    max-width: 750px;
+    margin: 19px 0 0;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Ofertas dentro del detalle */
+
+.seccion-ofertas-servicio {
+    margin-top: 30px;
+}
+
+.encabezado-ofertas-servicio h3 {
+    margin: 0 0 7px;
+    color: var(--morado-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+.encabezado-ofertas-servicio p {
+    margin: 0 0 20px;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.lista-ofertas-servicio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+}
+
+.tarjeta-oferta-servicio {
+    min-width: 0;
+    padding: 20px;
+    background: var(--crema);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    transition: 0.25s ease;
+}
+
+.tarjeta-oferta-servicio:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
+}
+
+.informacion-oferta-servicio {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.informacion-oferta-servicio h4 {
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.informacion-oferta-servicio h4 a {
+    color: var(--morado-oscuro);
+    text-decoration: none;
+}
+
+.informacion-oferta-servicio h4 a:hover {
+    color: var(--morado);
+}
+
+.estado-oferta,
+.estado-oferta-lista {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.estado-oferta.activa,
+.oferta-lista-activa {
+    color: #397653;
+    background: #E5F3E9;
+}
+
+.estado-oferta.inactiva,
+.oferta-lista-inactiva {
+    color: #A34F5B;
+    background: #F9E8E9;
+}
+
+.datos-oferta-servicio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 19px;
+    padding-top: 15px;
+    border-top: 1px solid var(--borde);
+}
+
+.datos-oferta-servicio div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.datos-oferta-servicio span {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.datos-oferta-servicio strong {
+    color: var(--morado);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Acciones del detalle */
+
+.acciones-detalle-servicio,
+.acciones-detalle-oferta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--borde);
+}
+
+.acciones-detalle-servicio form,
+.acciones-detalle-oferta form {
+    margin: 0;
+}
+
+.acciones-detalle-servicio a,
+.acciones-detalle-servicio button,
+.acciones-detalle-oferta a,
+.acciones-detalle-oferta button {
+    min-height: 43px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.boton-volver-servicio,
+.boton-volver-oferta {
+    color: var(--morado);
+    background: var(--lavanda);
+}
+
+.boton-editar-servicio {
+    color: var(--blanco);
+    background: var(--morado);
+}
+
+.boton-eliminar-servicio,
+.boton-desactivar-oferta {
+    color: #A34F5B;
+    background: #F9E8E9;
+}
+
+.acciones-detalle-servicio a:hover,
+.acciones-detalle-servicio button:hover,
+.acciones-detalle-oferta a:hover,
+.acciones-detalle-oferta button:hover {
+    transform: translateY(-2px);
+    opacity: 0.88;
+}
+
+/* =====================================================
+   FORMULARIO DE SERVICIOS Y OFERTAS
+===================================================== */
+
+.formulario-servicio,
+.formulario-oferta-servicio {
+    width: 100%;
+    max-width: 720px;
+    margin: 10px auto;
+    padding: 32px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.encabezado-formulario-servicio,
+.encabezado-formulario-oferta {
+    margin-bottom: 27px;
+    padding-bottom: 21px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.encabezado-formulario-servicio h2,
+.encabezado-formulario-oferta h2 {
+    margin: 10px 0 8px;
+    color: var(--morado-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 4vw, 31px);
+    line-height: 1.3;
+}
+
+.encabezado-formulario-servicio p,
+.encabezado-formulario-oferta p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Campos de los formularios */
+
+.formulario-lookby-servicios p,
+.formulario-lookby-ofertas p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 21px;
+}
+
+.formulario-lookby-servicios label,
+.formulario-lookby-ofertas label {
+    color: var(--morado-oscuro);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.formulario-lookby-servicios input,
+.formulario-lookby-servicios select,
+.formulario-lookby-servicios textarea,
+.formulario-lookby-ofertas input,
+.formulario-lookby-ofertas select,
+.formulario-lookby-ofertas textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 12px 14px;
+    color: var(--texto);
+    background: var(--crema);
+    border: 1px solid #DED4E0;
+    border-radius: 10px;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario-lookby-servicios textarea,
+.formulario-lookby-ofertas textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.formulario-lookby-servicios input:focus,
+.formulario-lookby-servicios select:focus,
+.formulario-lookby-servicios textarea:focus,
+.formulario-lookby-ofertas input:focus,
+.formulario-lookby-ofertas select:focus,
+.formulario-lookby-ofertas textarea:focus {
+    border-color: var(--morado);
+    box-shadow: 0 0 0 3px rgba(101, 70, 109, 0.11);
+}
+
+.formulario-lookby-servicios .helptext,
+.formulario-lookby-ofertas .helptext {
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.formulario-lookby-servicios .errorlist,
+.formulario-lookby-ofertas .errorlist {
+    margin: 0;
+    padding: 10px 13px;
+    color: #A34F5B;
+    background: #F9E8E9;
+    border-radius: 9px;
+    font-size: 11px;
+    list-style: none;
+    line-height: 1.6;
+}
+
+/* Botones de formularios */
+
+.acciones-formulario-servicio,
+.acciones-formulario-oferta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 27px;
+    padding-top: 21px;
+    border-top: 1px solid var(--borde);
+}
+
+.boton-guardar-servicio,
+.boton-cancelar-formulario-servicio,
+.boton-guardar-oferta,
+.boton-cancelar-oferta {
+    min-height: 45px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 21px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.boton-guardar-servicio,
+.boton-guardar-oferta {
+    color: var(--blanco);
+    background: var(--morado);
+}
+
+.boton-guardar-servicio:hover,
+.boton-guardar-oferta:hover {
+    background: var(--morado-oscuro);
+    transform: translateY(-2px);
+}
+
+.boton-cancelar-formulario-servicio,
+.boton-cancelar-oferta {
+    color: var(--morado);
+    background: var(--lavanda);
+}
+
+.boton-cancelar-formulario-servicio:hover,
+.boton-cancelar-oferta:hover {
+    background: #DFD0E3;
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   DETALLE DE OFERTA
+===================================================== */
+
+.detalle-oferta-servicio {
+    width: 100%;
+    max-width: 800px;
+    margin: 10px auto;
+    padding: 32px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.encabezado-detalle-oferta {
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.encabezado-detalle-oferta h2 {
+    margin: 12px 0 8px;
+    color: var(--morado-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 34px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.profesional-oferta {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.profesional-oferta strong {
+    color: var(--morado);
+}
+
+.precio-principal-oferta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+    padding: 22px;
+    background: linear-gradient(135deg, var(--lavanda), var(--rosa));
+    border-radius: 15px;
+}
+
+.precio-principal-oferta span {
+    color: var(--morado-oscuro);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.precio-principal-oferta strong {
+    color: var(--morado);
+    font-size: clamp(23px, 4vw, 30px);
+    font-weight: 800;
+}
+
+.informacion-detalle-oferta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.dato-detalle-oferta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 17px;
+    background: var(--crema);
+    border: 1px solid var(--borde);
+    border-radius: 13px;
+}
+
+.dato-detalle-oferta span {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.dato-detalle-oferta strong {
+    color: var(--texto);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.estado-detalle-oferta {
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.oferta-activa {
+    color: #397451 !important;
+    background: #E4F3E9;
+}
+
+.oferta-inactiva {
+    color: #A34F5B !important;
+    background: #F9E8E9;
+}
+
+.acciones-reserva-oferta {
+    margin-top: 24px;
+}
+
+.boton-reservar-oferta {
+    min-height: 47px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 18px;
+    color: var(--blanco);
+    background: var(--morado);
+    border-radius: 11px;
     font-size: 13px;
     font-weight: 700;
-    box-shadow: 0 6px 14px rgba(107, 63, 110, 0.22);
-    transition: var(--transicion);
+    text-align: center;
+    text-decoration: none;
+    transition: 0.25s ease;
 }
 
-.contenido > p a[href*="citas:crear"] {
-    min-height: 44px;
-    padding: 11px 22px;
-    border-radius: 13px;
-    font-size: 14px;
-    margin: 6px 0 14px;
-}
-
-#precios > ul > li a[href*="citas:crear"]::after,
-.contenido > p a[href*="citas:crear"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
-    transform: translateX(-120%);
-    transition: transform 0.55s ease;
-    pointer-events: none;
-}
-
-#precios > ul > li a[href*="citas:crear"]:hover::after,
-.contenido > p a[href*="citas:crear"]:hover::after {
-    transform: translateX(120%);
-}
-
-#precios > ul > li a[href*="citas:crear"]:hover,
-.contenido > p a[href*="citas:crear"]:hover {
-    color: var(--blanco);
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 10px 20px rgba(77, 46, 87, 0.30);
-}
-
-#precios > ul > li a[href*="citas:crear"]:active,
-.contenido > p a[href*="citas:crear"]:active {
-    transform: translateY(0) scale(0.97);
-}
-
-/* ==========================================
-   ENLACES DE ACCIÓN SUPERIORES / INFERIORES
-========================================== */
-
-.contenido > p:has(a[href*="servicios:"]) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin: 18px 0;
-}
-
-.contenido > p a[href*="ofertas_lista"],
-.contenido > p a[href*="servicios:lista"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 9px 17px;
-    border-radius: 12px;
-    background: var(--lavanda);
-    color: var(--morado-oscuro);
-    border: 1px solid var(--borde);
-    font-size: 13.5px;
-    font-weight: 700;
-    transition: var(--transicion);
-}
-
-.contenido > p a[href*="ofertas_lista"]:hover,
-.contenido > p a[href*="servicios:lista"]:hover {
-    background: linear-gradient(135deg, var(--lavanda), var(--rosa));
-    border-color: var(--rosa-fuerte);
+.boton-reservar-oferta:hover {
+    background: var(--morado-oscuro);
     transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(77, 46, 87, 0.14);
 }
 
-.contenido > p a[href*="oferta_crear"],
-.contenido > p a[href*="servicios:crear"] {
-    position: relative;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+/* =====================================================
+   LISTA DE OFERTAS
+===================================================== */
+
+.lista-ofertas-registradas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 21px;
+}
+
+.tarjeta-oferta-registrada {
+    min-width: 0;
+    padding: 23px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 17px;
+    box-shadow: var(--sombra);
+    transition: 0.25s ease;
+}
+
+.tarjeta-oferta-registrada:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(73, 51, 79, 0.12);
+}
+
+.cabecera-oferta-registrada {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.informacion-oferta-registrada {
+    min-width: 0;
+}
+
+.informacion-oferta-registrada h3 {
+    margin: 9px 0 7px;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.informacion-oferta-registrada h3 a {
+    color: var(--morado-oscuro);
+    text-decoration: none;
+}
+
+.informacion-oferta-registrada h3 a:hover {
+    color: var(--morado);
+}
+
+.local-oferta-registrada {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.datos-oferta-registrada {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    padding: 17px 0;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+}
+
+.datos-oferta-registrada div {
+    display: flex;
+    flex-direction: column;
     gap: 6px;
-    min-height: 40px;
-    padding: 9px 18px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
-    color: var(--blanco);
-    font-size: 13.5px;
-    font-weight: 700;
-    box-shadow: 0 6px 16px rgba(107, 63, 110, 0.22);
-    transition: var(--transicion);
 }
 
-.contenido > p a[href*="oferta_crear"]::after,
-.contenido > p a[href*="servicios:crear"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
-    transform: translateX(-120%);
-    transition: transform 0.55s ease;
-    pointer-events: none;
+.datos-oferta-registrada span {
+    color: var(--texto-suave);
+    font-size: 11px;
 }
 
-.contenido > p a[href*="oferta_crear"]:hover::after,
-.contenido > p a[href*="servicios:crear"]:hover::after {
-    transform: translateX(120%);
+.datos-oferta-registrada strong {
+    color: var(--morado);
+    font-size: 17px;
 }
 
-.contenido > p a[href*="oferta_crear"]:hover,
-.contenido > p a[href*="servicios:crear"]:hover {
-    color: var(--blanco);
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 10px 22px rgba(77, 46, 87, 0.28);
+.acciones-oferta-registrada {
+    margin-top: 17px;
 }
 
-/* ==========================================
-   BOTONES EN .ACCIONES (EDITAR / ELIMINAR / DESACTIVAR)
-========================================== */
-
-.acciones > a[href*="editar"],
-.acciones > a[href*="oferta_editar"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+.acciones-oferta-registrada a {
     min-height: 42px;
-    padding: 10px 18px;
-    border-radius: 12px;
-    background: var(--lavanda);
-    color: var(--morado-oscuro);
-    border: 1px solid var(--borde);
-    font-size: 14px;
-    font-weight: 700;
-    transition: var(--transicion);
-}
-
-.acciones > a[href*="editar"]:hover,
-.acciones > a[href*="oferta_editar"]:hover {
-    background: linear-gradient(135deg, var(--morado-claro), var(--morado));
-    color: var(--blanco);
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(107, 63, 110, 0.22);
-}
-
-.acciones form[action*="eliminar"] button[type="submit"].btn-secundario,
-.acciones form[action*="oferta_eliminar"] button[type="submit"].btn-secundario {
-    background: var(--rosa);
-    color: #7D4456;
-    border: 1px solid var(--rosa-fuerte);
-    box-shadow: 0 4px 10px rgba(182, 92, 102, 0.12);
-}
-
-.acciones form[action*="eliminar"] button[type="submit"].btn-secundario:hover,
-.acciones form[action*="oferta_eliminar"] button[type="submit"].btn-secundario:hover {
-    background: linear-gradient(135deg, #D98A9C, #9E475A);
-    color: var(--blanco);
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(158, 71, 90, 0.25);
-}
-
-/* ==========================================
-   INSIGNIA DE ESTADO EN OFERTAS
-========================================== */
-
-.contenido .badge {
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--lavanda), var(--rosa));
-    color: var(--morado-oscuro);
-    border: 1px solid var(--borde);
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-}
-
-/* ==========================================
-   PAGINACIÓN (_paginacion.html)
-========================================== */
-
-.paginacion {
     display: flex;
-    align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 22px 0;
-}
-
-.paginacion a,
-.paginacion span {
-    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 38px;
-    min-height: 38px;
-    padding: 7px 13px;
-    border-radius: 11px;
-    font-size: 13.5px;
+    padding: 11px;
+    color: var(--morado);
+    background: var(--lavanda);
+    border-radius: 10px;
+    font-size: 12px;
     font-weight: 700;
-    background: var(--lavanda-suave);
-    color: var(--morado-oscuro);
-    border: 1px solid var(--borde);
-    transition: var(--transicion);
+    text-align: center;
+    text-decoration: none;
+    transition: 0.25s ease;
 }
 
-.paginacion a:hover {
-    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+.acciones-oferta-registrada a:hover {
     color: var(--blanco);
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(77, 46, 87, 0.20);
+    background: var(--morado);
 }
 
-/* ==========================================
-   RESPONSIVE MÓVIL
-========================================== */
+.volver-lista-ofertas {
+    margin-top: 27px;
+}
+
+.volver-lista-ofertas a {
+    color: var(--morado);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.volver-lista-ofertas a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================================
+   RESPONSIVE | TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+    .contenido-servicios {
+        padding: 25px 19px 35px;
+    }
+
+    .informacion-detalle-oferta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .encabezado-lista-servicios,
+    .encabezado-lista-ofertas {
+        align-items: flex-start;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE | CELULAR
+===================================================== */
 
 @media (max-width: 600px) {
-    #precios,
-    #catalogo {
-        padding: 16px;
+    .contenido-servicios {
+        padding: 20px 12px 30px;
     }
 
-    .contenido > ul > li:not(.estado-vacio),
-    #precios > ul > li:not(.estado-vacio),
-    #catalogo > ul > li:not(.estado-vacio) {
+    .encabezado-lista-servicios,
+    .encabezado-lista-ofertas {
         flex-direction: column;
-        align-items: flex-start;
-        padding: 15px;
+        align-items: stretch;
+        gap: 18px;
+        margin-bottom: 27px;
     }
 
-    #precios > ul > li a[href*="citas:crear"],
-    .contenido > p a[href*="citas:crear"],
-    .contenido > p:has(a[href*="servicios:"]) a {
+    .encabezado-lista-servicios h2,
+    .encabezado-lista-ofertas h2 {
+        font-size: 27px;
+    }
+
+    .acciones-lista-servicios {
+        display: grid;
+        grid-template-columns: 1fr;
         width: 100%;
+    }
+
+    .acciones-lista-servicios a,
+    .encabezado-lista-ofertas > a {
+        width: 100%;
+    }
+
+    .lista-precios-servicios,
+    .lista-catalogo-servicios,
+    .lista-ofertas-servicio,
+    .lista-ofertas-registradas {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .tarjeta-precio-servicio,
+    .tarjeta-oferta-servicio,
+    .tarjeta-oferta-registrada {
+        padding: 19px;
+    }
+
+    .tarjeta-catalogo-servicio {
+        padding: 14px;
+    }
+
+    .enlace-catalogo-servicio {
+        white-space: normal;
+        text-align: right;
+    }
+
+    .detalle-servicio,
+    .detalle-oferta-servicio {
+        padding: 22px 17px;
+        border-radius: 16px;
+    }
+
+    .formulario-servicio,
+    .formulario-oferta-servicio {
+        padding: 23px 17px;
+        border-radius: 16px;
+    }
+
+    .informacion-detalle-oferta {
+        grid-template-columns: 1fr;
+    }
+
+    .precio-principal-oferta {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .acciones-detalle-servicio,
+    .acciones-detalle-oferta,
+    .acciones-formulario-servicio,
+    .acciones-formulario-oferta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acciones-detalle-servicio a,
+    .acciones-detalle-servicio form,
+    .acciones-detalle-servicio button,
+    .acciones-detalle-oferta a,
+    .acciones-detalle-oferta form,
+    .acciones-detalle-oferta button,
+    .boton-guardar-servicio,
+    .boton-cancelar-formulario-servicio,
+    .boton-guardar-oferta,
+    .boton-cancelar-oferta {
+        width: 100%;
+    }
+
+    .acciones-detalle-servicio form button,
+    .acciones-detalle-oferta form button {
+        width: 100%;
+    }
+
+    .datos-oferta-registrada {
+        gap: 9px;
+    }
+
+    .cabecera-oferta-registrada {
+        flex-wrap: wrap;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE | CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 380px) {
+    .contenido-servicios {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .cabecera-precio-servicio {
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .precio-destacado-servicio {
+        font-size: 18px;
+    }
+
+    .datos-oferta-servicio,
+    .datos-oferta-registrada {
+        grid-template-columns: 1fr;
+    }
+
+    .informacion-oferta-servicio {
+        flex-direction: column;
+    }
+}
+
+/* =====================================================
+   ACCESIBILIDAD
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .contenido-servicios *,
+    .contenido-servicios *::before,
+    .contenido-servicios *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }

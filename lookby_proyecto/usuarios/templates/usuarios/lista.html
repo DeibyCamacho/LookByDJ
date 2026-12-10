@@ -1,42 +1,27 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Usuarios | LookBy{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
-{% endblock %}
-
 {% block content %}
-<div class="contenido lista-cuentas">
-  <div class="encabezado-lista">
-    <h2>Cuentas registradas</h2>
-    <form class="form-busqueda" method="get">
-      <input class="input-busqueda" type="search" name="q" value="{{ q }}" placeholder="Buscar por correo o nombre">
-      <button type="submit" class="btn-buscar">Buscar</button>
-    </form>
-  </div>
-
+<div class="contenido">
+  <h2>Cuentas registradas</h2>
+  <form method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="Buscar por correo o nombre">
+    <button type="submit">Buscar</button>
+  </form>
   <ul class="lista-usuarios">
     {% for usuario in usuarios %}
-      <li class="item-usuario {% if not usuario.is_active %}usuario-inactivo{% endif %}">
-        <div class="info-usuario">
-          <a class="nombre-usuario" href="{% url 'usuarios:detalle' usuario.pk %}">{{ usuario.nombre_completo }}</a>
-          <span class="correo-usuario">— {{ usuario.correo }}</span>
-          {% if not usuario.is_active %}
-            <em class="etiqueta-inactiva">(inactiva)</em>
-          {% endif %}
-        </div>
-        <div class="acciones-usuario">
-          <a class="enlace-accion editar" href="{% url 'usuarios:editar' usuario.pk %}">Editar</a>
+      <li>
+        <a href="{% url 'usuarios:detalle' usuario.pk %}">{{ usuario.nombre_completo }}</a>
+        — {{ usuario.correo }}
+        {% if not usuario.is_active %}<em>(inactiva)</em>{% endif %}
+        <span>
+          <a href="{% url 'usuarios:editar' usuario.pk %}">Editar</a>
           {% if usuario.is_active %}
-            <span class="separador">|</span>
-            <a class="enlace-accion desactivar" href="{% url 'usuarios:desactivar' usuario.pk %}">Desactivar</a>
+            | <a href="{% url 'usuarios:desactivar' usuario.pk %}">Desactivar</a>
           {% endif %}
-        </div>
+        </span>
       </li>
     {% empty %}
-      <li class="lista-vacia">No hay cuentas que coincidan con la búsqueda.</li>
+      <li>No hay cuentas que coincidan con la búsqueda.</li>
     {% endfor %}
   </ul>
 </div>

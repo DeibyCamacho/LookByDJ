@@ -1,32 +1,17 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Horarios | LookBy{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/profesionales.css' %}">
-{% endblock %}
-
 {% block content %}
 <div class="contenido">
-  <h2>Horarios de profesionales</h2>
-
-  {% if user.is_authenticated %}
-    <p><a href="{% url 'profesionales:horario_crear' %}">+ Nuevo horario</a></p>
-  {% endif %}
-
-  <ul>
-    {% for horario in horarios %}
-      <li>
-        <a href="{% url 'profesionales:horario_detalle' horario.pk %}">{{ horario }}</a>
-      </li>
-    {% empty %}
-      <li class="estado-vacio">Aún no hay horarios registrados.</li>
-    {% endfor %}
-  </ul>
-
-  {% include 'catalogos/_paginacion.html' %}
-
-  <p><a href="{% url 'profesionales:lista' %}">Volver a profesionales</a></p>
+<h2>Horarios de profesionales</h2>
+{% if user.is_authenticated %}<p><a href="{% url 'profesionales:horario_crear' %}">+ Nuevo horario</a></p>{% endif %}
+<ul>
+  {% for horario in horarios %}
+    <li><a href="{% url 'profesionales:horario_detalle' horario.pk %}">{{ horario }}</a></li>
+  {% empty %}
+    <li class="estado-vacio">Aún no hay horarios registrados.</li>
+  {% endfor %}
+</ul>
+{% include 'catalogos/_paginacion.html' %}
+<p><a href="{% url 'profesionales:lista' %}">Volver a profesionales</a></p>
 </div>
 {% endblock %}
