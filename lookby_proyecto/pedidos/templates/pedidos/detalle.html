@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pedido #{{ pedido.pk }} | LookBy{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido">
+    <h2>Pedido #{{ pedido.pk }}</h2>
+
+    <p>
+        <strong>Cliente:</strong> {{ pedido.cliente }}
+        &middot;
+        <strong>Local:</strong> {{ pedido.local }}
+    </p>
+
+    <p>
+        <strong>Fecha:</strong> {{ pedido.fecha_creacion|date:"d/m/Y H:i" }}
+        &middot;
+        <strong>Estado:</strong> {{ pedido.get_estado_display }}
+    </p>
+
+    <p>
+        <strong>Dirección de entrega:</strong>
+        {{ pedido.direccion_entrega|default:"No indicada" }}
+    </p>
+
+    <div class="tabla-scroll" tabindex="0" role="region" aria-label="Productos del pedido">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Producto</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Precio unitario</th>
+                    <th scope="col">Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for detalle in pedido.detalles.all %}
+                    <tr>
+                        <td>{{ detalle.producto.nombre }}</td>
+                        <td>{{ detalle.cantidad }}</td>
+                        <td>${{ detalle.precio_unitario }}</td>
+                        <td>${{ detalle.subtotal }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td class="estado-vacio" colspan="4">
+                            Este pedido no tiene productos.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th scope="row" colspan="3">Total</th>
+                    <th scope="row">${{ pedido.total }}</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="acciones">
+        <a class="btn-secundario" href="{% url 'pedidos:lista' %}">
+            Volver a pedidos
+        </a>
+
+        {% if pedido.estado != 'CANCELADO' and pedido.estado != 'ENTREGADO' %}
+            <a href="{% url 'pedidos:editar' pk=pedido.pk %}">
+                Editar dirección
+            </a>
+
+            <a href="{% url 'pedidos:eliminar' pk=pedido.pk %}">
+                Cancelar pedido
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

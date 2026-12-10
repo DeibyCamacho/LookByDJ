@@ -1,0 +1,204 @@
+/* ==========================================
+   LOOKBY - MÓDULO PEDIDOS
+   Archivo: static/css/pedidos.css
+========================================== */
+
+/* Textos informativos de cabecera y detalle */
+.contenido > p strong {
+    color: var(--morado-oscuro);
+    font-weight: 700;
+}
+
+/* ==========================================
+   BOTÓN PRINCIPAL "+ NUEVO PEDIDO"
+========================================== */
+
+.contenido > p .btn-accion {
+    position: relative;
+    overflow: hidden;
+    min-height: 44px;
+    padding: 11px 22px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    box-shadow: 0 8px 20px rgba(107, 63, 110, 0.24);
+    transition: var(--transicion);
+}
+
+.contenido > p .btn-accion::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.contenido > p .btn-accion:hover::after {
+    transform: translateX(120%);
+}
+
+.contenido > p .btn-accion:hover {
+    color: var(--blanco);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(77, 46, 87, 0.30);
+}
+
+.contenido > p .btn-accion:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================
+   TABLA DE PEDIDOS Y PIE DE TOTAL
+========================================== */
+
+.tabla-scroll td:first-child strong {
+    color: var(--morado-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+}
+
+.tabla-scroll tfoot th {
+    padding: 15px 14px;
+    background: linear-gradient(90deg, var(--lavanda), var(--rosa));
+    color: var(--morado-oscuro);
+    border-top: 2px solid var(--borde);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.tabla-scroll tfoot th:last-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+}
+
+/* Insignias de estado del pedido */
+.badge.ok {
+    background: #EAF5EE;
+    color: #35634D;
+    border: 1px solid #C7E3D1;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.badge.warn {
+    background: #FFF1DC;
+    color: #94631E;
+    border: 1px solid #F2D3A2;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN EN TABLA Y EN DETALLE
+========================================== */
+
+.tabla-scroll td:last-child a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    margin: 3px 0;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+/* Ver detalles */
+.tabla-scroll td:last-child a[href*="detalle"] {
+    background: var(--lavanda);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+}
+
+.tabla-scroll td:last-child a[href*="detalle"]:hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(77, 46, 87, 0.22);
+}
+
+/* Editar dirección (en tabla y en .acciones de detalle) */
+.tabla-scroll td:last-child a[href*="editar"],
+.acciones > a[href*="editar"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lavanda-suave);
+    color: var(--morado);
+    border: 1px solid var(--borde);
+    transition: var(--transicion);
+}
+
+.acciones > a[href*="editar"] {
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tabla-scroll td:last-child a[href*="editar"]:hover,
+.acciones > a[href*="editar"]:hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(107, 63, 110, 0.22);
+}
+
+/* Cancelar pedido (en tabla y en .acciones de detalle) */
+.tabla-scroll td:last-child a[href*="eliminar"],
+.acciones > a[href*="eliminar"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--rosa);
+    color: #7D4456;
+    border: 1px solid var(--rosa-fuerte);
+    transition: var(--transicion);
+}
+
+.acciones > a[href*="eliminar"] {
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tabla-scroll td:last-child a[href*="eliminar"]:hover,
+.acciones > a[href*="eliminar"]:hover {
+    background: linear-gradient(135deg, #D98A9C, #9E475A);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(158, 71, 90, 0.25);
+}
+
+.tabla-scroll td:last-child a:active,
+.acciones > a:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* ==========================================
+   RESPONSIVE MÓVIL
+========================================== */
+
+@media (max-width: 600px) {
+    .contenido > p .btn-accion {
+        width: 100%;
+    }
+}

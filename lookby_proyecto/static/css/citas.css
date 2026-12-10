@@ -1,0 +1,225 @@
+/* ==========================================
+   LOOKBY - MÓDULO CITAS
+   Archivo: static/css/citas.css
+========================================== */
+
+/* Enlace principal "+ Reservar nueva cita" */
+.contenido > p > a[href*="citas:crear"],
+.contenido > p > a[href*="/crear"] {
+    position: relative;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 20px;
+    margin-top: 4px;
+
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(107, 63, 110, 0.22);
+    transition: var(--transicion);
+}
+
+.contenido > p > a[href*="citas:crear"]::after,
+.contenido > p > a[href*="/crear"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.25) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.contenido > p > a[href*="citas:crear"]:hover::after,
+.contenido > p > a[href*="/crear"]:hover::after {
+    transform: translateX(120%);
+}
+
+.contenido > p > a[href*="citas:crear"]:hover,
+.contenido > p > a[href*="/crear"]:hover {
+    color: var(--blanco);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 22px rgba(77, 46, 87, 0.30);
+}
+
+.contenido > p > a[href*="citas:crear"]:active,
+.contenido > p > a[href*="/crear"]:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================
+   LISTADO DE CITAS Y FICHA DE DETALLE
+========================================== */
+
+.contenido > ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+/* Ítems en la vista "Mis citas" */
+.contenido > ul > li:not(.estado-vacio) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    padding: 17px 22px;
+    background: linear-gradient(145deg, var(--blanco), var(--lavanda-suave));
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--morado-claro);
+    border-radius: 16px;
+
+    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.06);
+    transition: var(--transicion);
+}
+
+.contenido > ul > li:not(.estado-vacio):hover {
+    transform: translateY(-3px);
+    border-color: var(--rosa-fuerte);
+    border-left-color: var(--morado-oscuro);
+    box-shadow: var(--sombra-hover);
+    background: var(--blanco);
+}
+
+/* Enlace al servicio dentro de cada cita */
+.contenido > ul > li:not(.estado-vacio) > a[href*="detalle"] {
+    font-family: 'Playfair Display', serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--morado-oscuro);
+}
+
+.contenido > ul > li:not(.estado-vacio) > a[href*="detalle"]:hover {
+    color: var(--morado);
+    transform: translateX(2px);
+}
+
+/* Lista de datos en el detalle de cita (cuando no hay enlaces de lista) */
+.contenido > ul > li:not(:has(a)):not(.estado-vacio) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-left-width: 4px;
+    background: var(--lavanda-suave);
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN (REPROGRAMAR / CANCELAR)
+========================================== */
+
+.contenido > ul > li:not(.estado-vacio) > a[href*="editar"],
+.acciones > a[href*="editar"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 14px;
+    border-radius: 10px;
+
+    background: var(--lavanda);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > ul > li:not(.estado-vacio) > a[href*="editar"]:hover,
+.acciones > a[href*="editar"]:hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(107, 63, 110, 0.22);
+}
+
+.contenido > ul > li:not(.estado-vacio) > a[href*="editar"]:active,
+.acciones > a[href*="editar"]:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* Formulario de cancelar cita en lista y detalle */
+.contenido > ul > li form[action*="cancelar"] {
+    display: inline-flex;
+    margin: 0;
+}
+
+.contenido > ul > li form[action*="cancelar"] button[type="submit"],
+.acciones form[action*="cancelar"] button[type="submit"] {
+    min-height: 36px;
+    padding: 7px 14px;
+    border-radius: 10px;
+
+    background: var(--rosa);
+    color: #7D4456;
+    border: 1px solid var(--rosa-fuerte);
+    box-shadow: 0 4px 10px rgba(182, 92, 102, 0.12);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.contenido > ul > li form[action*="cancelar"] button[type="submit"]:hover,
+.acciones form[action*="cancelar"] button[type="submit"]:hover {
+    background: linear-gradient(135deg, #D98A9C, #9E475A);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(158, 71, 90, 0.25);
+}
+
+.contenido > ul > li form[action*="cancelar"] button[type="submit"]:active,
+.acciones form[action*="cancelar"] button[type="submit"]:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* ==========================================
+   INSIGNIA DE ESTADO EN CITAS
+========================================== */
+
+.contenido .badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--lavanda), var(--rosa));
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   RESPONSIVE MÓVIL
+========================================== */
+
+@media (max-width: 600px) {
+    .contenido > ul > li:not(.estado-vacio) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .contenido > ul > li:not(:has(a)):not(.estado-vacio) {
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .contenido > ul > li:not(.estado-vacio) > a[href*="editar"],
+    .contenido > ul > li form[action*="cancelar"],
+    .contenido > ul > li form[action*="cancelar"] button[type="submit"] {
+        width: 100%;
+    }
+}

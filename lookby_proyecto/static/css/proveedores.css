@@ -1,0 +1,312 @@
+/* ==========================================
+   LOOKBY - MÓDULO PROVEEDORES Y SUMINISTROS
+   Archivo: static/css/proveedores.css
+========================================== */
+
+/* Etiquetas y datos destacados en detalle y formularios */
+.contenido > p strong {
+    color: var(--morado-oscuro);
+    font-weight: 700;
+}
+
+/* ==========================================
+   BOTÓN PRINCIPAL ("NUEVO PROVEEDOR" / "AGREGAR PRODUCTO")
+========================================== */
+
+.contenido > p a[href*="proveedores:crear"],
+.contenido > p a[href*="suministro_crear"] {
+    position: relative;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 20px;
+    margin-top: 6px;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(107, 63, 110, 0.22);
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="proveedores:crear"]::after,
+.contenido > p a[href*="suministro_crear"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.contenido > p a[href*="proveedores:crear"]:hover::after,
+.contenido > p a[href*="suministro_crear"]:hover::after {
+    transform: translateX(120%);
+}
+
+.contenido > p a[href*="proveedores:crear"]:hover,
+.contenido > p a[href*="suministro_crear"]:hover {
+    color: var(--blanco);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 22px rgba(77, 46, 87, 0.30);
+}
+
+.contenido > p a[href*="proveedores:crear"]:active,
+.contenido > p a[href*="suministro_crear"]:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================
+   LISTADO DE PROVEEDORES (LISTA)
+========================================== */
+
+.contenido > ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0 24px;
+}
+
+.contenido > ul > li:not(.estado-vacio) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    padding: 17px 22px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, var(--blanco), var(--lavanda-suave));
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--morado-claro);
+    color: var(--texto-suave);
+    font-size: 14px;
+    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.06);
+    transition: var(--transicion);
+}
+
+.contenido > ul > li:not(.estado-vacio):hover {
+    transform: translateY(-3px);
+    border-color: var(--rosa-fuerte);
+    border-left-color: var(--morado-oscuro);
+    background: var(--blanco);
+    box-shadow: var(--sombra-hover);
+}
+
+.contenido > ul > li strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--morado-oscuro);
+}
+
+.contenido > ul > li > a[href*="detalle"] strong {
+    transition: var(--transicion);
+}
+
+.contenido > ul > li > a[href*="detalle"]:hover strong {
+    color: var(--morado);
+    transform: translateX(2px);
+}
+
+/* ==========================================
+   TABLA DE PRODUCTOS SUMINISTRADOS
+========================================== */
+
+.tabla-scroll td:first-child {
+    font-weight: 600;
+    color: var(--morado-oscuro);
+}
+
+.tabla-scroll td:last-child {
+    white-space: nowrap;
+}
+
+.tabla-scroll td:last-child a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    margin: 2px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.tabla-scroll td:last-child a[href*="suministro_editar"] {
+    background: var(--lavanda);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+}
+
+.tabla-scroll td:last-child a[href*="suministro_editar"]:hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(107, 63, 110, 0.22);
+}
+
+.tabla-scroll td:last-child a[href*="suministro_eliminar"] {
+    background: var(--rosa);
+    color: #7D4456;
+    border: 1px solid var(--rosa-fuerte);
+}
+
+.tabla-scroll td:last-child a[href*="suministro_eliminar"]:hover {
+    background: linear-gradient(135deg, #D98A9C, #9E475A);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(158, 71, 90, 0.25);
+}
+
+.tabla-scroll td:last-child a:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* ==========================================
+   ACCIONES EN DETALLE DE PROVEEDOR
+========================================== */
+
+.contenido > p:has(a[href*="proveedores:editar"]),
+.contenido > p:has(a[href*="/editar"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.contenido > p a[href*="editar"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: 12px;
+    background: var(--lavanda);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="editar"]:hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(107, 63, 110, 0.22);
+}
+
+.contenido > p a[href*="eliminar"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: 12px;
+    background: var(--rosa);
+    color: #7D4456;
+    border: 1px solid var(--rosa-fuerte);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="eliminar"]:hover {
+    background: linear-gradient(135deg, #D98A9C, #9E475A);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(158, 71, 90, 0.25);
+}
+
+.contenido > p a[href*="proveedores:lista"],
+.contenido > p a[href*="/proveedores/"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 18px;
+    border-radius: 12px;
+    background: var(--lavanda-suave);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="proveedores:lista"]:hover,
+.contenido > p a[href*="/proveedores/"]:hover {
+    background: linear-gradient(135deg, var(--lavanda), var(--rosa));
+    border-color: var(--rosa-fuerte);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   PAGINACIÓN (_paginacion.html)
+========================================== */
+
+.paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.paginacion a,
+.paginacion span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: var(--lavanda-suave);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    transition: var(--transicion);
+}
+
+.paginacion a:hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(77, 46, 87, 0.20);
+}
+
+/* ==========================================
+   RESPONSIVE MÓVIL
+========================================== */
+
+@media (max-width: 600px) {
+    .contenido > ul > li:not(.estado-vacio) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 18px;
+    }
+
+    .contenido > p a[href*="proveedores:crear"],
+    .contenido > p a[href*="suministro_crear"],
+    .contenido > p:has(a[href*="proveedores:editar"]) a {
+        width: 100%;
+    }
+}

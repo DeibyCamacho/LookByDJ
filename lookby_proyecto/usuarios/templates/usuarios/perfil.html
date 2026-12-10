@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mi perfil | LookBy{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido perfil-usuario">
+  <div class="tarjeta-formulario">
+    <h2>Mi perfil</h2>
+
+    <div class="perfil-resumen">
+      <p class="dato-item">
+        <strong>Correo:</strong>
+        <span>{{ user.correo }}</span>
+      </p>
+      <p class="dato-item">
+        <strong>Roles:</strong>
+        <span>
+          {% for rol in roles %}{{ rol }}{% if not forloop.last %}, {% endif %}{% empty %}Sin roles{% endfor %}
+        </span>
+      </p>
+    </div>
+
+    <form class="formulario-usuario" method="post" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="acciones">
+        <button type="submit" class="btn-primario">Guardar cambios</button>
+      </div>
+    </form>
+
+    <div class="seccion-locales">
+      <h3>Mis locales</h3>
+      <ul class="lista-locales">
+        {% for local in locales %}
+          <li class="item-local">
+            <div class="info-local">
+              <a class="nombre-local" href="{% url 'locales:detalle' local.pk %}">{{ local.nombre }}</a>
+              <span class="separador">—</span>
+              <a class="enlace-accion editar" href="{% url 'locales:editar' local.pk %}">Editar</a>
+            </div>
+          </li>
+        {% empty %}
+          <li class="lista-vacia">No administras ningún local.</li>
+        {% endfor %}
+      </ul>
+      <div class="acciones-locales">
+        <a class="btn-secundario" href="{% url 'locales:crear' %}">Registrar un local</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

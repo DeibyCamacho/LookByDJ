@@ -1,0 +1,244 @@
+/* ==========================================
+   LOOKBY - MÓDULO CATÁLOGOS
+   Archivo: static/css/catalogo.css
+========================================== */
+
+/* Textos informativos de cabecera y detalle */
+.contenido > p strong {
+    color: var(--morado-oscuro);
+    font-weight: 700;
+}
+
+/* ==========================================
+   TABLAS DE CATÁLOGOS Y PRODUCTOS
+========================================== */
+
+.tabla-scroll td:first-child strong {
+    color: var(--morado-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+}
+
+/* Celda de acciones dentro de las tablas */
+.tabla-scroll td:last-child {
+    white-space: nowrap;
+}
+
+.tabla-scroll td:last-child a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    margin: 2px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+/* Botón Ver detalle */
+.tabla-scroll td:last-child a[href*="detalle"],
+.tabla-scroll td:last-child a:first-child:not([href*="editar"]):not([href*="eliminar"]):not([href*="quitar"]) {
+    background: var(--lavanda);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+}
+
+.tabla-scroll td:last-child a[href*="detalle"]:hover,
+.tabla-scroll td:last-child a:first-child:not([href*="editar"]):not([href*="eliminar"]):not([href*="quitar"]):hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(77, 46, 87, 0.22);
+}
+
+/* Botón Editar dentro de tabla */
+.tabla-scroll td:last-child a[href*="editar"] {
+    background: var(--lavanda-suave);
+    color: var(--morado);
+    border: 1px solid var(--borde);
+}
+
+.tabla-scroll td:last-child a[href*="editar"]:hover {
+    background: var(--morado);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(122, 78, 134, 0.22);
+}
+
+/* Botón Eliminar / Quitar dentro de tabla */
+.tabla-scroll td:last-child a[href*="eliminar"],
+.tabla-scroll td:last-child a[href*="quitar"] {
+    background: var(--rosa);
+    color: #7D4456;
+    border: 1px solid var(--rosa-fuerte);
+}
+
+.tabla-scroll td:last-child a[href*="eliminar"]:hover,
+.tabla-scroll td:last-child a[href*="quitar"]:hover {
+    background: linear-gradient(135deg, #D98A9C, #9E475A);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(158, 71, 90, 0.25);
+}
+
+.tabla-scroll td:last-child a:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN EN EL DETALLE DEL CATÁLOGO
+========================================== */
+
+/* Párrafo con enlaces de administración (Agregar producto | Editar | Eliminar) */
+.contenido > p:has(a[href*="producto_crear"]),
+.contenido > p:has(a[href*="catalogos:lista"]),
+.contenido > p:has(a[href*="/catalogos/"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.contenido > p a[href*="producto_crear"] {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(107, 63, 110, 0.22);
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="producto_crear"]:hover {
+    color: var(--blanco);
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: 0 10px 22px rgba(77, 46, 87, 0.28);
+}
+
+.contenido > p a[href*="editar"]:not([href*="producto_editar"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    background: var(--lavanda);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="editar"]:not([href*="producto_editar"]):hover {
+    background: var(--morado);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+.contenido > p a[href*="eliminar"]:not([href*="producto_eliminar"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    background: var(--rosa);
+    color: #7D4456;
+    border: 1px solid var(--rosa-fuerte);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="eliminar"]:not([href*="producto_eliminar"]):hover {
+    background: linear-gradient(135deg, #D98A9C, #9E475A);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+/* Enlace Volver al listado */
+.contenido > p:last-child a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 18px;
+    border-radius: 12px;
+    background: var(--lavanda-suave);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > p:last-child a:hover {
+    background: linear-gradient(135deg, var(--lavanda), var(--rosa));
+    border-color: var(--rosa-fuerte);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   PAGINACIÓN (_paginacion.html)
+========================================== */
+
+.paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.paginacion a,
+.paginacion span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: var(--lavanda-suave);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    transition: var(--transicion);
+}
+
+.paginacion a:hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(77, 46, 87, 0.20);
+}
+
+/* ==========================================
+   RESPONSIVE MÓVIL
+========================================== */
+
+@media (max-width: 600px) {
+    .contenido > p:has(a[href*="producto_crear"]) a,
+    .contenido > p:last-child a,
+    .contenido > p .btn-accion {
+        width: 100%;
+    }
+}

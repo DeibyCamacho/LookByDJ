@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ usuario.nombre_completo }} | LookBy{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido detalle-usuario">
+  <div class="detalle-header">
+    <h2>{{ usuario.nombre_completo }}</h2>
+    <span class="estado-badge {% if usuario.is_active %}activa{% else %}inactiva{% endif %}">
+      {% if usuario.is_active %}Activa{% else %}Inactiva{% endif %}
+    </span>
+  </div>
+
+  <div class="detalle-datos">
+    <p class="dato-item">
+      <strong>Correo:</strong>
+      <span>{{ usuario.correo }}</span>
+    </p>
+    <p class="dato-item">
+      <strong>Teléfono:</strong>
+      <span>{{ usuario.telefono|default:'No registrado' }}</span>
+    </p>
+    <p class="dato-item">
+      <strong>Roles:</strong>
+      <span>
+        {% for rol in usuario.roles.all %}{{ rol }}{% if not forloop.last %}, {% endif %}{% empty %}Sin roles{% endfor %}
+      </span>
+    </p>
+  </div>
+
+  <div class="detalle-acciones">
+    <a class="btn-accion btn-volver" href="{% if es_propio %}{% url 'usuarios:perfil' %}{% else %}{% url 'usuarios:lista' %}{% endif %}">
+      Volver
+    </a>
+    <a class="btn-accion btn-editar" href="{% url 'usuarios:editar' usuario.pk %}">
+      Editar cuenta
+    </a>
+    {% if usuario.is_active %}
+      <a class="btn-accion btn-desactivar" href="{% url 'usuarios:desactivar' usuario.pk %}">
+        Desactivar
+      </a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,208 @@
+/* ==========================================
+   LOOKBY - MÓDULO CALIFICACIONES
+   Archivo: static/css/calificaciones.css
+========================================== */
+
+/* Enlace principal "+ Dejar una calificación" en la vista de lista */
+.contenido > p > a[href*="calificaciones:crear"],
+.contenido > p > a[href*="/crear"] {
+    position: relative;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 20px;
+    margin-top: 4px;
+
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(107, 63, 110, 0.22);
+    transition: var(--transicion);
+}
+
+.contenido > p > a[href*="calificaciones:crear"]::after,
+.contenido > p > a[href*="/crear"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.25) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.contenido > p > a[href*="calificaciones:crear"]:hover::after,
+.contenido > p > a[href*="/crear"]:hover::after {
+    transform: translateX(120%);
+}
+
+.contenido > p > a[href*="calificaciones:crear"]:hover,
+.contenido > p > a[href*="/crear"]:hover {
+    color: var(--blanco);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 22px rgba(77, 46, 87, 0.30);
+}
+
+.contenido > p > a[href*="calificaciones:crear"]:active,
+.contenido > p > a[href*="/crear"]:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================
+   LISTA DE CALIFICACIONES (TARJETAS CÁLIDAS)
+========================================== */
+
+.contenido > ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.contenido > ul > li:not(.estado-vacio) {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    padding: 18px 22px;
+    background: linear-gradient(145deg, var(--blanco), var(--lavanda-suave));
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--morado-claro);
+    border-radius: 16px;
+
+    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.06);
+    transition: var(--transicion);
+}
+
+.contenido > ul > li:not(.estado-vacio):hover {
+    transform: translateY(-3px);
+    border-color: var(--rosa-fuerte);
+    border-left-color: var(--morado-oscuro);
+    box-shadow: var(--sombra-hover);
+    background: var(--blanco);
+}
+
+/* Nombre del cliente como enlace principal de la tarjeta */
+.contenido > ul > li:not(.estado-vacio) > a:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--morado-oscuro);
+    padding: 2px 6px 2px 0;
+}
+
+.contenido > ul > li:not(.estado-vacio) > a:first-child:hover {
+    color: var(--morado);
+    transform: translateX(2px);
+}
+
+/* Puntuación y objetivo dentro del ítem de lista */
+.contenido > ul > li:not(.estado-vacio) .linea-limitada {
+    flex: 1 1 260px;
+    max-width: 100%;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN (EDITAR / ELIMINAR)
+========================================== */
+
+.contenido > ul > li:not(.estado-vacio) > a[href*="editar"],
+.contenido > ul > li:not(.estado-vacio) > a[href*="eliminar"],
+.acciones > a:not(.btn-secundario) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+/* Botón Editar en tono lavanda-ciruela dinámico */
+.contenido > ul > li:not(.estado-vacio) > a[href*="editar"],
+.acciones > a[href*="editar"] {
+    background: var(--lavanda);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+}
+
+.contenido > ul > li:not(.estado-vacio) > a[href*="editar"]:hover,
+.acciones > a[href*="editar"]:hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(107, 63, 110, 0.22);
+}
+
+.contenido > ul > li:not(.estado-vacio) > a[href*="editar"]:active,
+.acciones > a[href*="editar"]:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* Botón Eliminar en tono rosa-ciruela suave */
+.contenido > ul > li:not(.estado-vacio) > a[href*="eliminar"],
+.acciones > a[href*="eliminar"] {
+    background: var(--rosa);
+    color: #7D4456;
+    border: 1px solid var(--rosa-fuerte);
+}
+
+.contenido > ul > li:not(.estado-vacio) > a[href*="eliminar"]:hover,
+.acciones > a[href*="eliminar"]:hover {
+    background: linear-gradient(135deg, #D98A9C, #9E475A);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(158, 71, 90, 0.25);
+}
+
+.contenido > ul > li:not(.estado-vacio) > a[href*="eliminar"]:active,
+.acciones > a[href*="eliminar"]:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* ==========================================
+   VISTA DETALLE Y CONFIRMACIÓN DE ELIMINAR
+========================================== */
+
+.contenido > p strong {
+    color: var(--morado-oscuro);
+    font-weight: 700;
+}
+
+.contenido form[method="post"]:not(.logout-form) {
+    margin-top: 10px;
+}
+
+/* ==========================================
+   RESPONSIVE MÓVIL
+========================================== */
+
+@media (max-width: 600px) {
+    .contenido > ul > li:not(.estado-vacio) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+        gap: 8px;
+    }
+
+    .contenido > ul > li:not(.estado-vacio) > a[href*="editar"],
+    .contenido > ul > li:not(.estado-vacio) > a[href*="eliminar"] {
+        width: 100%;
+    }
+}

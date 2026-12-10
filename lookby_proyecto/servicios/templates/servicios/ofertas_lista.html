@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ofertas de servicios | LookBy{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/servicios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenido">
+  <h2>Ofertas de servicios</h2>
+
+  {% if user.is_authenticated %}
+    <p><a href="{% url 'servicios:oferta_crear' %}">+ Nueva oferta</a></p>
+  {% endif %}
+
+  <ul>
+    {% for oferta in ofertas %}
+      <li>
+        <a href="{% url 'servicios:oferta_detalle' oferta.pk %}">{{ oferta }}</a>
+        {% if oferta.local %}({{ oferta.local.nombre }}){% endif %}
+        — ${{ oferta.precio }} / {{ oferta.duracion }} min
+
+        {% if oferta.activa %}
+          <span class="badge">Activa</span>
+        {% else %}
+          <span class="badge">Inactiva</span>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li class="estado-vacio">Aún no hay ofertas registradas.</li>
+    {% endfor %}
+  </ul>
+
+  {% include 'catalogos/_paginacion.html' %}
+
+  <p><a href="{% url 'servicios:lista' %}">Volver a servicios</a></p>
+</div>
+{% endblock %}

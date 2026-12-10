@@ -1,0 +1,509 @@
+/* ==========================================
+   usuarios.css — Módulo de usuarios | LookBy
+   ========================================== */
+
+/* ==========================================
+   1. Contenedores y tarjetas generales
+   ========================================== */
+.contenido.contenido-acceso {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.contenido.desactivar-cuenta,
+.contenido.detalle-usuario,
+.contenido.editar-usuario,
+.contenido.cambiar-password,
+.contenido.perfil-usuario {
+  max-width: 640px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.contenido.desactivar-cuenta {
+  max-width: 540px;
+}
+
+.contenido.lista-cuentas {
+  max-width: 820px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tarjeta-acceso,
+.tarjeta-formulario,
+.contenido.desactivar-cuenta,
+.contenido.detalle-usuario {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2rem;
+  background-color: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #eadfd8);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta-acceso {
+  max-width: 440px;
+  padding: 2.25rem 2rem;
+  border-radius: 18px;
+}
+
+.tarjeta-confirmacion {
+  text-align: center;
+}
+
+.tarjeta-acceso h2,
+.tarjeta-formulario h2,
+.desactivar-cuenta h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  color: var(--text-primary, #2b211e);
+}
+
+.tarjeta-acceso h2 {
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.subtitulo-formulario,
+.mensaje-aviso,
+.mensaje-confirmacion,
+.mensaje-ayuda {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #5c4d47);
+}
+
+.mensaje-ayuda {
+  font-size: 0.92rem;
+}
+
+.ayuda {
+  margin: 0.5rem 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background-color: rgba(181, 101, 86, 0.08);
+  color: var(--text-secondary, #5c4d47);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   2. Formularios y campos (Django form.as_p)
+   ========================================== */
+.formulario-acceso p,
+.formulario-usuario p {
+  margin-top: 0;
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.formulario-acceso label,
+.formulario-usuario label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary, #2b211e);
+}
+
+.formulario-acceso input[type="text"],
+.formulario-acceso input[type="email"],
+.formulario-acceso input[type="password"],
+.formulario-usuario input[type="text"],
+.formulario-usuario input[type="email"],
+.formulario-usuario input[type="password"],
+.formulario-usuario input[type="tel"],
+.formulario-usuario input[type="number"],
+.formulario-usuario select,
+.formulario-usuario textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid var(--border-color, #d6c5bc);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-primary, #2b211e);
+  background-color: var(--bg-input, #fcfaf8);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario-acceso input:focus,
+.formulario-usuario input:focus,
+.formulario-usuario select:focus,
+.formulario-usuario textarea:focus {
+  outline: none;
+  border-color: var(--accent-color, #b56556);
+  box-shadow: 0 0 0 3px rgba(181, 101, 86, 0.15);
+}
+
+.formulario-acceso .errorlist,
+.formulario-usuario .errorlist {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  font-size: 0.84rem;
+  color: #b83227;
+}
+
+.formulario-acceso .helptext,
+.formulario-usuario .helptext {
+  font-size: 0.82rem;
+  color: var(--text-secondary, #6e5d56);
+  line-height: 1.4;
+}
+
+/* ==========================================
+   3. Botones y enlaces de acción
+   ========================================== */
+.acciones,
+.detalle-acciones,
+.acciones-locales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.tarjeta-acceso .acciones {
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tarjeta-confirmacion .acciones {
+  justify-content: center;
+}
+
+.btn-primario,
+.btn-secundario,
+.btn-peligro,
+.btn-accion,
+.btn-buscar,
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.35rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.tarjeta-acceso .btn-primario,
+.tarjeta-acceso .btn-secundario {
+  width: 100%;
+}
+
+.btn-primario,
+.btn-start {
+  background-color: var(--accent-color, #b56556);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-primario:hover,
+.btn-start:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-secundario,
+.btn-volver {
+  background-color: transparent;
+  color: var(--text-primary, #2b211e);
+  border: 1px solid var(--border-color, #d6c5bc);
+}
+
+.btn-secundario:hover,
+.btn-volver:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+
+.btn-peligro,
+.btn-desactivar {
+  background-color: #c84b4b;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-peligro:hover,
+.btn-desactivar:hover {
+  background-color: #ae3b3b;
+  transform: translateY(-1px);
+}
+
+.btn-editar {
+  background-color: var(--accent-color, #b56556);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-editar:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.enlace-recuperacion {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.enlace-recuperacion a {
+  color: var(--text-secondary, #5c4d47);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.enlace-recuperacion a:hover {
+  color: var(--accent-color, #b56556);
+  text-decoration: underline;
+}
+
+/* ==========================================
+   4. Detalle de usuario y perfil
+   ========================================== */
+.detalle-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color, #eadfd8);
+}
+
+.detalle-header h2 {
+  margin: 0;
+}
+
+.estado-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.estado-badge.activa {
+  background-color: #e6f4ea;
+  color: #1e6f3b;
+}
+
+.estado-badge.inactiva {
+  background-color: #fce8e6;
+  color: #a5281f;
+}
+
+.detalle-datos,
+.perfil-resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.perfil-resumen {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color, #eadfd8);
+}
+
+.dato-item {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  line-height: 1.5;
+  color: var(--text-secondary, #5c4d47);
+}
+
+.dato-item strong {
+  color: var(--text-primary, #2b211e);
+  min-width: 90px;
+}
+
+/* ==========================================
+   5. Listado de cuentas y locales del perfil
+   ========================================== */
+.encabezado-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.encabezado-lista h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text-primary, #2b211e);
+}
+
+.form-busqueda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.input-busqueda {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-color, #d6c5bc);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--text-primary, #2b211e);
+  background-color: var(--bg-input, #fcfaf8);
+  min-width: 220px;
+}
+
+.input-busqueda:focus {
+  outline: none;
+  border-color: var(--accent-color, #b56556);
+  box-shadow: 0 0 0 3px rgba(181, 101, 86, 0.15);
+}
+
+.btn-buscar {
+  padding: 0.65rem 1.15rem;
+  background-color: var(--accent-color, #b56556);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-buscar:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.lista-usuarios,
+.lista-locales {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.item-usuario,
+.item-local {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #eadfd8);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+}
+
+.usuario-inactivo {
+  opacity: 0.78;
+}
+
+.info-usuario,
+.info-local {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  line-height: 1.5;
+}
+
+.nombre-usuario,
+.nombre-local {
+  font-weight: 600;
+  color: var(--text-primary, #2b211e);
+  text-decoration: none;
+}
+
+.nombre-usuario:hover,
+.nombre-local:hover {
+  color: var(--accent-color, #b56556);
+  text-decoration: underline;
+}
+
+.correo-usuario,
+.separador {
+  color: var(--text-secondary, #5c4d47);
+  font-size: 0.92rem;
+}
+
+.etiqueta-inactiva {
+  font-size: 0.85rem;
+  color: #a5281f;
+  font-style: italic;
+}
+
+.acciones-usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.enlace-accion {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.enlace-accion.editar {
+  color: var(--accent-color, #b56556);
+}
+
+.enlace-accion.editar:hover {
+  text-decoration: underline;
+}
+
+.enlace-accion.desactivar {
+  color: #c84b4b;
+}
+
+.enlace-accion.desactivar:hover {
+  text-decoration: underline;
+}
+
+.lista-vacia {
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--text-secondary, #5c4d47);
+  background-color: var(--bg-card, #ffffff);
+  border: 1px dashed var(--border-color, #d6c5bc);
+  border-radius: 12px;
+}
+
+.seccion-locales {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color, #eadfd8);
+}
+
+.seccion-locales h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: var(--text-primary, #2b211e);
+}

@@ -1,0 +1,133 @@
+{% load static %}
+{% load permisos %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Evita el 403 de los tiles de OpenStreetMap al venir de HTTPS. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>{% block title %}LookBy | Encuentra tu estilo{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <main class="page-container">
+        <div class="main-card">
+
+            <!-- NAVEGACIÓN CON HAMBURGUESA DEL LADO -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menu-toggle"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="nav-panel"
+                    >
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+
+                    <a href="{% url 'inicio:home' %}" class="logo">LOOK<span>BY.</span></a>
+                </div>
+
+                <div class="nav-panel" id="nav-panel">
+                    <nav class="nav-links" aria-label="Navegación principal">
+                        <a href="{% url 'servicios:lista' %}">Servicios</a>
+                        <a href="{% url 'profesionales:lista' %}">Profesionales</a>
+                        <a href="{% url 'locales:lista' %}">Locales</a>
+                        <a href="{% url 'productos:lista' %}">Productos</a>
+                        <a href="{% url 'catalogos:lista' %}">Catálogos</a>
+                        <a href="{% url 'citas:lista' %}">Citas</a>
+                        <a href="{% url 'pedidos:lista' %}">Pedidos</a>
+                        <a href="{% url 'calificaciones:lista' %}">Calificaciones</a>
+                        <a href="{% url 'mapas:lista' %}">Mapa</a>
+                        {% if user|es_admin %}
+                            <a href="{% url 'inventario:lista' %}">Inventario</a>
+                            <a href="{% url 'proveedores:lista' %}">Proveedores</a>
+                            <a href="{% url 'usuarios:lista' %}">Usuarios</a>
+                        {% endif %}
+                        <a href="#contacto">Contacto</a>
+                    </nav>
+
+                    <div class="nav-actions">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'usuarios:perfil' %}" class="btn-start">Mi perfil</a>
+                            <a href="{% url 'usuarios:cambiar_clave' %}" class="btn-ghost">Cambiar contraseña</a>
+                            <form method="post" action="{% url 'usuarios:salir' %}" class="logout-form">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-salir">Salir</button>
+                            </form>
+                        {% else %}
+                            <a href="{% url 'usuarios:registro' %}" class="btn-ghost">Registrarse</a>
+                            <a href="{% url 'usuarios:entrar' %}" class="btn-start">Iniciar sesión</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </header>
+
+            {% if messages %}
+                <ul class="mensajes" aria-live="polite">
+                    {% for mensaje in messages %}
+                        <li class="{{ mensaje.tags }}">{{ mensaje }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+
+        </div>
+    </main>
+
+    <footer class="footer" id="contacto">
+        <p>© 2026 LOOKBY. Todos los derechos reservados.</p>
+    </footer>
+
+{% block extra_js %}{% endblock %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var toggle = document.getElementById('menu-toggle');
+  var panel = document.getElementById('nav-panel');
+  if (toggle && panel) {
+    toggle.addEventListener('click', function () {
+      var abierto = panel.classList.toggle('is-open');
+      toggle.classList.toggle('is-active', abierto);
+      toggle.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.errorlist').forEach(function (lista) {
+    lista.setAttribute('role', 'alert');
+  });
+
+  document.querySelectorAll('textarea[maxlength]').forEach(function (area) {
+    var maximo = Number(area.getAttribute('maxlength'));
+    if (!maximo) { return; }
+    var contador = document.createElement('small');
+    contador.className = 'contador-caracteres';
+    contador.setAttribute('aria-live', 'polite');
+    area.insertAdjacentElement('afterend', contador);
+    function actualizar() {
+      contador.textContent = area.value.length + ' / ' + maximo + ' caracteres';
+      contador.classList.toggle('contador-limite', area.value.length >= maximo);
+    }
+    area.addEventListener('input', actualizar);
+    actualizar();
+  });
+});
+</script>
+
+</body>
+</html>

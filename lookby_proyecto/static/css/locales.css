@@ -1,0 +1,261 @@
+/* ==========================================
+   LOOKBY - MÓDULO LOCALES / ESTABLECIMIENTOS
+   Archivo: static/css/locales.css
+========================================== */
+
+/* Textos informativos y etiquetas en detalle */
+.contenido > p strong {
+    color: var(--morado-oscuro);
+    font-weight: 700;
+}
+
+/* ==========================================
+   FORMULARIO DE BÚSQUEDA Y FILTROS (LISTA)
+========================================== */
+
+.contenido > form[method="get"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 26px;
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--lavanda-suave), var(--lavanda));
+    border: 1px solid var(--borde);
+    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.06);
+}
+
+.contenido > form[method="get"] input[type="search"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    background: var(--blanco);
+    color: var(--texto);
+    transition: var(--transicion);
+}
+
+.contenido > form[method="get"] input[type="search"]:hover {
+    border-color: var(--morado-claro);
+}
+
+.contenido > form[method="get"] input[type="search"]:focus {
+    border-color: var(--morado);
+    box-shadow: 0 0 0 4px rgba(122, 78, 134, 0.14);
+}
+
+.contenido > form[method="get"] button[type="submit"] {
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 12px;
+}
+
+/* ==========================================
+   TARJETAS DE ESTABLECIMIENTOS (.contenido > section)
+========================================== */
+
+.contenido > section {
+    margin-bottom: 16px;
+    padding: 20px 24px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, var(--blanco), var(--lavanda-suave));
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--morado-claro);
+    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.06);
+    transition: var(--transicion);
+}
+
+.contenido > section:hover {
+    transform: translateY(-3px);
+    border-color: var(--rosa-fuerte);
+    border-left-color: var(--morado-oscuro);
+    background: var(--blanco);
+    box-shadow: var(--sombra-hover);
+}
+
+.contenido > section h3 {
+    margin: 0 0 6px;
+}
+
+.contenido > section h3 a {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--morado-oscuro);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transicion);
+}
+
+.contenido > section h3 a:hover {
+    color: var(--morado);
+    transform: translateX(3px);
+}
+
+.contenido > section p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+/* ==========================================
+   BOTONES Y ACCIONES (REGISTRAR / DETALLE / VOLVER)
+========================================== */
+
+/* Botón "Registrar local" */
+.contenido > p a[href*="locales:crear"],
+.contenido > p a[href*="/crear"] {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 22px;
+    margin-top: 8px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
+    color: var(--blanco);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(107, 63, 110, 0.24);
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="locales:crear"]::after,
+.contenido > p a[href*="/crear"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.contenido > p a[href*="locales:crear"]:hover::after,
+.contenido > p a[href*="/crear"]:hover::after {
+    transform: translateX(120%);
+}
+
+.contenido > p a[href*="locales:crear"]:hover,
+.contenido > p a[href*="/crear"]:hover {
+    color: var(--blanco);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(77, 46, 87, 0.30);
+}
+
+.contenido > p a[href*="locales:crear"]:active,
+.contenido > p a[href*="/crear"]:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Enlaces de administración en detalle (Editar / Desactivar) */
+.contenido > p:has(a[href*="locales:editar"]),
+.contenido > p:has(a[href*="/editar"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.contenido > p a[href*="editar"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: 12px;
+    background: var(--lavanda);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="editar"]:hover {
+    background: linear-gradient(135deg, var(--morado-claro), var(--morado));
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(107, 63, 110, 0.22);
+}
+
+.contenido > p a[href*="desactivar"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: 12px;
+    background: var(--rosa);
+    color: #7D4456;
+    border: 1px solid var(--rosa-fuerte);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="desactivar"]:hover {
+    background: linear-gradient(135deg, #D98A9C, #9E475A);
+    color: var(--blanco);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(158, 71, 90, 0.25);
+}
+
+/* Enlace Volver al listado / Ver otros locales */
+.contenido > p a[href*="locales:lista"],
+.contenido > p a[href*="/locales/"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 18px;
+    border-radius: 12px;
+    background: var(--lavanda-suave);
+    color: var(--morado-oscuro);
+    border: 1px solid var(--borde);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: var(--transicion);
+}
+
+.contenido > p a[href*="locales:lista"]:hover,
+.contenido > p a[href*="/locales/"]:hover {
+    background: linear-gradient(135deg, var(--lavanda), var(--rosa));
+    border-color: var(--rosa-fuerte);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   RESPONSIVE TABLET Y MÓVIL
+========================================== */
+
+@media (max-width: 768px) {
+    .contenido > form[method="get"] {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido > form[method="get"] button[type="submit"] {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .contenido > section {
+        padding: 16px 18px;
+    }
+
+    .contenido > p a[href*="locales:crear"],
+    .contenido > p a[href*="/crear"],
+    .contenido > p:has(a[href*="locales:editar"]) a {
+        width: 100%;
+    }
+}
