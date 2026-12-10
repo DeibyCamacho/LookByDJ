@@ -1,54 +1,32 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}{{ proveedor.nombre }} | LookBy{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/proveedores.css' %}">
-{% endblock %}
-
 {% block content %}
 <div class="contenido">
   <h2>{{ proveedor.nombre }}</h2>
-
   <p><strong>Teléfono:</strong> {{ proveedor.telefono }}</p>
   <p><strong>Correo:</strong> {{ proveedor.correo }}</p>
 
   <h3>Productos suministrados</h3>
-
   <div class="tabla-scroll" tabindex="0" role="region" aria-label="Productos suministrados">
-    <table>
-      <thead>
+  <table>
+    <thead><tr><th scope="col">Producto</th><th scope="col">Precio de mayoreo</th><th scope="col">Acciones</th></tr></thead>
+    <tbody>
+      {% for item in proveedor.productos_suministrados.all %}
         <tr>
-          <th scope="col">Producto</th>
-          <th scope="col">Precio de mayoreo</th>
-          <th scope="col">Acciones</th>
+          <td>{{ item.producto.nombre }}</td>
+          <td>${{ item.precioMayoreo }}</td>
+          <td>
+            <a href="{% url 'proveedores:suministro_editar' proveedor.pk item.pk %}">Editar</a> |
+            <a href="{% url 'proveedores:suministro_eliminar' proveedor.pk item.pk %}">Quitar</a>
+          </td>
         </tr>
-      </thead>
-      <tbody>
-        {% for item in proveedor.productos_suministrados.all %}
-          <tr>
-            <td>{{ item.producto.nombre }}</td>
-            <td>${{ item.precioMayoreo }}</td>
-            <td>
-              <a href="{% url 'proveedores:suministro_editar' proveedor.pk item.pk %}">Editar</a> |
-              <a href="{% url 'proveedores:suministro_eliminar' proveedor.pk item.pk %}">Quitar</a>
-            </td>
-          </tr>
-        {% empty %}
-          <tr>
-            <td class="estado-vacio" colspan="3">
-              Este proveedor aún no tiene productos asociados.
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+      {% empty %}
+        <tr><td class="estado-vacio" colspan="3">Este proveedor aún no tiene productos asociados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
   </div>
-
-  <p>
-    <a href="{% url 'proveedores:suministro_crear' proveedor.pk %}">Agregar producto</a>
-  </p>
+  <p><a href="{% url 'proveedores:suministro_crear' proveedor.pk %}">Agregar producto</a></p>
 
   <p>
     <a href="{% url 'proveedores:editar' proveedor.pk %}">Editar proveedor</a> |

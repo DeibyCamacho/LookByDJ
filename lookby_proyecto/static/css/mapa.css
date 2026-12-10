@@ -1,236 +1,212 @@
+
 /* ==========================================
-   LOOKBY - MÓDULO MAPA DE LOCALES
-   Archivo: static/css/mapa.css
+   LOOKBY | DISEÑO DEL MAPA
+   Paleta: belleza, elegancia y lavanda
 ========================================== */
 
-.contenido > p code {
-    padding: 3px 9px;
-    border-radius: 8px;
-    background: var(--lavanda);
-    color: var(--morado-oscuro);
-    border: 1px solid var(--borde);
-    font-size: 13px;
+:root {
+    --mapa-morado: #65466D;
+    --mapa-oscuro: #49334F;
+    --mapa-lavanda: #EDE3EF;
+    --mapa-rosa: #F6E3E2;
+    --mapa-crema: #FFFAF6;
+    --mapa-texto: #39313B;
+    --mapa-gris: #817783;
+    --mapa-blanco: #FFFFFF;
+    --mapa-borde: #E9DDEB;
+    --mapa-sombra: 0 12px 35px rgba(73, 51, 79, 0.09);
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenido {
+    width: 92%;
+    max-width: 1250px;
+    margin: 35px auto 50px;
+    color: var(--mapa-texto);
+}
+
+/* TÍTULO */
+
+.contenido h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--mapa-oscuro);
+    font-size: clamp(28px, 4vw, 38px);
     font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
 }
 
-/* ==========================================
-   AVISOS Y ESTADOS DEL MAPA
-========================================== */
+/* DESCRIPCIÓN */
 
-.aviso-mapa {
-    padding: 14px 18px;
-    margin: 16px 0;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #FFF4E6, var(--rosa));
-    border: 1px solid var(--rosa-fuerte);
-    border-left: 5px solid var(--morado);
-    color: var(--morado-oscuro);
-    font-size: 14px;
-    font-weight: 600;
-    box-shadow: 0 6px 16px rgba(77, 46, 87, 0.08);
+.contenido > p:first-of-type {
+    color: var(--mapa-gris);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 24px;
 }
 
-.aviso-mapa[hidden],
-#respaldo-mapa[hidden] {
-    display: none;
+.contenido code {
+    background: var(--mapa-lavanda);
+    color: var(--mapa-morado);
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 13px;
 }
 
-/* ==========================================
-   CONTENEDOR DEL MAPA INTERACTIVO LEAFLET
-========================================== */
+/* MAPA */
 
 #mapa-lookby {
+    display: block;
+    position: relative;
     width: 100%;
-    height: clamp(360px, 54vh, 520px);
-    margin: 20px 0 26px;
-    border-radius: 20px;
-    border: 2px solid var(--borde);
-    background: var(--lavanda-suave);
-    box-shadow: 0 12px 30px rgba(77, 46, 87, 0.12);
+    height: 500px;
+    min-height: 400px;
+    margin: 25px 0 30px;
+    border: 4px solid var(--mapa-blanco);
+    border-radius: 22px;
     overflow: hidden;
+    background: #E9E3EB;
+    box-shadow: var(--mapa-sombra);
     z-index: 1;
-    transition: var(--transicion);
 }
 
-#mapa-lookby:hover {
-    border-color: var(--morado-claro);
-    box-shadow: var(--sombra-hover);
-}
+/* CONTROLES DE LEAFLET */
 
-/* Personalización cálida de controles y popups de Leaflet */
 #mapa-lookby .leaflet-control-zoom {
-    border: 1px solid var(--borde) !important;
-    border-radius: 12px !important;
-    overflow: hidden;
-    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.14) !important;
+    border: none;
+    box-shadow: 0 3px 15px rgba(73, 51, 79, 0.15);
 }
 
 #mapa-lookby .leaflet-control-zoom a {
-    background: var(--blanco) !important;
-    color: var(--morado-oscuro) !important;
-    font-weight: 700 !important;
-    border-bottom: 1px solid var(--borde) !important;
-    transition: var(--transicion);
+    color: var(--mapa-morado);
+    background: var(--mapa-blanco);
+    border-color: var(--mapa-borde);
+    transition: background 0.2s ease;
 }
 
 #mapa-lookby .leaflet-control-zoom a:hover {
-    background: var(--lavanda) !important;
-    color: var(--morado) !important;
+    background: var(--mapa-lavanda);
+    color: var(--mapa-oscuro);
 }
 
-#mapa-lookby .leaflet-popup-content-wrapper {
+#mapa-lookby .leaflet-control-attribution {
+    font-size: 10px;
+}
+
+/* VENTANAS DE LOS MARCADORES */
+
+.leaflet-popup-content-wrapper {
     border-radius: 14px;
-    background: var(--blanco);
-    color: var(--texto);
-    border: 1px solid var(--borde);
-    box-shadow: 0 10px 26px rgba(77, 46, 87, 0.18);
+    box-shadow: 0 8px 25px rgba(73, 51, 79, 0.15);
 }
 
-#mapa-lookby .leaflet-popup-content {
-    margin: 13px 16px;
+.leaflet-popup-content {
     font-family: 'DM Sans', sans-serif;
-    font-size: 13.5px;
-    line-height: 1.5;
+    color: var(--mapa-texto);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 13px 16px;
 }
 
-#mapa-lookby .leaflet-popup-content strong {
+.leaflet-popup-content strong {
+    color: var(--mapa-morado);
     font-family: 'Playfair Display', serif;
-    font-size: 15.5px;
-    color: var(--morado-oscuro);
+    font-size: 16px;
 }
 
-#mapa-lookby .leaflet-popup-tip {
-    background: var(--blanco);
+.leaflet-popup-tip {
+    background: var(--mapa-blanco);
 }
 
-/* ==========================================
-   LISTADO DE LOCALES Y RESPALDO
-========================================== */
+/* LISTADO DE ESTABLECIMIENTOS */
 
-#respaldo-mapa {
-    margin: 18px 0 24px;
-    padding: 18px 20px;
-    border-radius: 18px;
-    background: var(--lavanda-suave);
-    border: 1px solid var(--borde);
-}
-
-#respaldo-mapa h3 {
-    margin-top: 0;
-    margin-bottom: 14px;
-}
-
-#lista-respaldo-mapa,
-.contenido > ul {
-    list-style: none;
+.contenido ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 14px;
-    margin: 18px 0;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+    list-style: none;
+    margin: 25px 0;
+    padding: 0;
 }
 
-#lista-respaldo-mapa li,
-.contenido > ul > li {
-    padding: 16px 20px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, var(--blanco), var(--lavanda-suave));
-    border: 1px solid var(--borde);
-    border-left: 5px solid var(--morado-claro);
-    color: var(--texto);
-    font-size: 14px;
-    line-height: 1.55;
-    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.06);
-    transition: var(--transicion);
+.contenido ul li {
+    background: var(--mapa-blanco);
+    border: 1px solid var(--mapa-borde);
+    border-radius: 15px;
+    padding: 17px;
+    color: var(--mapa-gris);
+    font-size: 13px;
+    line-height: 1.7;
+    box-shadow: 0 4px 15px rgba(73, 51, 79, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-#lista-respaldo-mapa li:hover,
-.contenido > ul > li:hover {
-    transform: translateY(-3px);
-    border-color: var(--rosa-fuerte);
-    border-left-color: var(--morado-oscuro);
-    background: var(--blanco);
-    box-shadow: var(--sombra-hover);
+.contenido ul li:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--mapa-sombra);
+    border-color: #D7C2DB;
 }
 
-#lista-respaldo-mapa li strong,
-.contenido > ul > li strong {
+.contenido ul li strong {
     display: block;
+    color: var(--mapa-morado);
     font-family: 'Playfair Display', serif;
-    font-size: 16.5px;
-    color: var(--morado-oscuro);
-    margin-bottom: 4px;
+    font-size: 16px;
+    margin-bottom: 5px;
 }
 
-/* ==========================================
-   BOTÓN DINÁMICO "VER DATOS EN JSON"
-========================================== */
+/* ENLACE A LA API */
 
-.contenido > p:last-child {
-    margin-top: 22px;
-    margin-bottom: 0;
+.contenido > p:last-of-type {
+    margin-top: 25px;
 }
 
-.contenido > p:last-child a {
-    position: relative;
-    overflow: hidden;
-
+.contenido > p:last-of-type a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
-
-    min-height: 42px;
-    padding: 10px 20px;
-    border-radius: 12px;
-
-    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
-    color: var(--blanco);
-    font-size: 13.5px;
+    background: var(--mapa-lavanda);
+    color: var(--mapa-morado);
+    text-decoration: none;
     font-weight: 700;
-    box-shadow: 0 6px 16px rgba(107, 63, 110, 0.22);
-    transition: var(--transicion);
+    font-size: 13px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    transition: all 0.25s ease;
 }
 
-.contenido > p:last-child a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
-    transform: translateX(-120%);
-    transition: transform 0.55s ease;
-    pointer-events: none;
+.contenido > p:last-of-type a:hover {
+    background: var(--mapa-morado);
+    color: var(--mapa-blanco);
+    box-shadow: 0 6px 18px rgba(101, 70, 109, 0.2);
+    transform: translateY(-2px);
 }
 
-.contenido > p:last-child a:hover::after {
-    transform: translateX(120%);
-}
+/* RESPONSIVE */
 
-.contenido > p:last-child a:hover {
-    color: var(--blanco);
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 10px 22px rgba(77, 46, 87, 0.30);
-}
-
-.contenido > p:last-child a:active {
-    transform: translateY(0) scale(0.98);
-}
-
-/* ==========================================
-   RESPONSIVE MÓVIL
-========================================== */
-
-@media (max-width: 600px) {
-    #mapa-lookby {
-        height: 330px;
-        border-radius: 16px;
+@media (max-width: 700px) {
+    .contenido {
+        width: 94%;
+        margin: 25px auto 35px;
     }
 
-    #lista-respaldo-mapa,
-    .contenido > ul {
+    .contenido h2 {
+        font-size: 29px;
+    }
+
+    #mapa-lookby {
+        height: 420px;
+        min-height: 350px;
+        border-radius: 16px;
+        margin: 20px 0;
+    }
+
+    .contenido ul {
         grid-template-columns: 1fr;
     }
 
-    .contenido > p:last-child a {
-        width: 100%;
+    .contenido ul li {
+        padding: 15px;
     }
 }

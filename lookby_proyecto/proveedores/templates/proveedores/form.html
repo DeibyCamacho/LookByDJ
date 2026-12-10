@@ -1,23 +1,13 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}{{ titulo }} | LookBy{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/proveedores.css' %}">
-{% endblock %}
-
 {% block content %}
 <div class="contenido">
   <h2>{{ titulo }}</h2>
-
   <form method="post" novalidate>
     {% csrf_token %}
     {{ form.as_p }}
-
     <div class="acciones">
       <button type="submit">Guardar proveedor</button>
-
       {% if proveedor %}
         <a class="btn-secundario" href="{% url 'proveedores:detalle' proveedor.pk %}">Cancelar</a>
       {% else %}

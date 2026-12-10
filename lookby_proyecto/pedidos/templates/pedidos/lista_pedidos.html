@@ -1,79 +1,45 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Gestión de Pedidos - LookBy{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
-{% endblock %}
-
 {% block content %}
 <div class="contenido">
-    <h2>Historial de pedidos y órdenes</h2>
+  <h2>Historial de pedidos y órdenes</h2>
+  <p><a class="btn-accion" href="{% url 'pedidos:crear' %}">+ Nuevo pedido</a></p>
 
-    <p>
-        <a class="btn-accion" href="{% url 'pedidos:crear' %}">
-            + Nuevo pedido
-        </a>
-    </p>
-
-    <div class="tabla-scroll" tabindex="0" role="region" aria-label="Historial de pedidos">
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">ID pedido</th>
-                    <th scope="col">Fecha / Estado</th>
-                    <th scope="col">Total</th>
-                    <th scope="col">Acciones</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for pedido in pedidos %}
-                    <tr>
-                        <td>
-                            <strong>#{{ pedido.id }}</strong><br>
-                            <small>{{ pedido.cliente }} &middot; {{ pedido.local }}</small>
-                        </td>
-
-                        <td>
-                            <span class="badge {% if pedido.estado == 'ENTREGADO' or pedido.estado == 'COMPLETADO' %}ok{% else %}warn{% endif %}">
-                                {{ pedido.estado|default:"Registrado" }}
-                            </span>
-                            <br>
-                            <small>{{ pedido.fecha_creacion|date:"d/m/Y H:i" }}</small>
-                        </td>
-
-                        <td>${{ pedido.total|default:"0.00" }}</td>
-
-                        <td>
-                            <a href="{% url 'pedidos:detalle' pk=pedido.pk %}">
-                                <strong>Ver detalles</strong>
-                            </a>
-
-                            {% if pedido.estado != 'CANCELADO' and pedido.estado != 'ENTREGADO' %}
-                                <br>
-                                <a href="{% url 'pedidos:editar' pk=pedido.pk %}">
-                                    Editar dirección
-                                </a>
-
-                                <br>
-                                <a href="{% url 'pedidos:eliminar' pk=pedido.pk %}">
-                                    Cancelar pedido
-                                </a>
-                            {% endif %}
-                        </td>
-                    </tr>
-                {% empty %}
-                    <tr>
-                        <td class="estado-vacio" colspan="4">
-                            No hay pedidos registrados todavía.
-                            Crea una orden desde el panel de administración.
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+  <div class="tabla-scroll" tabindex="0" role="region" aria-label="Historial de pedidos">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">ID pedido</th>
+        <th scope="col">Fecha / Estado</th>
+        <th scope="col">Total</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for pedido in pedidos %}
+        <tr>
+          <td>
+            <strong>#{{ pedido.id }}</strong><br>
+            <small>{{ pedido.cliente }} &middot; {{ pedido.local }}</small>
+          </td>
+          <td>
+            <span class="badge {% if pedido.estado == 'ENTREGADO' or pedido.estado == 'COMPLETADO' %}ok{% else %}warn{% endif %}">{{ pedido.estado|default:"Registrado" }}</span>
+            <br><small>{{ pedido.fecha_creacion|date:"d/m/Y H:i" }}</small>
+          </td>
+          <td>${{ pedido.total|default:"0.00" }}</td>
+          <td>
+            <a href="{% url 'pedidos:detalle' pk=pedido.pk %}"><strong>Ver detalles</strong></a>
+            {% if pedido.estado != 'CANCELADO' and pedido.estado != 'ENTREGADO' %}
+              <br><a href="{% url 'pedidos:editar' pk=pedido.pk %}">Editar dirección</a>
+              <br><a href="{% url 'pedidos:eliminar' pk=pedido.pk %}">Cancelar pedido</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td class="estado-vacio" colspan="4">No hay pedidos registrados todavía. Crea una orden desde el panel de administración.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
 </div>
 {% endblock %}

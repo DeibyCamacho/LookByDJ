@@ -2,75 +2,26 @@
 2026-12-02 09:38:20,810 INFO lookby:logging.py:log_user_action:41: ACCION: test_action | usuario=test@test.com (id:<Mock name='mock.user.pk' id='2780949620320'>) | datos={'field': 'value'}
 2026-12-02 09:38:20,810 ERROR lookby:logging.py:log_error_exception:60: ERROR [test_context]: Error de prueba | usuario=test@test.com |path=/test/
 2026-12-02 09:38:20,810 INFO lookby:logging.py:log_operacion_sistema:76: SISTEMA: test_operacion | detalles: detalles de prueba
-2026-12-09 20:20:07,841 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 20:20:11,040 INFO lookby:middleware.py:__call__:34: Petición completada: GET /favicon.ico - 404
-2026-12-09 21:48:56,275 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:02,710 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:03,347 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:03,637 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:03,812 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:03,970 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:04,110 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:12,233 ERROR lookby:views.py:leer_locales:75: No se pudo consultar VW_MAPA_LOCALES: no existe la relación «vw_mapa_locales»
-LINE 1: ...pa_locales"."calificacion" AS "calificacion" FROM "vw_mapa_l...
-                                                             ^
-
-2026-12-09 22:29:12,243 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/ - 200
-2026-12-09 22:29:12,473 ERROR lookby:views.py:leer_locales:75: No se pudo consultar VW_MAPA_LOCALES: no existe la relación «vw_mapa_locales»
-LINE 1: ...pa_locales"."calificacion" AS "calificacion" FROM "vw_mapa_l...
-                                                             ^
-
-2026-12-09 22:29:12,474 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/api/locales/ - 200
-2026-12-09 22:29:26,316 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:26,786 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:26,951 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:27,108 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:27,370 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:27,528 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:27,676 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:29:27,815 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:31:44,809 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:31:54,690 INFO lookby:middleware.py:__call__:34: Petición completada: GET /.well-known/appspecific/com.chrome.devtools.json - 404
-2026-12-09 22:33:42,782 INFO lookby:middleware.py:__call__:34: Petición completada: GET /servicios/ - 200
-2026-12-09 22:33:42,933 INFO lookby:middleware.py:__call__:34: Petición completada: GET /.well-known/appspecific/com.chrome.devtools.json - 404
-2026-12-09 22:33:49,962 ERROR lookby:views.py:leer_locales:75: No se pudo consultar VW_MAPA_LOCALES: no existe la relación «vw_mapa_locales»
-LINE 1: ...pa_locales"."calificacion" AS "calificacion" FROM "vw_mapa_l...
-                                                             ^
-
-2026-12-09 22:33:49,969 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/ - 200
-2026-12-09 22:33:50,057 INFO lookby:middleware.py:__call__:34: Petición completada: GET /.well-known/appspecific/com.chrome.devtools.json - 404
-2026-12-09 22:33:50,481 ERROR lookby:views.py:leer_locales:75: No se pudo consultar VW_MAPA_LOCALES: no existe la relación «vw_mapa_locales»
-LINE 1: ...pa_locales"."calificacion" AS "calificacion" FROM "vw_mapa_l...
-                                                             ^
-
-2026-12-09 22:33:50,485 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/api/locales/ - 200
-2026-12-09 22:34:07,488 INFO lookby:middleware.py:__call__:34: Petición completada: GET /servicios/ - 200
-2026-12-09 22:34:07,571 INFO lookby:middleware.py:__call__:34: Petición completada: GET /.well-known/appspecific/com.chrome.devtools.json - 404
-2026-12-09 22:34:12,998 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:34:13,091 INFO lookby:middleware.py:__call__:34: Petición completada: GET /.well-known/appspecific/com.chrome.devtools.json - 404
-2026-12-09 22:36:18,318 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:36:18,410 INFO lookby:middleware.py:__call__:34: Petición completada: GET /.well-known/appspecific/com.chrome.devtools.json - 404
-2026-12-09 22:39:52,553 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:41:38,178 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:55:33,775 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
-2026-12-09 22:55:49,877 ERROR lookby:views.py:leer_locales:75: No se pudo consultar VW_MAPA_LOCALES: no existe la relación «vw_mapa_locales»
-LINE 1: ...pa_locales"."calificacion" AS "calificacion" FROM "vw_mapa_l...
-                                                             ^
-
-2026-12-09 22:55:49,885 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/ - 200
-2026-12-09 22:55:50,142 ERROR lookby:views.py:leer_locales:75: No se pudo consultar VW_MAPA_LOCALES: no existe la relación «vw_mapa_locales»
-LINE 1: ...pa_locales"."calificacion" AS "calificacion" FROM "vw_mapa_l...
-                                                             ^
-
-2026-12-09 22:55:50,142 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/api/locales/ - 200
-2026-12-09 22:58:08,956 ERROR lookby:views.py:leer_locales:75: No se pudo consultar VW_MAPA_LOCALES: no existe la relación «vw_mapa_locales»
-LINE 1: ...pa_locales"."calificacion" AS "calificacion" FROM "vw_mapa_l...
-                                                             ^
-
-2026-12-09 22:58:08,965 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/ - 200
-2026-12-09 22:58:09,149 ERROR lookby:views.py:leer_locales:75: No se pudo consultar VW_MAPA_LOCALES: no existe la relación «vw_mapa_locales»
-LINE 1: ...pa_locales"."calificacion" AS "calificacion" FROM "vw_mapa_l...
-                                                             ^
-
-2026-12-09 22:58:09,150 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/api/locales/ - 200
-2026-12-09 22:58:18,399 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
+2026-12-09 16:40:24,138 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
+2026-12-09 16:40:28,747 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/ - 200
+2026-12-09 16:40:28,843 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/api/locales/ - 200
+2026-12-09 16:40:30,813 INFO lookby:middleware.py:__call__:34: Petición completada: GET /calificaciones/ - 200
+2026-12-09 16:40:31,401 INFO lookby:middleware.py:__call__:34: Petición completada: GET /citas/ - 302
+2026-12-09 16:40:31,427 INFO lookby:middleware.py:__call__:34: Petición completada: GET /usuarios/entrar/ - 200
+2026-12-09 16:40:31,903 INFO lookby:middleware.py:__call__:34: Petición completada: GET /catalogos/ - 200
+2026-12-09 16:40:32,339 INFO lookby:middleware.py:__call__:34: Petición completada: GET /productos/ - 200
+2026-12-09 16:40:32,775 INFO lookby:middleware.py:__call__:34: Petición completada: GET /locales/ - 200
+2026-12-09 16:40:33,174 INFO lookby:middleware.py:__call__:34: Petición completada: GET /profesionales/ - 200
+2026-12-09 16:40:34,080 INFO lookby:middleware.py:__call__:34: Petición completada: GET /servicios/ - 200
+2026-12-09 17:00:30,254 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
+2026-12-09 17:00:40,736 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/ - 200
+2026-12-09 17:00:40,840 INFO lookby:middleware.py:__call__:34: Petición completada: GET /mapas/api/locales/ - 200
+2026-12-09 17:00:54,519 INFO lookby:middleware.py:__call__:34: Petición completada: GET /catalogos/ - 200
+2026-12-09 17:01:40,734 INFO lookby:middleware.py:__call__:34: Petición completada: GET /profesionales/ - 200
+2026-12-09 17:01:43,429 INFO lookby:middleware.py:__call__:34: Petición completada: GET /profesionales/horarios/ - 200
+2026-12-09 17:02:38,136 INFO lookby:middleware.py:__call__:34: Petición completada: GET /usuarios/entrar/ - 200
+2026-12-10 13:12:37,231 INFO lookby:middleware.py:__call__:34: Petición completada: GET / - 200
+2026-12-10 13:12:40,196 INFO lookby:middleware.py:__call__:34: Petición completada: GET /usuarios/registro/ - 200
+2026-12-10 13:12:40,892 INFO lookby:middleware.py:__call__:34: Petición completada: GET /usuarios/entrar/ - 200
+2026-12-10 13:13:50,762 INFO lookby:middleware.py:__call__:34: Petición completada: GET /usuarios/registro/ - 200
+2026-12-10 13:14:00,411 INFO lookby:middleware.py:__call__:34: Petición completada: GET /servicios/ - 200

@@ -1,312 +1,1536 @@
+
 /* ==========================================
-   LOOKBY - MÓDULO PROVEEDORES Y SUMINISTROS
-   Archivo: static/css/proveedores.css
+   LOOKBY | MODULO DE PROVEEDORES
 ========================================== */
 
-/* Etiquetas y datos destacados en detalle y formularios */
-.contenido > p strong {
-    color: var(--morado-oscuro);
-    font-weight: 700;
+/* TIPOGRAFIAS */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+/* PALETA */
+:root {
+    --morado: #65466D;
+    --morado-oscuro: #49334F;
+    --lavanda: #EDE3EF;
+    --rosa: #F6E3E2;
+    --crema: #FFFAF6;
+    --blanco: #FFFFFF;
+    --texto: #39313B;
+    --texto-suave: #817783;
+
+    --sombra: 0 8px 25px rgba(73, 51, 79, 0.09);
+    --sombra-hover: 0 16px 35px rgba(73, 51, 79, 0.18);
 }
 
-/* ==========================================
-   BOTÓN PRINCIPAL ("NUEVO PROVEEDOR" / "AGREGAR PRODUCTO")
-========================================== */
+/* REINICIO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-.contenido > p a[href*="proveedores:crear"],
-.contenido > p a[href*="suministro_crear"] {
-    position: relative;
-    overflow: hidden;
+html {
+    scroll-behavior: smooth;
+}
 
-    display: inline-flex;
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* ENCABEZADO */
+header {
+    width: 100%;
+    min-height: 82px;
+    padding: 15px 7%;
+    background: rgba(255, 250, 246, 0.96);
+
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    gap: 25px;
 
-    min-height: 42px;
-    padding: 10px 20px;
-    margin-top: 6px;
-    border-radius: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 
-    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
-    color: var(--blanco);
+    border-bottom: 1px solid rgba(101, 70, 109, 0.08);
+    box-shadow: 0 4px 20px rgba(73, 51, 79, 0.05);
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    font-weight: 700;
+    color: var(--morado);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
     font-size: 14px;
-    font-weight: 700;
-    box-shadow: 0 6px 16px rgba(107, 63, 110, 0.22);
-    transition: var(--transicion);
-}
-
-.contenido > p a[href*="proveedores:crear"]::after,
-.contenido > p a[href*="suministro_crear"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
-    transform: translateX(-120%);
-    transition: transform 0.55s ease;
-    pointer-events: none;
-}
-
-.contenido > p a[href*="proveedores:crear"]:hover::after,
-.contenido > p a[href*="suministro_crear"]:hover::after {
-    transform: translateX(120%);
-}
-
-.contenido > p a[href*="proveedores:crear"]:hover,
-.contenido > p a[href*="suministro_crear"]:hover {
-    color: var(--blanco);
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 10px 22px rgba(77, 46, 87, 0.30);
-}
-
-.contenido > p a[href*="proveedores:crear"]:active,
-.contenido > p a[href*="suministro_crear"]:active {
-    transform: translateY(0) scale(0.98);
-}
-
-/* ==========================================
-   LISTADO DE PROVEEDORES (LISTA)
-========================================== */
-
-.contenido > ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin: 20px 0 24px;
-}
-
-.contenido > ul > li:not(.estado-vacio) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-
-    padding: 17px 22px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, var(--blanco), var(--lavanda-suave));
-    border: 1px solid var(--borde);
-    border-left: 5px solid var(--morado-claro);
+    font-weight: 600;
     color: var(--texto-suave);
-    font-size: 14px;
-    box-shadow: 0 6px 18px rgba(77, 46, 87, 0.06);
-    transition: var(--transicion);
+    padding: 9px 15px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
 }
 
-.contenido > ul > li:not(.estado-vacio):hover {
-    transform: translateY(-3px);
-    border-color: var(--rosa-fuerte);
-    border-left-color: var(--morado-oscuro);
+nav a:hover {
+    color: var(--morado);
+    background: var(--lavanda);
+    transform: translateY(-2px);
+}
+
+/* CONTENIDO */
+main {
+    width: 85%;
+    max-width: 1200px;
+    margin: 65px auto 90px;
+    min-height: 55vh;
+}
+
+/* TITULO */
+.encabezado-proveedores {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: aparecer 0.8s ease;
+}
+
+.subtitulo {
+    display: inline-block;
+    color: #B17B91;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.encabezado-proveedores h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 48px);
+    line-height: 1.2;
+    color: var(--morado-oscuro);
+    margin-bottom: 15px;
+}
+
+.encabezado-proveedores p {
+    color: var(--texto-suave);
+    font-size: 15px;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* CONTENEDOR */
+.contenedor-proveedores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* TARJETAS */
+.tarjeta-proveedor {
     background: var(--blanco);
+    padding: 32px;
+    border-radius: 22px;
+    border: 1px solid rgba(101, 70, 109, 0.08);
+    box-shadow: var(--sombra);
+    transition: all 0.35s ease;
+    animation: aparecer 0.7s ease;
+}
+
+.tarjeta-proveedor:hover {
+    transform: translateY(-8px);
     box-shadow: var(--sombra-hover);
 }
 
-.contenido > ul > li strong {
+/* ICONO */
+.icono-proveedor {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lavanda);
+    color: #B17B91;
+    border-radius: 18px;
+    font-size: 30px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.tarjeta-proveedor:hover .icono-proveedor {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+/* INFORMACION */
+.tarjeta-proveedor h3 {
     font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    color: var(--morado-oscuro);
-}
-
-.contenido > ul > li > a[href*="detalle"] strong {
-    transition: var(--transicion);
-}
-
-.contenido > ul > li > a[href*="detalle"]:hover strong {
+    font-size: 25px;
     color: var(--morado);
-    transform: translateX(2px);
+    margin-bottom: 18px;
 }
 
-/* ==========================================
-   TABLA DE PRODUCTOS SUMINISTRADOS
-========================================== */
+.datos-proveedor p {
+    color: var(--texto-suave);
+    font-size: 14px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
 
-.tabla-scroll td:first-child {
-    font-weight: 600;
+.datos-proveedor strong {
     color: var(--morado-oscuro);
 }
 
-.tabla-scroll td:last-child {
+/* PRODUCTOS */
+.productos-proveedor {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #EDE3EF;
+}
+
+.productos-proveedor h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--morado-oscuro);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.producto-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #FAF5F9;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--texto);
+}
+
+.producto-item span:last-child {
+    color: var(--morado);
+    font-weight: 800;
     white-space: nowrap;
 }
 
-.tabla-scroll td:last-child a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5px 11px;
-    margin: 2px;
-    border-radius: 9px;
-    font-size: 12.5px;
-    font-weight: 700;
-    transition: var(--transicion);
+.sin-productos {
+    color: var(--texto-suave);
+    font-size: 13px;
+    font-style: italic;
 }
 
-.tabla-scroll td:last-child a[href*="suministro_editar"] {
-    background: var(--lavanda);
+/* ESTADO VACIO */
+.sin-proveedores {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: linear-gradient(135deg, #F0E8F2, #FAEDEB);
+    padding: 65px 25px;
+    border-radius: 28px;
+    border: 1px solid #E9D8E8;
+    box-shadow: var(--sombra);
+}
+
+.sin-proveedores h3 {
+    font-family: 'Playfair Display', serif;
     color: var(--morado-oscuro);
-    border: 1px solid var(--borde);
+    font-size: 28px;
+    margin-bottom: 12px;
 }
 
-.tabla-scroll td:last-child a[href*="suministro_editar"]:hover {
-    background: linear-gradient(135deg, var(--morado-claro), var(--morado));
-    color: var(--blanco);
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 14px rgba(107, 63, 110, 0.22);
+.sin-proveedores p {
+    color: var(--texto-suave);
+    font-size: 14px;
 }
 
-.tabla-scroll td:last-child a[href*="suministro_eliminar"] {
-    background: var(--rosa);
-    color: #7D4456;
-    border: 1px solid var(--rosa-fuerte);
+/* PIE DE PAGINA */
+footer {
+    background: var(--morado-oscuro);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    font-size: 13px;
 }
 
-.tabla-scroll td:last-child a[href*="suministro_eliminar"]:hover {
-    background: linear-gradient(135deg, #D98A9C, #9E475A);
-    color: var(--blanco);
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 14px rgba(158, 71, 90, 0.25);
+footer p {
+    color: #E9DDEB;
 }
 
-.tabla-scroll td:last-child a:active {
-    transform: translateY(0) scale(0.97);
-}
-
-/* ==========================================
-   ACCIONES EN DETALLE DE PROVEEDOR
-========================================== */
-
-.contenido > p:has(a[href*="proveedores:editar"]),
-.contenido > p:has(a[href*="/editar"]) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-.contenido > p a[href*="editar"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 9px 17px;
-    border-radius: 12px;
-    background: var(--lavanda);
-    color: var(--morado-oscuro);
-    border: 1px solid var(--borde);
-    font-size: 13.5px;
-    font-weight: 700;
-    transition: var(--transicion);
-}
-
-.contenido > p a[href*="editar"]:hover {
-    background: linear-gradient(135deg, var(--morado-claro), var(--morado));
-    color: var(--blanco);
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(107, 63, 110, 0.22);
-}
-
-.contenido > p a[href*="eliminar"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 9px 17px;
-    border-radius: 12px;
-    background: var(--rosa);
-    color: #7D4456;
-    border: 1px solid var(--rosa-fuerte);
-    font-size: 13.5px;
-    font-weight: 700;
-    transition: var(--transicion);
-}
-
-.contenido > p a[href*="eliminar"]:hover {
-    background: linear-gradient(135deg, #D98A9C, #9E475A);
-    color: var(--blanco);
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(158, 71, 90, 0.25);
-}
-
-.contenido > p a[href*="proveedores:lista"],
-.contenido > p a[href*="/proveedores/"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 9px 18px;
-    border-radius: 12px;
-    background: var(--lavanda-suave);
-    color: var(--morado-oscuro);
-    border: 1px solid var(--borde);
-    font-size: 13.5px;
-    font-weight: 700;
-    transition: var(--transicion);
-}
-
-.contenido > p a[href*="proveedores:lista"]:hover,
-.contenido > p a[href*="/proveedores/"]:hover {
-    background: linear-gradient(135deg, var(--lavanda), var(--rosa));
-    border-color: var(--rosa-fuerte);
-    transform: translateY(-2px);
-}
-
-/* ==========================================
-   PAGINACIÓN (_paginacion.html)
-========================================== */
-
-.paginacion {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 22px 0;
-}
-
-.paginacion a,
-.paginacion span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 38px;
-    min-height: 38px;
-    padding: 7px 13px;
-    border-radius: 11px;
-    font-size: 13.5px;
-    font-weight: 700;
-    background: var(--lavanda-suave);
-    color: var(--morado-oscuro);
-    border: 1px solid var(--borde);
-    transition: var(--transicion);
-}
-
-.paginacion a:hover {
-    background: linear-gradient(135deg, var(--morado-claro), var(--morado-oscuro));
-    color: var(--blanco);
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(77, 46, 87, 0.20);
-}
-
-/* ==========================================
-   RESPONSIVE MÓVIL
-========================================== */
-
-@media (max-width: 600px) {
-    .contenido > ul > li:not(.estado-vacio) {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 15px 18px;
+/* ANIMACIONES */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
     }
 
-    .contenido > p a[href*="proveedores:crear"],
-    .contenido > p a[href*="suministro_crear"],
-    .contenido > p:has(a[href*="proveedores:editar"]) a {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+    .contenedor-proveedores {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        padding: 17px 15px;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    main {
+        width: 90%;
+        margin: 40px auto 65px;
+    }
+
+    .encabezado-proveedores {
+        margin-bottom: 35px;
+    }
+
+    .tarjeta-proveedor {
+        padding: 25px;
+    }
+}
+
+/* MOVIMIENTO REDUCIDO */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================
+   PROVEEDORES | QUITAR PRODUCTO
+========================================== */
+
+.confirmacion-suministro {
+    width: 100%;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 35px;
+    text-align: center;
+    background: var(--blanco, #FFFFFF);
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(73, 51, 79, 0.09);
+}
+
+.icono-quitar-suministro {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    color: #A34F5B;
+    background: #F9E8E9;
+    border-radius: 50%;
+    font-size: 35px;
+    font-weight: 400;
+}
+
+.confirmacion-suministro h2 {
+    margin: 12px 0;
+    color: var(--morado-oscuro, #49334F);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.mensaje-quitar-suministro {
+    margin: 18px 0;
+    color: var(--texto, #39313B);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.mensaje-quitar-suministro strong {
+    color: var(--morado, #65466D);
+}
+
+.aviso-quitar-suministro {
+    margin: 20px 0;
+    padding: 13px;
+    color: #85616A;
+    background: #FDF2F2;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.acciones-confirmacion-suministro {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.boton-quitar-suministro,
+.boton-cancelar-suministro {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.boton-quitar-suministro {
+    color: #FFFFFF;
+    background: #A34F5B;
+}
+
+.boton-quitar-suministro:hover {
+    background: #843C47;
+    transform: translateY(-2px);
+}
+
+.boton-cancelar-suministro {
+    color: var(--morado, #65466D);
+    background: var(--lavanda, #EDE3EF);
+}
+
+.boton-cancelar-suministro:hover {
+    background: #DFD0E3;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 550px) {
+    .confirmacion-suministro {
+        padding: 25px 18px;
+    }
+
+    .acciones-confirmacion-suministro {
+        flex-direction: column;
+    }
+
+    .boton-quitar-suministro,
+    .boton-cancelar-suministro {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   PROVEEDORES | ELIMINAR PROVEEDOR
+========================================== */
+
+.confirmacion-eliminar-proveedor {
+    width: 100%;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 35px;
+    text-align: center;
+    background: var(--blanco, #FFFFFF);
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(73, 51, 79, 0.09);
+}
+
+.icono-eliminar-proveedor {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    color: #A34F5B;
+    background: #F9E8E9;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.confirmacion-eliminar-proveedor h2 {
+    margin: 12px 0;
+    color: var(--morado-oscuro, #49334F);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.mensaje-eliminar-proveedor {
+    margin: 18px 0;
+    color: var(--texto, #39313B);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.mensaje-eliminar-proveedor strong {
+    color: var(--morado, #65466D);
+}
+
+.aviso-eliminar-proveedor {
+    margin: 20px 0;
+    padding: 13px;
+    color: var(--gris, #817783);
+    background: var(--crema, #FFFAF6);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.alerta-proveedor-vinculado {
+    margin: 20px 0;
+    padding: 16px;
+    color: #85444E;
+    background: #FDF0F1;
+    border: 1px solid #F0D5D8;
+    border-radius: 11px;
+    text-align: left;
+}
+
+.alerta-proveedor-vinculado strong {
+    font-size: 13px;
+}
+
+.alerta-proveedor-vinculado p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.acciones-eliminar-proveedor {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.boton-confirmar-eliminar-proveedor,
+.boton-cancelar-eliminar-proveedor {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.boton-confirmar-eliminar-proveedor {
+    color: #FFFFFF;
+    background: #A34F5B;
+}
+
+.boton-confirmar-eliminar-proveedor:hover:not(:disabled) {
+    background: #843C47;
+    transform: translateY(-2px);
+}
+
+.boton-confirmar-eliminar-proveedor:disabled {
+    background: #C9BFC3;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.boton-cancelar-eliminar-proveedor {
+    color: var(--morado, #65466D);
+    background: var(--lavanda, #EDE3EF);
+}
+
+.boton-cancelar-eliminar-proveedor:hover {
+    background: #DFD0E3;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 550px) {
+    .confirmacion-eliminar-proveedor {
+        padding: 25px 18px;
+    }
+
+    .acciones-eliminar-proveedor {
+        flex-direction: column;
+    }
+
+    .boton-confirmar-eliminar-proveedor,
+    .boton-cancelar-eliminar-proveedor {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   PROVEEDORES | ELIMINAR PROVEEDOR
+========================================== */
+
+.confirmacion-eliminar-proveedor {
+    width: 100%;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 35px;
+    text-align: center;
+    background: var(--blanco, #FFFFFF);
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(73, 51, 79, 0.09);
+}
+
+.icono-eliminar-proveedor {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    color: #A34F5B;
+    background: #F9E8E9;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.confirmacion-eliminar-proveedor h2 {
+    margin: 12px 0;
+    color: var(--morado-oscuro, #49334F);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.mensaje-eliminar-proveedor {
+    margin: 18px 0;
+    color: var(--texto, #39313B);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.mensaje-eliminar-proveedor strong {
+    color: var(--morado, #65466D);
+}
+
+.aviso-eliminar-proveedor {
+    margin: 20px 0;
+    padding: 13px;
+    color: var(--gris, #817783);
+    background: var(--crema, #FFFAF6);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.alerta-proveedor-vinculado {
+    margin: 20px 0;
+    padding: 16px;
+    color: #85444E;
+    background: #FDF0F1;
+    border: 1px solid #F0D5D8;
+    border-radius: 11px;
+    text-align: left;
+}
+
+.alerta-proveedor-vinculado strong {
+    font-size: 13px;
+}
+
+.alerta-proveedor-vinculado p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.acciones-eliminar-proveedor {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.boton-confirmar-eliminar-proveedor,
+.boton-cancelar-eliminar-proveedor {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.boton-confirmar-eliminar-proveedor {
+    color: #FFFFFF;
+    background: #A34F5B;
+}
+
+.boton-confirmar-eliminar-proveedor:hover:not(:disabled) {
+    background: #843C47;
+    transform: translateY(-2px);
+}
+
+.boton-confirmar-eliminar-proveedor:disabled {
+    background: #C9BFC3;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.boton-cancelar-eliminar-proveedor {
+    color: var(--morado, #65466D);
+    background: var(--lavanda, #EDE3EF);
+}
+
+.boton-cancelar-eliminar-proveedor:hover {
+    background: #DFD0E3;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 550px) {
+    .confirmacion-eliminar-proveedor {
+        padding: 25px 18px;
+    }
+
+    .acciones-eliminar-proveedor {
+        flex-direction: column;
+    }
+
+    .boton-confirmar-eliminar-proveedor,
+    .boton-cancelar-eliminar-proveedor {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   PROVEEDORES | DETALLE
+========================================== */
+
+.detalle-proveedor {
+    padding: 30px;
+    background: var(--blanco, #FFFFFF);
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(73, 51, 79, 0.07);
+}
+
+.encabezado-detalle-proveedor {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--borde, #E9E1E9);
+}
+
+.avatar-proveedor {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #65466D, #A58BAA);
+    border-radius: 17px;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.encabezado-detalle-proveedor h2 {
+    margin: 8px 0 5px;
+    color: var(--morado-oscuro, #49334F);
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+}
+
+.encabezado-detalle-proveedor p {
+    margin: 0;
+    color: var(--gris, #817783);
+    font-size: 12px;
+}
+
+.datos-detalle-proveedor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0 35px;
+}
+
+.dato-proveedor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 17px;
+    background: var(--crema, #FFFAF6);
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.dato-proveedor span {
+    color: var(--gris, #817783);
+    font-size: 11px;
+}
+
+.dato-proveedor strong {
+    color: var(--morado-oscuro, #49334F);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.seccion-suministros {
+    margin-top: 25px;
+}
+
+.encabezado-suministros {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.encabezado-suministros h3 {
+    margin: 0 0 6px;
+    color: var(--morado-oscuro, #49334F);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.encabezado-suministros p {
+    margin: 0;
+    color: var(--gris, #817783);
+    font-size: 12px;
+}
+
+.boton-agregar-suministro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    color: #FFFFFF;
+    background: var(--morado, #65466D);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.boton-agregar-suministro:hover {
+    background: var(--morado-oscuro, #49334F);
+    transform: translateY(-2px);
+}
+
+.tabla-responsive-proveedores {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 12px;
+}
+
+.tabla-proveedores {
+    width: 100%;
+    min-width: 570px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-proveedores thead {
+    background: var(--lavanda, #EDE3EF);
+}
+
+.tabla-proveedores th {
+    padding: 15px;
+    color: var(--morado-oscuro, #49334F);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tabla-proveedores td {
+    padding: 15px;
+    color: var(--texto, #39313B);
+    border-top: 1px solid var(--borde, #E9E1E9);
+    font-size: 12px;
+}
+
+.nombre-producto-suministro {
+    font-weight: 700;
+}
+
+.precio-suministro {
+    color: var(--morado, #65466D) !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.acciones-suministro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.acciones-suministro a {
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.accion-editar-suministro {
+    color: var(--morado, #65466D);
+}
+
+.accion-quitar-suministro {
+    color: #A34F5B;
+}
+
+.acciones-suministro a:hover {
+    text-decoration: underline;
+}
+
+.tabla-vacia-proveedores {
+    padding: 30px !important;
+    color: var(--gris, #817783) !important;
+    text-align: center;
+}
+
+.acciones-detalle-proveedor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--borde, #E9E1E9);
+}
+
+.acciones-detalle-proveedor a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.boton-editar-proveedor {
+    color: #FFFFFF;
+    background: var(--morado, #65466D);
+}
+
+.boton-eliminar-proveedor {
+    color: #A34F5B;
+    background: #F9E8E9;
+}
+
+.boton-volver-proveedor {
+    color: var(--morado, #65466D);
+    background: var(--lavanda, #EDE3EF);
+}
+
+.acciones-detalle-proveedor a:hover {
+    transform: translateY(-2px);
+    opacity: 0.88;
+}
+
+@media (max-width: 650px) {
+    .detalle-proveedor {
+        padding: 20px 16px;
+    }
+
+    .datos-detalle-proveedor {
+        grid-template-columns: 1fr;
+    }
+
+    .encabezado-suministros {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .boton-agregar-suministro {
+        width: 100%;
+    }
+
+    .acciones-detalle-proveedor {
+        flex-direction: column;
+    }
+
+    .acciones-detalle-proveedor a {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   PROVEEDORES | FORMULARIO CREAR Y EDITAR
+========================================== */
+
+.formulario-proveedor {
+    width: 100%;
+    max-width: 680px;
+    margin: 20px auto;
+    padding: 32px;
+    background: var(--blanco, #FFFFFF);
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(73, 51, 79, 0.07);
+}
+
+.encabezado-formulario-proveedor {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borde, #E9E1E9);
+}
+
+.encabezado-formulario-proveedor h2 {
+    margin: 10px 0 7px;
+    color: var(--morado-oscuro, #49334F);
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.encabezado-formulario-proveedor p {
+    margin: 0;
+    color: var(--gris, #817783);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.formulario-lookby-proveedores p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.formulario-lookby-proveedores label {
+    color: var(--morado-oscuro, #49334F);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.formulario-lookby-proveedores input,
+.formulario-lookby-proveedores select,
+.formulario-lookby-proveedores textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    color: var(--texto, #39313B);
+    background: var(--crema, #FFFAF6);
+    border: 1px solid #DED4E0;
+    border-radius: 9px;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.formulario-lookby-proveedores textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.formulario-lookby-proveedores input:focus,
+.formulario-lookby-proveedores select:focus,
+.formulario-lookby-proveedores textarea:focus {
+    border-color: var(--morado, #65466D);
+    box-shadow: 0 0 0 3px rgba(101, 70, 109, 0.1);
+}
+
+.formulario-lookby-proveedores .helptext {
+    color: var(--gris, #817783);
+    font-size: 10px;
+}
+
+.formulario-lookby-proveedores .errorlist {
+    margin: 0;
+    padding: 9px 12px;
+    color: #A34F5B;
+    background: #F9E8E9;
+    border-radius: 8px;
+    font-size: 11px;
+    list-style: none;
+}
+
+.acciones-formulario-proveedor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde, #E9E1E9);
+}
+
+.boton-guardar-proveedor,
+.boton-cancelar-proveedor {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.boton-guardar-proveedor {
+    color: #FFFFFF;
+    background: var(--morado, #65466D);
+}
+
+.boton-guardar-proveedor:hover {
+    background: var(--morado-oscuro, #49334F);
+    transform: translateY(-2px);
+}
+
+.boton-cancelar-proveedor {
+    color: var(--morado, #65466D);
+    background: var(--lavanda, #EDE3EF);
+}
+
+.boton-cancelar-proveedor:hover {
+    background: #DFD0E3;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 550px) {
+    .formulario-proveedor {
+        padding: 23px 17px;
+    }
+
+    .acciones-formulario-proveedor {
+        flex-direction: column;
+    }
+
+    .boton-guardar-proveedor,
+    .boton-cancelar-proveedor {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   PROVEEDORES | LISTA PRINCIPAL
+========================================== */
+
+.encabezado-lista-proveedores {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.encabezado-lista-proveedores h2 {
+    margin: 9px 0 6px;
+    color: var(--morado-oscuro, #49334F);
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+.encabezado-lista-proveedores p {
+    margin: 0;
+    color: var(--gris, #817783);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.boton-nuevo-proveedor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    color: #FFFFFF;
+    background: var(--morado, #65466D);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.boton-nuevo-proveedor:hover {
+    background: var(--morado-oscuro, #49334F);
+    transform: translateY(-2px);
+}
+
+.lista-proveedores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-proveedor {
+    display: flex;
+    flex-direction: column;
+    padding: 23px;
+    background: var(--blanco, #FFFFFF);
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(73, 51, 79, 0.06);
+    transition: 0.25s ease;
+}
+
+.tarjeta-proveedor:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 30px rgba(73, 51, 79, 0.1);
+}
+
+.cabecera-tarjeta-proveedor {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.avatar-lista-proveedor {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #65466D, #A58BAA);
+    border-radius: 15px;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.nombre-tarjeta-proveedor {
+    min-width: 0;
+}
+
+.nombre-tarjeta-proveedor h3 {
+    margin: 0 0 6px;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.nombre-tarjeta-proveedor h3 a {
+    color: var(--morado-oscuro, #49334F);
+    text-decoration: none;
+}
+
+.nombre-tarjeta-proveedor h3 a:hover {
+    color: var(--morado, #65466D);
+}
+
+.nombre-tarjeta-proveedor span {
+    color: var(--gris, #817783);
+    font-size: 10px;
+}
+
+.datos-tarjeta-proveedor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.dato-lista-proveedor {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    background: var(--crema, #FFFAF6);
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.dato-lista-proveedor span {
+    color: var(--gris, #817783);
+    font-size: 10px;
+}
+
+.dato-lista-proveedor strong {
+    color: var(--morado-oscuro, #49334F);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.acciones-tarjeta-proveedor {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.acciones-tarjeta-proveedor a {
+    display: block;
+    padding: 11px;
+    color: var(--morado, #65466D);
+    background: var(--lavanda, #EDE3EF);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.acciones-tarjeta-proveedor a:hover {
+    color: #FFFFFF;
+    background: var(--morado, #65466D);
+}
+
+.sin-proveedores {
+    grid-column: 1 / -1;
+    padding: 50px 25px;
+    text-align: center;
+    background: var(--blanco, #FFFFFF);
+    border: 1px dashed #D8C9DB;
+    border-radius: 18px;
+}
+
+.icono-sin-proveedores {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 17px;
+    color: var(--morado, #65466D);
+    background: var(--lavanda, #EDE3EF);
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.sin-proveedores h3 {
+    color: var(--morado-oscuro, #49334F);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.sin-proveedores p {
+    margin-bottom: 20px;
+    color: var(--gris, #817783);
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .encabezado-lista-proveedores {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .encabezado-lista-proveedores h2 {
+        font-size: 27px;
+    }
+
+    .boton-nuevo-proveedor {
+        width: 100%;
+    }
+
+    .lista-proveedores {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-proveedor {
+        padding: 18px;
+    }
+}
+
+/* ==========================================
+   PROVEEDORES | FORMULARIO DE SUMINISTROS
+========================================== */
+
+.formulario-suministro {
+    width: 100%;
+    max-width: 680px;
+    margin: 20px auto;
+    padding: 32px;
+    background: var(--blanco, #FFFFFF);
+    border: 1px solid var(--borde, #E9E1E9);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(73, 51, 79, 0.07);
+}
+
+.encabezado-formulario-suministro {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borde, #E9E1E9);
+}
+
+.encabezado-formulario-suministro h2 {
+    margin: 10px 0 7px;
+    color: var(--morado-oscuro, #49334F);
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.encabezado-formulario-suministro p {
+    margin: 0;
+    color: var(--gris, #817783);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.proveedor-asociado-suministro {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: var(--lavanda, #EDE3EF);
+    border-radius: 11px;
+}
+
+.proveedor-asociado-suministro span {
+    color: var(--gris, #817783);
+    font-size: 10px;
+}
+
+.proveedor-asociado-suministro strong {
+    color: var(--morado-oscuro, #49334F);
+    font-size: 14px;
+}
+
+.formulario-lookby-suministros p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.formulario-lookby-suministros label {
+    color: var(--morado-oscuro, #49334F);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.formulario-lookby-suministros input,
+.formulario-lookby-suministros select,
+.formulario-lookby-suministros textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    color: var(--texto, #39313B);
+    background: var(--crema, #FFFAF6);
+    border: 1px solid #DED4E0;
+    border-radius: 9px;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.formulario-lookby-suministros textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.formulario-lookby-suministros input:focus,
+.formulario-lookby-suministros select:focus,
+.formulario-lookby-suministros textarea:focus {
+    border-color: var(--morado, #65466D);
+    box-shadow: 0 0 0 3px rgba(101, 70, 109, 0.1);
+}
+
+.formulario-lookby-suministros .helptext {
+    color: var(--gris, #817783);
+    font-size: 10px;
+}
+
+.formulario-lookby-suministros .errorlist {
+    margin: 0;
+    padding: 9px 12px;
+    color: #A34F5B;
+    background: #F9E8E9;
+    border-radius: 8px;
+    font-size: 11px;
+    list-style: none;
+}
+
+.acciones-formulario-suministro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde, #E9E1E9);
+}
+
+.boton-guardar-suministro,
+.boton-cancelar-formulario-suministro {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.boton-guardar-suministro {
+    color: #FFFFFF;
+    background: var(--morado, #65466D);
+}
+
+.boton-guardar-suministro:hover {
+    background: var(--morado-oscuro, #49334F);
+    transform: translateY(-2px);
+}
+
+.boton-cancelar-formulario-suministro {
+    color: var(--morado, #65466D);
+    background: var(--lavanda, #EDE3EF);
+}
+
+.boton-cancelar-formulario-suministro:hover {
+    background: #DFD0E3;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 550px) {
+    .formulario-suministro {
+        padding: 23px 17px;
+    }
+
+    .acciones-formulario-suministro {
+        flex-direction: column;
+    }
+
+    .boton-guardar-suministro,
+    .boton-cancelar-formulario-suministro {
         width: 100%;
     }
 }
