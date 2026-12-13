@@ -31,8 +31,9 @@ AYUDA_NOMBRE = (
 )
 AYUDA_APELLIDO = AYUDA_NOMBRE.replace('nombre', 'apellido')
 AYUDA_CORREO = (
-    f'De {CORREO_MIN} a {CORREO_MAX} caracteres. Use un correo válido '
-    '(por ejemplo ana@lookby.com), sin otros signos.'
+    f'La parte local debe tener de {CORREO_MIN} a {CORREO_MAX} caracteres. '
+    'Formato parte_local@dominio.extension. Solo letras, números, puntos, guiones '
+    'y guiones bajos; sin puntos consecutivos ni al inicio/final.'
 )
 AYUDA_TELEFONO = (
     'De 7 a 15 dígitos. Puedes usar + y espacios. Ejemplo: 300 123 4567.'
@@ -92,7 +93,12 @@ class RegistroForm(NormalizacionCamposMixin, forms.ModelForm):
                 'placeholder': 'Tu apellido', 'maxlength': MAX_APELLIDO,
                 'autocomplete': 'family-name',
             }),
-            'correo': forms.EmailInput(attrs={'placeholder': 'tu@correo.com'}),
+            'correo': forms.EmailInput(attrs={
+                'placeholder': 'tu@correo.com',
+                'maxlength': '30',
+                'pattern': r'(?=[A-Za-z0-9_.-]{3,30}@)[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+',
+                'title': 'Formato parte_local@dominio.extension. La parte local debe tener entre 3 y 30 caracteres.',
+            }),
             'telefono': forms.TextInput(attrs={
                 'placeholder': '3001234567', 'maxlength': MAX_TELEFONO,
                 'inputmode': 'tel', 'autocomplete': 'tel',

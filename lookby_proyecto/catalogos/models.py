@@ -43,8 +43,6 @@ class CatalogoProducto(models.Model):
     )
 
     class Meta:
-        # Se conserva `unique_together` (legacy): convertirlo en UniqueConstraint
-        # nominal exigiría una migración adicional y no aporta aquí ninguna regla nueva.
         unique_together = ('catalogo', 'inventario')
 
     @property

@@ -4,7 +4,8 @@
 <div class="contenido contenido-acceso">
   <div class="tarjeta-acceso">
     <h2>Crear cuenta</h2>
-    <form method="post" novalidate>
+    {# El navegador ayuda a detectar errores antes de enviar; el servidor vuelve a validarlos. #}
+    <form method="post">
       {% csrf_token %}
       {{ form.as_p }}
       <div class="acciones">

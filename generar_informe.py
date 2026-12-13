@@ -315,4 +315,3 @@ doc = SimpleDocTemplate(
     subject="Desarrollo, integración y verificación final",
 )
 doc.build(historia, onFirstPage=cabecera_pie, onLaterPages=cabecera_pie)
-print(f"PDF generado: {SALIDA}")

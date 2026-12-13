@@ -1,11 +1,6 @@
-r"""Validadores reutilizables de LookBy (una sola definición, todo el proyecto).
+r"""Validadores compartidos de LookBy.
 
-Historia
---------
-El 25/11/2026 se integró la norma de calidad del nombre y el correo del usuario.
-El 26/11/2026, tras la prueba funcional, se amplió el módulo para cubrir también
-apellido, teléfono, dirección, precios, cantidades y textos largos. Así evitamos
-que cada app repita expresiones regulares con mensajes distintos.
+Este módulo reúne las reglas y mensajes usados por formularios y modelos.
 
 Reglas
 ------
@@ -75,10 +70,10 @@ CANTIDAD_MAX = 1000
 #   Valores ajustados a la realidad de la app web colombiana:
 #   - Biografías: 300 chars (~3-4 renglones)
 #   - Descripciones: 300 chars (~3-4 renglones)
-#   - Comentarios: 200 chars (~25 palabras)
+#   - Comentarios: 300 chars (~37-40 palabras)
 DESCRIPCION_MAX = 300
 BIOGRAFIA_MAX = 300
-COMENTARIO_MAX = 200
+COMENTARIO_MAX = 300
 
 _SOLO_LETRAS_Y_ESPACIOS = re.compile(r'^[^\W\d_]+(?: +[^\W\d_]+)*$')
 _CORREO_PERMITIDO = re.compile(
@@ -172,6 +167,46 @@ class ValidarCorreoPermitido:
 
 
 @deconstructible
+class ValidarCorreoUsuario:
+    """Valida estrictamente el correo de cuentas de usuario."""
+
+    code = 'correo_usuario_no_valido'
+
+    def __call__(self, value):
+        """Comprueba longitud de la parte local, caracteres y dominio completo."""
+        if not value:
+            raise ValidationError('El correo electrónico es obligatorio.', code='campo_obligatorio')
+
+        correo = str(value).strip().lower()
+        if '@' not in correo:
+            raise ValidationError(
+                'El correo debe tener el formato parte_local@dominio.extension.',
+                code=self.code,
+            )
+
+        parte_local, dominio = correo.rsplit('@', 1)
+        if not CORREO_MIN <= len(parte_local) <= CORREO_MAX:
+            raise ValidationError(
+                f'La parte local del correo debe tener entre {CORREO_MIN} y {CORREO_MAX} caracteres.',
+                code='correo_local_longitud',
+            )
+
+        patron_local = re.compile(r'^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$')
+        patron_dominio = re.compile(
+            r'^(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$'
+        )
+        if not patron_local.match(parte_local) or not patron_dominio.match(dominio):
+            raise ValidationError(
+                'El correo solo permite letras, números, puntos, guiones y guiones bajos en la parte local. '
+                'No puede comenzar o terminar con punto, ni contener puntos consecutivos, y debe incluir dominio.extension.',
+                code=self.code,
+            )
+
+    def __eq__(self, other):
+        return isinstance(other, self.__class__)
+
+
+@deconstructible
 class ValidarTelefono:
     """Teléfono con 7 a 15 dígitos; ``+`` inicial y espacios permitidos."""
 
@@ -247,8 +282,13 @@ def validadores_apellido():
 
 
 def validadores_correo():
-    """Validadores del campo ``correo`` de ``Usuario``."""
+    """Validadores del correo de proveedores y otros campos compartidos."""
     return [MinLengthValidator(CORREO_MIN), ValidarCorreoPermitido()]
+
+
+def validadores_correo_usuario():
+    """Validadores estrictos exclusivos del correo de cuentas de usuario."""
+    return [ValidarCorreoUsuario()]
 
 
 def validadores_telefono():

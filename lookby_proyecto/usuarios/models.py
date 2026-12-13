@@ -11,7 +11,7 @@ from .validators import (
     TELEFONO_MAX,
     normalizar_espacios,
     validadores_apellido,
-    validadores_correo,
+    validadores_correo_usuario,
     validadores_nombre,
     validadores_telefono,
 )
@@ -98,7 +98,7 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
         'correo electrónico',
         unique=True,
         max_length=CORREO_MAX,
-        validators=validadores_correo(),
+        validators=validadores_correo_usuario(),
     )
     nombre = models.CharField(
         max_length=NOMBRE_MAX,
@@ -150,8 +150,10 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
         return normalizar_espacios(f'{self.nombre} {self.apellido}')
 
     def tiene_rol(self, nombre_rol):
+        """Indica si la cuenta tiene asignado un rol determinado."""
         return self.roles.filter(nombre=nombre_rol).exists()
 
     def agregar_rol(self, nombre_rol):
+        """Asigna un rol si no existía, reutilizando el rol global del sistema."""
         rol, _ = Rol.objects.get_or_create(nombre=nombre_rol)
         self.roles.add(rol)

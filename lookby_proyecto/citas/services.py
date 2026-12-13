@@ -18,6 +18,7 @@ def _con_zona_horaria(fecha):
 
 
 def _validar_no_pasada(inicio):
+    """Evita reservar una cita cuyo inicio ya haya ocurrido."""
     if inicio is not None and inicio < timezone.now():
         raise ValidationError('No se pueden reservar citas en el pasado.')
 

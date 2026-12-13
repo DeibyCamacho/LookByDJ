@@ -17,7 +17,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-def _cargar_env(ruta):
+def _cargar_env(ruta: Path) -> None:
     """Carga variables de entorno desde un archivo .env sin dependencias extra.
 
     Las variables ya definidas en el entorno del sistema tienen prioridad.
@@ -236,9 +236,6 @@ else:
     }
 
 # --- Registro de errores -------------------------------------------------------
-import logging
-import os
-
 # Asegurar que el directorio de logs exista
 LOG_DIR = BASE_DIR / 'logs'
 LOG_DIR.mkdir(exist_ok=True)

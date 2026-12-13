@@ -14,6 +14,8 @@ from usuarios.validators import (
 
 
 class Local(models.Model):
+    """Establecimiento que ofrece servicios y publica sus datos de atención."""
+
     nombre = models.CharField(
         max_length=80,
         help_text='Nombre visible del establecimiento. Máx. 80 caracteres.',
