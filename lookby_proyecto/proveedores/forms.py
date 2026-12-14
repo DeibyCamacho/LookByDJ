@@ -14,16 +14,16 @@ class ProveedorForm(forms.ModelForm):
 
     correo = forms.EmailField(
         label='Correo electrónico',
-        max_length=35,
+        max_length=150,
         validators=validadores_correo(),
         error_messages={'invalid': 'Escribe un correo electrónico válido.'},
         widget=forms.EmailInput(attrs={'placeholder': 'ventas@ejemplo.com'}),
     )
     telefono = forms.CharField(
         label='Teléfono',
-        max_length=15,
+        max_length=50,
         validators=validadores_telefono(),
-        widget=forms.TextInput(attrs={'placeholder': 'Ej. 3519998888'}),
+        widget=forms.TextInput(attrs={'placeholder': 'Ej. 3019998888'}),
     )
 
     class Meta:

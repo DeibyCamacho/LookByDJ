@@ -11,12 +11,7 @@ MENSAJE_ELEGIBILIDAD = (
     'una cita o un pedido; la cita debe estar completada o el pedido entregado.'
 )
 
-# Auditoría 26/11/2026: la regla estricta es Cita COMPLETADA o Pedido ENTREGADO.
-# PENDIENTE: el flujo de la app todavía no ofrece ninguna acción para marcar esos
-# estados (solo se pueden cambiar desde el admin de Django). Mientras tanto se
-# mantiene activo, SOLO para datos demo/legacy, el fallback que admite el resto
-# de estados. En cuanto exista la transición, cambiar esto a False: la misma
-# regla pasará a exigir la finalización sin necesitar más cambios.
+# Permite datos demo existentes mientras no estén finalizados.
 PERMITIR_DATOS_LEGACY_SIN_FINALIZAR = True
 
 

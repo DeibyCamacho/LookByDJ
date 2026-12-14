@@ -9,6 +9,8 @@ from usuarios.validators import (
 
 
 class Pedido(models.Model):
+    """Compra de varios productos realizada por un cliente en un local."""
+
     ESTADOS = [
         ('PENDIENTE', 'Pendiente'),
         ('CONFIRMADO', 'Confirmado'),
@@ -48,6 +50,8 @@ class Pedido(models.Model):
 
 
 class DetallePedido(models.Model):
+    """Producto concreto dentro de un pedido y cantidad reservada."""
+
     # MER: DETALLE_PEDIDO apunta a INVENTARIO (precio y stock son por local).
     pedido = models.ForeignKey(
         Pedido,
@@ -76,6 +80,7 @@ class DetallePedido(models.Model):
         return self.inventario.producto
 
     def subtotal(self):
+        """Importe de esta línea usando el precio guardado al comprar."""
         return self.cantidad * self.precio_unitario
 
     def __str__(self):

@@ -38,6 +38,7 @@ def citas_visibles(usuario):
 
 @login_required
 def lista_citas(request):
+    """Lista solo las citas visibles para el usuario según su rol."""
     return render(request, 'citas/lista.html', {'citas': citas_visibles(request.user)})
 
 

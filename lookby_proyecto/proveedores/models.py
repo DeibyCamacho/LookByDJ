@@ -1,4 +1,3 @@
-
 from django.db import models
 
 from usuarios.validators import (
@@ -10,18 +9,18 @@ from usuarios.validators import (
 
 class Proveedor(models.Model):
     idProveedor = models.AutoField(primary_key=True)
-    nombre = models.CharField(max_length=35)
+    nombre = models.CharField(max_length=100)
     telefono = models.CharField(
         'teléfono',
-        max_length=15,
+        max_length=50,
         validators=validadores_telefono(),
         help_text='Entre 7 y 15 dígitos. Puedes empezar con + y separar con espacios.',
     )
     correo = models.EmailField(
         'correo electrónico',
-        max_length=35,
+        max_length=150,
         validators=validadores_correo(),
-        help_text='Correo válido, con arroba y dominio (máximo 35 caracteres).',
+        help_text='Correo válido, con arroba y dominio (máximo 150 caracteres).',
         error_messages={'invalid': 'Escribe un correo electrónico válido.'},
     )
 
@@ -62,4 +61,3 @@ class ProveedorProducto(models.Model):
 
     def __str__(self):
         return f'{self.idProveedor.nombre} - {self.producto.nombre}'
-

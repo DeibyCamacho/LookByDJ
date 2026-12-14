@@ -335,6 +335,35 @@ class NormaNombresTests(TestCase):
         self.assertEqual(respuesta.status_code, 200)
         self.assertEqual(Usuario.objects.count(), 0)
 
+    def test_registro_rechaza_parte_local_fuera_de_longitud(self):
+        for correo in ('ab@lookby.com', ('a' * 31) + '@lookby.com'):
+            with self.subTest(correo=correo):
+                respuesta = self.registrar(correo=correo)
+                self.assertEqual(respuesta.status_code, 200)
+                self.assertContains(respuesta, 'parte local')
+        self.assertEqual(Usuario.objects.count(), 0)
+
+    def test_registro_rechaza_puntos_invalidos_en_parte_local(self):
+        for correo in ('ana..maria@lookby.com', '.anamaria@lookby.com', 'anamaria.@lookby.com'):
+            with self.subTest(correo=correo):
+                respuesta = self.registrar(correo=correo)
+                self.assertEqual(respuesta.status_code, 200)
+                self.assertContains(respuesta, 'puntos consecutivos')
+        self.assertEqual(Usuario.objects.count(), 0)
+
+    def test_registro_rechaza_dominio_sin_extension(self):
+        respuesta = self.registrar(correo='ana.maria@localhost')
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, 'dominio.extension')
+        self.assertEqual(Usuario.objects.count(), 0)
+
+    def test_widget_registro_activa_validacion_frontend(self):
+        formulario = RegistroForm()
+        attrs = formulario.fields['correo'].widget.attrs
+        self.assertIn('pattern', attrs)
+        self.assertEqual(attrs['maxlength'], '30')
+        self.assertIn('3 y 30', attrs['title'])
+
     def test_perfil_no_guarda_un_nombre_que_viola_la_norma(self):
         usuario = Usuario.objects.create_user('ana@example.com', CLAVE, nombre='Ana')
         self.client.force_login(usuario)

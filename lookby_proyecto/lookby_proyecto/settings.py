@@ -17,7 +17,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-def _cargar_env(ruta):
+def _cargar_env(ruta: Path) -> None:
     """Carga variables de entorno desde un archivo .env sin dependencias extra.
 
     Las variables ya definidas en el entorno del sistema tienen prioridad.
@@ -155,9 +155,9 @@ WSGI_APPLICATION = 'lookby_proyecto.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DB_NAME', 'lookby'),
-        'USER': os.environ.get('DB_USER', 'lookby'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'lookby123'),
+        'NAME': os.environ.get('DB_NAME', 'lookby_dbd'),
+        'USER': os.environ.get('DB_USER', 'django'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', '1234'),
         'HOST': os.environ.get('DB_HOST', 'localhost'),
         'PORT': os.environ.get('DB_PORT', '5432'),
         'CONN_MAX_AGE': 0,
@@ -202,6 +202,7 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_DIRS = [BASE_DIR / 'static']
 
 
 # Email
@@ -236,9 +237,6 @@ else:
     }
 
 # --- Registro de errores -------------------------------------------------------
-import logging
-import os
-
 # Asegurar que el directorio de logs exista
 LOG_DIR = BASE_DIR / 'logs'
 LOG_DIR.mkdir(exist_ok=True)

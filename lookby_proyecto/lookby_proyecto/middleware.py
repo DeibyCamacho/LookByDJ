@@ -1,4 +1,3 @@
-
 """Middleware de manejo amable de peticiones demasiado grandes.
 
 Django lanza ``RequestDataTooBig``/``TooManyFieldsSent`` cuando el cuerpo de un
@@ -10,7 +9,6 @@ Además, registra eventos importantes en el log de la aplicación.
 """
 
 import logging
-
 from django.conf import settings
 from django.core.exceptions import RequestDataTooBig, TooManyFieldsSent
 from django.shortcuts import render
@@ -28,19 +26,10 @@ class ManejoPeticionesGrandesMiddleware:
         """Deja pasar la petición y captura solo los excesos de tamaño."""
         try:
             response = self.get_response(request)
-
             # Log de peticiones exitosas (solo en modo debug)
             if settings.DEBUG:
-                logger.info(
-                    f'Petición completada: {request.method} '
-                    f'{request.path} - {response.status_code}'
-                )
-
+                logger.info(f'Petición completada: {request.method} {request.path} - {response.status_code}')
             return response
-
         except (RequestDataTooBig, TooManyFieldsSent) as e:
-            logger.warning(
-                f'Petición demasiado grande: {request.method} '
-                f'{request.path} - {str(e)[:200]}'
-            )
+            logger.warning(f'Petición demasiado grande: {request.method} {request.path} - {str(e)[:200]}')
             return render(request, '413.html', status=413)

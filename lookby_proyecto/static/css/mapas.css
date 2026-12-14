@@ -1,0 +1,36 @@
+#mapa-lookby {
+    width: 100%;
+    height: clamp(320px, 52vw, 520px);
+    margin: 20px 0;
+    border: 1px solid var(--lookby-border);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(73, 51, 79, 0.08);
+}
+
+.aviso-mapa {
+    padding: 12px 15px;
+    border: 1px solid #F1D9B5;
+    border-radius: 12px;
+    background: #FFF8EB;
+    color: #76501A;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body.app-mapas .contenido > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+/* ==========================================
+   LOOKBY | CAPAS DEL MAPA
+   Evita que Leaflet tape el menú principal.
+========================================== */
+
+#mapa-lookby {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+}

@@ -45,8 +45,6 @@ class InventarioLocal(models.Model):
     )
 
     class Meta:
-        # Se conserva `unique_together` (legacy): convertirlo en UniqueConstraint
-        # nominal exigiría una migración adicional y no cambia la regla de negocio.
         unique_together = ('local', 'producto')
 
     def __str__(self):

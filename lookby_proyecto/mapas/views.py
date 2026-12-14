@@ -87,6 +87,7 @@ def obtener_locales():
 
 
 def lista_mapa(request):
+    """Muestra el mapa público y distingue entre vacío, correcto o fallido."""
     locales, estado = leer_locales()
     return render(request, 'mapas/lista.html', {
         'locales': locales,
@@ -97,5 +98,5 @@ def lista_mapa(request):
 
 
 def api_mapa_locales(request):
-    """Endpoint JSON usado por el proveedor de mapas (acceso público)."""
+    """Entrega la lista de locales al mapa en formato JSON público."""
     return JsonResponse({'locales': obtener_locales()})

@@ -28,6 +28,7 @@ def _pedidos_visibles(request):
 
 @login_required
 def lista_pedidos(request):
+    """Muestra el historial completo a administradores y solo los propios al cliente."""
     return render(request, 'pedidos/lista_pedidos.html', {
         'pedidos': _pedidos_visibles(request),
         'es_admin': es_admin(request.user),
@@ -55,7 +56,7 @@ def crear_pedido(request):
                 form.add_error(None, exc)
             else:
                 messages.success(request, '¡Pedido confirmado!')
-                # Destino conservado para las pruebas existentes.
+                # Envía al usuario al historial donde puede ver el pedido creado.
                 return redirect('pedidos:lista')
     else:
         form = CrearPedidoForm()

@@ -132,6 +132,7 @@ class CambiarClaveListoView(LoginRequiredMixin, PasswordChangeDoneView):
 
 @login_required
 def perfil(request):
+    """Permite al usuario actual cambiar sus datos sin modificar su correo."""
     if request.method == 'POST':
         form = PerfilForm(request.POST, instance=request.user)
         if form.is_valid():
@@ -172,6 +173,7 @@ def _cuenta_gestionable(request, pk):
 
 @login_required
 def detalle_usuario(request, pk):
+    """Presenta una cuenta respetando quién puede verla o editarla."""
     usuario = _cuenta_gestionable(request, pk)
     return render(request, 'usuarios/detalle.html', {
         'usuario': usuario,
@@ -182,6 +184,7 @@ def detalle_usuario(request, pk):
 
 @login_required
 def editar_usuario(request, pk):
+    """Edita la cuenta con campos distintos para el dueño y para administradores."""
     usuario = _cuenta_gestionable(request, pk)
     formulario_admin = es_admin(request.user)
     Formulario = UsuarioAdminForm if formulario_admin else UsuarioEdicionForm

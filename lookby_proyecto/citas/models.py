@@ -5,6 +5,8 @@ from django.db import models
 
 
 class Cita(models.Model):
+    """Reserva realizada por un cliente para una oferta de un profesional."""
+
     ESTADOS = [
         ('PENDIENTE', 'Pendiente'),
         ('CONFIRMADA', 'Confirmada'),

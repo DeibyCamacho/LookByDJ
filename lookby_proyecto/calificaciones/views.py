@@ -41,7 +41,6 @@ def crear_calificacion(request):
                 form.add_error(None, 'Ya calificaste este local o profesional.')
             else:
                 messages.success(request, '¡Gracias por tu calificación!')
-                # Destino conservado para las pruebas existentes.
                 return redirect('calificaciones:lista')
     else:
         form = CalificacionForm(cliente=request.user)

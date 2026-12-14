@@ -3,7 +3,6 @@ $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $MyInvocation.MyCommand.Path
 $py = Join-Path $raiz '.venv\Scripts\python.exe'
 $proyecto = Join-Path $raiz 'lookby_proyecto'
-$manage = Join-Path $proyecto 'manage.py'
 
 if (-not (Test-Path $py)) {
     python -m venv (Join-Path $raiz '.venv')

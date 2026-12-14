@@ -28,8 +28,7 @@ class CrearCitaTests(TestCase):
             servicio=servicio, profesional=self.profesional,
             duracion=60, precio=50000,
         )
-        # Antes las pruebas reservaban sin horario; ahora la regla lo exige,
-        # así que se crean horarios válidos para los días usados por la suite.
+        # Se crean horarios válidos para el periodo usado por estas pruebas.
         for offset in range(1, 8):
             dia = timezone.localdate() + timedelta(days=offset)
             Horario.objects.create(
