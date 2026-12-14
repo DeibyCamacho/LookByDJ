@@ -1,0 +1,13 @@
+body.app-profesionales .contenido > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+}
+
+body.app-profesionales .contenido > ul > li {
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #FBF6FC, white 70%);
+}
+
+body.app-profesionales .contenido > h2 {
+    max-width: 760px;
+}

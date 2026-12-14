@@ -1,0 +1,11 @@
+body.app-productos .contenido > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+
+body.app-productos .contenido > ul > li {
+    min-height: 145px;
+    padding: 22px;
+    border-top: 3px solid var(--lookby-rose);
+    background: white;
+    box-shadow: 0 8px 24px rgba(73, 51, 79, 0.045);
+}

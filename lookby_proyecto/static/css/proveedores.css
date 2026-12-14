@@ -1,0 +1,13 @@
+body.app-proveedores .contenido table th {
+    background: #F4EBE8;
+    color: var(--lookby-deep);
+}
+
+body.app-proveedores .contenido > ul > li {
+    border-left: 3px solid #D9B6AD;
+    background: #FFFCFA;
+}
+
+body.app-proveedores .contenido form {
+    border-top: 3px solid #D9B6AD;
+}

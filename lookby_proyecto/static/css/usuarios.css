@@ -1,0 +1,16 @@
+body.app-usuarios .contenido-acceso .tarjeta-acceso form {
+    border-top: 4px solid var(--lookby-lilac);
+}
+
+body.app-usuarios .lista-usuarios li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    background: linear-gradient(105deg, #FBF7FC, white 55%);
+}
+
+body.app-usuarios .lista-usuarios li > a {
+    font-size: 15px;
+}

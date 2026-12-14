@@ -1,0 +1,13 @@
+body.app-citas .contenido > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
+
+body.app-citas .contenido > ul > li {
+    padding: 21px;
+    border-top: 3px solid #D8C5DE;
+    background: linear-gradient(145deg, #FAF6FB, white 72%);
+}
+
+body.app-citas .contenido form {
+    border-top: 3px solid #D8C5DE;
+}

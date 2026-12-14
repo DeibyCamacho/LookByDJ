@@ -1,0 +1,12 @@
+body.app-pedidos .contenido table {
+    box-shadow: 0 12px 34px rgba(73, 51, 79, 0.06);
+}
+
+body.app-pedidos .contenido table th {
+    background: var(--lookby-deep);
+    color: white;
+}
+
+body.app-pedidos .contenido > ul > li {
+    border-left: 3px solid var(--lookby-lilac);
+}

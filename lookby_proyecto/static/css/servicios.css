@@ -1,0 +1,14 @@
+body.app-servicios .contenido > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+}
+
+body.app-servicios .contenido > ul > li {
+    min-height: 150px;
+    padding: 22px;
+    background: linear-gradient(145deg, #FBF6FC, white 68%);
+    box-shadow: 0 9px 26px rgba(73, 51, 79, 0.055);
+}
+
+body.app-servicios .contenido form {
+    border-top: 3px solid var(--lookby-lilac);
+}

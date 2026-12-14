@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}LookBy | Encuentra tu estilo{% endblock %}
+
+{% block content %}
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <section class="hero" id="servicios">
+
+                <div class="hero-left">
+                    <div class="hero-image">
+                        <img
+                            src="{% static 'img/portada/portada.jpeg' %}"
+                            alt="Ilustración editorial de belleza y cuidado personal"
+                        >
+                    </div>
+
+                    <div class="image-label">
+                        <span>LOOKBY EXPERIENCE</span>
+                        <p>Tu próxima experiencia empieza aquí.</p>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+
+                    <span class="small-heading">
+                        BELLEZA, BIENESTAR Y ESTILO
+                    </span>
+
+                    <h1>
+                        Encuentra a quien<br>
+                        entiende <span>tu estilo.</span>
+                    </h1>
+
+                    <div class="separator"></div>
+
+                    <p class="description">
+                        Explora servicios, profesionales y establecimientos
+                        de belleza en un solo lugar. Compara opciones y elige
+                        la experiencia que mejor va contigo.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="{% url 'servicios:lista' %}" class="btn-primary">
+                            Explorar servicios
+                            <span>→</span>
+                        </a>
+
+                        <a href="{% url 'profesionales:lista' %}" class="btn-secondary">
+                            Encontrar profesionales
+                        </a>
+                    </div>
+
+                    <div class="hero-bottom">
+                        <div class="statistics">
+                            <div class="stat-item">
+                                <p>Todo lo que buscas</p>
+                                <h2>En un solo lugar</h2>
+                            </div>
+                            <div class="stat-item">
+                                <p>Tu estilo, tu elección</p>
+                                <h2>A tu manera</h2>
+                            </div>
+                        </div>
+
+                        <div class="floating-card">
+                            <span class="floating-card-kicker">UN UNIVERSO DE POSIBILIDADES</span>
+                            <p>
+                                Inspírate, descubre y conecta con expertos de belleza cerca de ti.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="home-benefits" aria-labelledby="benefits-title">
+                <div class="section-intro">
+                    <span class="small-heading">UNA FORMA MÁS FÁCIL DE ELEGIR</span>
+                    <h2 id="benefits-title">Todo para sentirte bien,<br><em>en un mismo lugar.</em></h2>
+                    <p>Encuentra inspiración y conecta con las opciones que hacen match contigo.</p>
+                </div>
+                <div class="feature-grid">
+                    <a class="feature-card feature-card-services" href="{% url 'servicios:lista' %}">
+                        <span class="feature-number">01</span>
+                        <span class="feature-icon" aria-hidden="true">✦</span>
+                        <h3>Servicios para ti</h3>
+                        <p>Explora tratamientos y encuentra tu próximo momento de cuidado.</p>
+                        <span class="feature-link">Descubrir servicios <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="feature-card feature-card-experts" href="{% url 'profesionales:lista' %}">
+                        <span class="feature-number">02</span>
+                        <span class="feature-icon" aria-hidden="true">✿</span>
+                        <h3>Talento que inspira</h3>
+                        <p>Conoce profesionales y encuentra a la persona ideal para tu estilo.</p>
+                        <span class="feature-link">Ver profesionales <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="feature-card feature-card-places" href="{% url 'locales:lista' %}">
+                        <span class="feature-number">03</span>
+                        <span class="feature-icon" aria-hidden="true">⌖</span>
+                        <h3>Lugares con encanto</h3>
+                        <p>Descubre establecimientos y opciones disponibles para tu visita.</p>
+                        <span class="feature-link">Explorar locales <span aria-hidden="true">→</span></span>
+                    </a>
+                </div>
+            </section>
+
+{% endblock %}
